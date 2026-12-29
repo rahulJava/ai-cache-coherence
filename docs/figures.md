@@ -25,9 +25,9 @@ humanist sans if text reflows. Figure 4/5 result charts and the UML class
 diagram are produced separately (simulator / Java code) and are not covered
 here.
 
-## Hero — `figures/hero.png`
+## Opening image — `figures/hero.png`
 
-![Hero: five disconnected caches on the left, five coherent caches connected to one source of truth on the right](figures/hero.png)
+![Opening image: five disconnected caches on the left, five coherent caches connected to one source of truth on the right](figures/hero.png)
 
 - **Caption:** Five caches, one source of truth: disconnected reuse layers drift into different versions of reality; coherence keeps them aligned.
 - **Takeaway:** The same five reuse layers are stale and disconnected without coherence, and validated against one source of truth with it.
