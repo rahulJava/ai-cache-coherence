@@ -1,4 +1,4 @@
-# The Cache Coherence Problem in AI Systems
+# Why AI Systems Need Cache Coherence
 
 Author: Rahul Ratra
 

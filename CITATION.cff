@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "The Cache Coherence Problem in AI Systems"
+title: "Why AI Systems Need Cache Coherence"
 authors:
   - family-names: Ratra
     given-names: Rahul

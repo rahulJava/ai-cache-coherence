@@ -1,6 +1,6 @@
 # Release v1.0.0
 
-Initial public release accompanying "The Cache Coherence Problem in AI Systems" by Rahul Ratra.
+Initial public release accompanying "Why AI Systems Need Cache Coherence" by Rahul Ratra.
 
 - Corrected simulator with saved identical traces per seed and four paired strategies.
 - Dependency-coverage, propagation-delay and registry-availability sensitivity analyses.

@@ -1,7 +1,7 @@
 # Java reference implementation
 
 Reference implementation of the cache-coherence protocol described in
-"The Cache Coherence Problem in AI Systems". It covers the five
+"Why AI Systems Need Cache Coherence". It covers the five
 derived-state caches (GPU KV/prefix, semantic answer, retrieval/vector,
 agent memory, tool result) with one validation protocol: every artifact
 carries tenant/permission scope, model/prompt/tool versions, expiry,

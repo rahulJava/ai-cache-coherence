@@ -1,4 +1,4 @@
-# The Cache Coherence Problem in AI Systems
+# Why AI Systems Need Cache Coherence
 
 *How stale answers, revoked permissions and persistent agent memory are turning AI reliability into a distributed-systems problem.*
 
