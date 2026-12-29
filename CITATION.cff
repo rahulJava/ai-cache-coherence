@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "AI Systems Have Five Caches and No Cache Coherence"
+title: "The Cache Coherence Problem in AI Systems"
 authors:
   - family-names: Ratra
     given-names: Rahul

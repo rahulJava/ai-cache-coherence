@@ -1,4 +1,4 @@
-# AI Systems Have Five Caches and No Cache Coherence
+# The Cache Coherence Problem in AI Systems
 
 Author: Rahul Ratra
 

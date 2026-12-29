@@ -1,4 +1,4 @@
-# Figures — "AI Systems Have Five Caches and No Cache Coherence"
+# Figures — "The Cache Coherence Problem in AI Systems"
 
 All figures tell one consistent story: the contractor access policy changes
 from **v17 (project documents accessible for 30 days after project end)** to

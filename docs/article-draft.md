@@ -1,4 +1,4 @@
-# AI Systems Have Five Caches and No Cache Coherence
+# The Cache Coherence Problem in AI Systems
 
 *How stale answers, revoked permissions and persistent agent memory are turning AI reliability into a distributed-systems problem.*
 
