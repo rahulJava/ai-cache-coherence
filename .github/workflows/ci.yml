@@ -13,10 +13,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Smoke test
-        run: ./scripts/smoke.sh
+        run: bash scripts/smoke.sh
       - name: Python tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Java tests
-        run: ./java/test.sh
+        run: bash java/test.sh
       - name: Reproducibility check (fixed traces)
-        run: ./scripts/reproduce.sh --quick
+        run: bash scripts/reproduce.sh --quick
