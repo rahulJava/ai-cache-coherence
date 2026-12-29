@@ -1,0 +1,24 @@
+%% Policy-change overview — paste into Eraser, Mermaid Live, or BlockDiagram
+flowchart LR
+    subgraph SRC["Source of truth"]
+        POL["Policy service<br/>v17 · 30 days → v18 · 14 days<br/>commits 09:00, no grandfathering"]
+        CUST["Customer asks, 09:07<br/>Can I return this on day 21?"]
+    end
+    subgraph LAYERS["Reuse layers"]
+        KV["GPU KV / prefix<br/>prefix state only — not the rule"]
+        SEM["Semantic answer<br/>cached answer: Yes, 30 days"]
+        RET["Retrieval / vector<br/>policy chunk quoting v17"]
+        MEM["Agent memory<br/>stored claim: customer eligible"]
+        TOOL["Tool result<br/>eligibility result: eligible = true"]
+    end
+    subgraph OUT["What the customer hears"]
+        BAD["Without coherence<br/>Yes, return it on day 21."]
+        GOOD["With coherence<br/>No — the window is 14 days."]
+    end
+    POL -. "change event" .-> KV
+    POL -.-> SEM
+    POL -.-> RET
+    POL -.-> MEM
+    POL -.-> TOOL
+    LAYERS --> BAD
+    LAYERS --> GOOD

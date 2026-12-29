@@ -1,0 +1,23 @@
+%% Figure 3 · The race validation has to win
+sequenceDiagram
+    participant R as Requester
+    participant O as Orchestrator
+    participant C as Cache layers
+    participant A as Authoritative service + epoch registry
+    participant B as Durable event bus
+    Note over A: 09:00:00.000 commit policy v18 · 14-day window
+    A-->>B: publish PolicyChanged v18 (delivery delayed)
+    R->>O: +50 ms · Can I return this on day 21?
+    O->>C: look up candidate (semantic · retrieval · memory · tool)
+    C-->>O: +100 ms · candidate hit: v17, yes, 30 days
+    Note over O: candidate ≠ usable
+    O->>A: validate epoch + dependencies + permission
+    A-->>O: REJECT — v17 superseded by v18; recompute
+    Note over O: recompute from v18, re-cache fresh copies
+    B-->>C: +300 ms · invalidation arrives, copies evicted
+    O->>A: final eligibility check (day 21 vs 14-day window)
+    A-->>O: not eligible — do not refund
+    O-->>R: No — the window is now 14 days
+    alt validation unavailable
+        Note over O,R: don't use the candidate, don't refund — "I can't verify this yet"
+    end
