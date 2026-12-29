@@ -24,24 +24,20 @@ humanist sans if text reflows. Figure 4/5 result charts and the UML class
 diagram are produced separately (simulator / Java code) and are not covered
 here.
 
-## Hero — `figures/hero.png` / `figures/hero.svg`
+## Hero — `figures/hero.png`
 
-![Hero: one policy change, five caches](figures/hero.png)
+![Hero: five disconnected caches on the left, five coherent caches connected to one source of truth on the right](figures/hero.png)
 
-- **Caption:** One policy change — return window v17 (30 days) to v18
-  (14 days) — must reach all five cache layers, or the system keeps answering
-  from yesterday's copy.
-- **Takeaway:** Without coherence the stale 30-day answer wins; with
-  coherence the 14-day rule is validated before use.
-- **Alt text:** Diagram titled "One policy change. Five caches." A dark
-  banner in the centre shows the return-window policy changing from v17,
-  30 days, to v18, 14 days. Dashed arrows fan out to five cards: GPU KV /
-  prefix (prefix state only, not the rule; compatibility check first),
-  semantic answer (stale answer blocked), retrieval / vector (chunk
-  revalidated), agent memory (claim regenerated), and tool result (result
-  rechecked). Below, a red panel "Without coherence" says "Yes, return it on
-  day 21", served from a stale v17 copy, and a green panel "With coherence"
-  says "No — the window is 14 days", validated against policy v18 before use.
+- **Caption:** Five caches, one source of truth: disconnected reuse layers drift into different versions of reality; coherence keeps them aligned.
+- **Takeaway:** The same five reuse layers are stale and disconnected without coherence, and validated against one source of truth with it.
+- **Alt text:** Split illustration. On the dark left side, five disconnected cache cards show warning and clock symbols. On the light right side, the same five cache cards connect through glowing lines to one central database and show check marks.
+
+## Policy-change overview — `figures/policy-change-overview.png` / `figures/policy-change-overview.svg`
+
+![Policy change overview: one policy change, five caches](figures/policy-change-overview.png)
+
+- **Caption:** One policy change — return window v17 (30 days) to v18 (14 days) — must reach all five cache layers, or the system keeps answering from yesterday's copy.
+- **Takeaway:** Without coherence the stale 30-day answer wins; with coherence the 14-day rule is validated before use.
 
 ## Figure 1 — Architecture — `figures/figure1-architecture.png` / `.svg`
 
