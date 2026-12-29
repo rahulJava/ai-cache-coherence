@@ -12,11 +12,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Smoke test
-        run: bash scripts/smoke.sh
-      - name: Python tests
+      - name: Python unit tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Java tests
+      - name: Java compile
+        run: bash java/build.sh
+      - name: Java regression tests
         run: bash java/test.sh
-      - name: Reproducibility check (fixed traces)
-        run: bash scripts/reproduce.sh --quick
+      - name: Deterministic scenarios
+        run: python3 -m simulator.scenarios
+      - name: Fixed benchmark regression fixture
+        run: python3 scripts/run_fixture.py
+      - name: Result consistency
+        run: python3 scripts/verify_results.py consistency
+      - name: Claim-to-output verification
+        run: python3 scripts/verify_results.py claims
+      - name: Docs and artifact integrity
+        run: python3 scripts/verify_results.py docs
