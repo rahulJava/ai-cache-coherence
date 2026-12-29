@@ -1,0 +1,206 @@
+{
+  "seeds": [
+    11,
+    23,
+    37,
+    41,
+    53,
+    67,
+    71,
+    83,
+    97,
+    103
+  ],
+  "traces": {
+    "103": {
+      "event_counts": {
+        "entitlement_grant": 19,
+        "entitlement_revoke": 24,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3032,
+        "request:answer": 8969,
+        "request:summary": 2999,
+        "source_delete": 7,
+        "source_restore": 4,
+        "source_update": 59,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed103.jsonl.gz",
+      "sha256_uncompressed_jsonl": "baf14e0d03b80c20f5876beb7a58d1b5c38746ea472a5c4bafd5a2be75390ec6",
+      "timeline_events": 15120
+    },
+    "11": {
+      "event_counts": {
+        "entitlement_grant": 15,
+        "entitlement_revoke": 27,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3043,
+        "request:answer": 9000,
+        "request:summary": 2957,
+        "source_delete": 9,
+        "source_restore": 4,
+        "source_update": 72,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed11.jsonl.gz",
+      "sha256_uncompressed_jsonl": "fb3cf6b7212655d9e6073c68abdc88a23edbd91ed450e9264285f8a9a4a65bb6",
+      "timeline_events": 15134
+    },
+    "23": {
+      "event_counts": {
+        "entitlement_grant": 9,
+        "entitlement_revoke": 30,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3061,
+        "request:answer": 8952,
+        "request:summary": 2987,
+        "source_delete": 10,
+        "source_restore": 5,
+        "source_update": 56,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed23.jsonl.gz",
+      "sha256_uncompressed_jsonl": "00f634b7e5eb47cacfd6597d278c8125d4194f9b253282b7429fd02b709827f1",
+      "timeline_events": 15117
+    },
+    "37": {
+      "event_counts": {
+        "entitlement_grant": 9,
+        "entitlement_revoke": 24,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3010,
+        "request:answer": 9024,
+        "request:summary": 2966,
+        "source_delete": 6,
+        "source_restore": 5,
+        "source_update": 68,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed37.jsonl.gz",
+      "sha256_uncompressed_jsonl": "28710235da2e93edd04fec42f6e1fcfd4e9784a25729e21ec72f7d05763fc11d",
+      "timeline_events": 15119
+    },
+    "41": {
+      "event_counts": {
+        "entitlement_grant": 18,
+        "entitlement_revoke": 30,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3023,
+        "request:answer": 8965,
+        "request:summary": 3012,
+        "source_delete": 7,
+        "source_restore": 4,
+        "source_update": 58,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed41.jsonl.gz",
+      "sha256_uncompressed_jsonl": "3cc23fb3950bcc5cbb9502b09b619f5602d0da609ed6f5b3d5a7ca8fccfd0d5a",
+      "timeline_events": 15124
+    },
+    "53": {
+      "event_counts": {
+        "entitlement_grant": 16,
+        "entitlement_revoke": 26,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3046,
+        "request:answer": 8960,
+        "request:summary": 2994,
+        "source_delete": 6,
+        "source_restore": 4,
+        "source_update": 70,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed53.jsonl.gz",
+      "sha256_uncompressed_jsonl": "9cf0d49f10713693b516149a2c7ea091827f39f9c8a658e05f29d02ae1cd5e08",
+      "timeline_events": 15129
+    },
+    "67": {
+      "event_counts": {
+        "entitlement_grant": 16,
+        "entitlement_revoke": 33,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3015,
+        "request:answer": 8917,
+        "request:summary": 3068,
+        "source_delete": 5,
+        "source_restore": 4,
+        "source_update": 57,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed67.jsonl.gz",
+      "sha256_uncompressed_jsonl": "62827babbab2a3a0848058e97b84ae9826ff7c017adabb71fee489b1c4949e6e",
+      "timeline_events": 15122
+    },
+    "71": {
+      "event_counts": {
+        "entitlement_grant": 15,
+        "entitlement_revoke": 39,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 3007,
+        "request:answer": 8958,
+        "request:summary": 3035,
+        "source_delete": 10,
+        "source_restore": 4,
+        "source_update": 56,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed71.jsonl.gz",
+      "sha256_uncompressed_jsonl": "5c5069b33eac053975c1778f1899cde0ef19f534d47b13ecc3985b955f014a1b",
+      "timeline_events": 15131
+    },
+    "83": {
+      "event_counts": {
+        "entitlement_grant": 12,
+        "entitlement_revoke": 20,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 2948,
+        "request:answer": 9016,
+        "request:summary": 3036,
+        "source_delete": 2,
+        "source_restore": 9,
+        "source_update": 76,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed83.jsonl.gz",
+      "sha256_uncompressed_jsonl": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
+      "timeline_events": 15126
+    },
+    "97": {
+      "event_counts": {
+        "entitlement_grant": 17,
+        "entitlement_revoke": 23,
+        "kv_deployment_change": 3,
+        "model_deploy": 1,
+        "prompt_deploy": 1,
+        "request:action": 2973,
+        "request:answer": 9058,
+        "request:summary": 2969,
+        "source_delete": 6,
+        "source_restore": 4,
+        "source_update": 63,
+        "tool_schema_change": 2
+      },
+      "file": "results/traces/trace-seed97.jsonl.gz",
+      "sha256_uncompressed_jsonl": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a",
+      "timeline_events": 15120
+    }
+  }
+}

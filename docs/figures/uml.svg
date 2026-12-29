@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="640" viewBox="0 0 830 640" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="38" font-size="20" font-weight="bold" fill="#1a1a2e">AI cache coherence — Java reference implementation</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker></defs>
+<line x1="280" y1="110" x2="330" y2="110" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="305" y="105" font-size="11" fill="#333" text-anchor="middle">*</text>
+<line x1="540" y1="110" x2="590" y2="110" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="565" y="105" font-size="11" fill="#333" text-anchor="middle">*</text>
+<line x1="155" y1="260" x2="155" y2="195" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="155" y="222" font-size="11" fill="#333" text-anchor="middle">validates</text>
+<line x1="280" y1="320" x2="330" y2="320" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="305" y="315" font-size="11" fill="#333" text-anchor="middle">epochs</text>
+<line x1="540" y1="320" x2="590" y2="320" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="565" y="315" font-size="11" fill="#333" text-anchor="middle">*</text>
+<line x1="155" y1="450" x2="155" y2="385" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="155" y="412" font-size="11" fill="#333" text-anchor="middle">holds *</text>
+<line x1="330" y1="500" x2="280" y2="500" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="305" y="495" font-size="11" fill="#333" text-anchor="middle">events</text>
+<line x1="695" y1="450" x2="695" y2="385" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="695" y="412" font-size="11" fill="#333" text-anchor="middle"></text>
+<rect x="30" y="70" width="250" height="134" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="30" y="70" width="250" height="30" rx="6" fill="#34548c"/>
+<text x="155" y="90" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">CachedArtifact</text>
+<text x="42" y="122" font-size="12" fill="#222">kind: CacheKind (5 caches)</text>
+<text x="42" y="140" font-size="12" fill="#222">tenantId, requiredPermission</text>
+<text x="42" y="158" font-size="12" fill="#222">expiresAt, generation</text>
+<text x="42" y="176" font-size="12" fill="#222">model/prompt/toolVersion</text>
+<text x="42" y="194" font-size="12" fill="#222">provenance, verifiedIndependentOf</text>
+<rect x="330" y="70" width="210" height="80" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="330" y="70" width="210" height="30" rx="6" fill="#34548c"/>
+<text x="435" y="90" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Dependency</text>
+<text x="342" y="122" font-size="12" fill="#222">sourceId</text>
+<text x="342" y="140" font-size="12" fill="#222">observedVersion</text>
+<rect x="590" y="70" width="210" height="80" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="590" y="70" width="210" height="30" rx="6" fill="#34548c"/>
+<text x="695" y="90" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Claim</text>
+<text x="602" y="122" font-size="12" fill="#222">id, sourceIds, essential</text>
+<text x="602" y="140" font-size="12" fill="#222">minimumSupport()</text>
+<rect x="30" y="260" width="250" height="116" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="30" y="260" width="250" height="30" rx="6" fill="#34548c"/>
+<text x="155" y="280" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Validator</text>
+<text x="42" y="312" font-size="12" fill="#222">validate(artifact, ctx, registry)</text>
+<text x="42" y="330" font-size="12" fill="#222">tenant, permission, outage,</text>
+<text x="42" y="348" font-size="12" fill="#222">expiry, compatibility, lineage,</text>
+<text x="42" y="366" font-size="12" fill="#222">dependencies, claim reassessment</text>
+<rect x="330" y="260" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="330" y="260" width="210" height="30" rx="6" fill="#34548c"/>
+<text x="435" y="280" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">EpochRegistry</text>
+<text x="342" y="312" font-size="12" fill="#222">advance(): monotonic only</text>
+<text x="342" y="330" font-size="12" fill="#222">tombstones for deletes</text>
+<text x="342" y="348" font-size="12" fill="#222">setAvailable(): outage</text>
+<rect x="590" y="260" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="590" y="260" width="210" height="30" rx="6" fill="#34548c"/>
+<text x="695" y="280" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SourceState</text>
+<text x="602" y="312" font-size="12" fill="#222">version, deleted</text>
+<text x="602" y="330" font-size="12" fill="#222">requiredPermission</text>
+<text x="602" y="348" font-size="12" fill="#222">revokedTenants</text>
+<rect x="30" y="450" width="250" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="30" y="450" width="250" height="30" rx="6" fill="#34548c"/>
+<text x="155" y="470" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ArtifactCache</text>
+<text x="42" y="502" font-size="12" fill="#222">putIfCurrent(): refill guard</text>
+<text x="42" y="520" font-size="12" fill="#222">onEvent(): dedupe, monotonic</text>
+<text x="42" y="538" font-size="12" fill="#222">quarantine on revoke</text>
+<rect x="330" y="450" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="330" y="450" width="210" height="30" rx="6" fill="#34548c"/>
+<text x="435" y="470" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">EventBus</text>
+<text x="342" y="502" font-size="12" fill="#222">publish / publishDelayed</text>
+<text x="342" y="520" font-size="12" fill="#222">drop(), tick()</text>
+<text x="342" y="538" font-size="12" fill="#222">delay, loss, duplicate</text>
+<rect x="590" y="450" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
+<rect x="590" y="450" width="210" height="30" rx="6" fill="#34548c"/>
+<text x="695" y="470" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Router + Replica</text>
+<text x="602" y="502" font-size="12" fill="#222">filter: health, tenant,</text>
+<text x="602" y="520" font-size="12" fill="#222">versions, freshness epoch</text>
+<text x="602" y="538" font-size="12" fill="#222">then score KV locality - load</text>
+<text x="30" y="622" font-size="12" fill="#555">Outcomes: SERVE / BYPASS / EVICT / DENY. Serve-time epoch validation is the correctness mechanism; events only evict early.</text>
+</svg>

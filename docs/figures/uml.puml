@@ -1,0 +1,88 @@
+@startuml
+title AI cache coherence - Java reference implementation
+skinparam classAttributeIconSize 0
+hide empty members
+
+enum CacheKind {
+  KV_PREFIX
+  SEMANTIC_ANSWER
+  RETRIEVAL
+  AGENT_MEMORY
+  TOOL_RESULT
+}
+enum Outcome { SERVE; BYPASS; EVICT; DENY }
+enum Provenance { COMPLETE; UNKNOWN; VERIFIED_INDEPENDENT }
+
+class CachedArtifact {
+  id, tenantId, requiredPermission
+  expiresAt, generation
+  modelVersion, promptVersion, toolVersion
+  verifiedIndependentOf
+}
+class Dependency {
+  sourceId
+  observedVersion
+}
+class Claim {
+  id, sourceIds, essential
+  minimumSupport()
+}
+class SourceState {
+  sourceId, tenantId, version
+  deleted, requiredPermission, revokedTenants
+}
+class EpochRegistry {
+  register(state)
+  advance(state)  ' monotonic only
+  state(sourceId)
+  setAvailable(boolean)  ' outage simulation
+}
+class RequestContext {
+  tenantId, permissions
+  sensitivity, purpose, now
+  failClosed()
+}
+class Validator {
+  validate(artifact, ctx, registry)
+}
+class ValidationResult {
+  outcome, disposition
+  preserved/dropped/quarantinedClaimIds
+}
+class ArtifactCache {
+  putIfCurrent(artifact, registry)
+  onEvent(event)  ' dedupe + monotonic
+  quarantinedIds()
+}
+class InvalidationEvent {
+  eventId, sourceId, version, type
+}
+class EventBus {
+  publish / publishDelayed
+  drop(eventId)
+  tick(now)
+}
+class Replica {
+  id, kvLocality, queueLoad
+  freshnessEpoch, healthy
+}
+class Router {
+  route(replicas, ctx, requiredEpoch)
+}
+
+CachedArtifact *-- "*" Dependency
+CachedArtifact *-- "*" Claim
+CachedArtifact --> CacheKind
+CachedArtifact --> Provenance
+EpochRegistry *-- "*" SourceState
+Validator ..> CachedArtifact : validates
+Validator ..> RequestContext
+Validator ..> EpochRegistry : current epochs
+Validator ..> ValidationResult : produces
+ValidationResult --> Outcome
+ArtifactCache *-- "*" CachedArtifact
+ArtifactCache ..> InvalidationEvent : applies
+EventBus ..> InvalidationEvent : delay / loss / duplicate
+Router ..> Replica : filter, then score locality
+Router ..> RequestContext : compatibility
+@enduml

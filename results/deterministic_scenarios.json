@@ -1,0 +1,253 @@
+[
+  {
+    "expected": {
+      "flag_stale": 2,
+      "served_requests": 3
+    },
+    "observed": {
+      "flag_stale": 2,
+      "served_requests": 3
+    },
+    "pass": true,
+    "scenario": "delayed_event",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "flag_stale": 1
+    },
+    "observed": {
+      "flag_stale": 1
+    },
+    "pass": true,
+    "scenario": "delayed_event",
+    "strategy": "short_ttl"
+  },
+  {
+    "expected": {
+      "flag_stale": 1
+    },
+    "observed": {
+      "flag_stale": 1
+    },
+    "pass": true,
+    "scenario": "delayed_event",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "flag_stale": 0
+    },
+    "observed": {
+      "flag_stale": 0
+    },
+    "pass": true,
+    "scenario": "delayed_event",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
+      "flag_stale": 2,
+      "repopulation_from_memory": 1
+    },
+    "observed": {
+      "flag_stale": 2,
+      "repopulation_from_memory": 1
+    },
+    "pass": true,
+    "scenario": "stale_memory_repopulation",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "flag_stale": 2,
+      "repopulation_from_memory": 1
+    },
+    "observed": {
+      "flag_stale": 2,
+      "repopulation_from_memory": 1
+    },
+    "pass": true,
+    "scenario": "stale_memory_repopulation",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "flag_stale": 0,
+      "repopulation_events": 0
+    },
+    "observed": {
+      "flag_stale": 0,
+      "repopulation_events": 0
+    },
+    "pass": true,
+    "scenario": "stale_memory_repopulation",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "observed": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "pass": true,
+    "scenario": "revocation_mandatory_gate",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "observed": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "pass": true,
+    "scenario": "revocation_mandatory_gate",
+    "strategy": "short_ttl"
+  },
+  {
+    "expected": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "observed": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "pass": true,
+    "scenario": "revocation_mandatory_gate",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "observed": {
+      "blocked_entitlement_primary": 1,
+      "flag_unauthorized": 0,
+      "prevented_disclosure_candidates": 1,
+      "served_requests": 1
+    },
+    "pass": true,
+    "scenario": "revocation_mandatory_gate",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
+      "flag_kv_deployment_mismatch": 1,
+      "flag_stale": 0
+    },
+    "observed": {
+      "flag_kv_deployment_mismatch": 1,
+      "flag_stale": 0
+    },
+    "pass": true,
+    "scenario": "kv_deployment_mismatch",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "flag_kv_deployment_mismatch": 1
+    },
+    "observed": {
+      "flag_kv_deployment_mismatch": 1
+    },
+    "pass": true,
+    "scenario": "kv_deployment_mismatch",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "flag_kv_deployment_mismatch": 0
+    },
+    "observed": {
+      "flag_kv_deployment_mismatch": 0
+    },
+    "pass": true,
+    "scenario": "kv_deployment_mismatch",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
+      "served_any_issue": 0,
+      "served_full_cache": 1
+    },
+    "observed": {
+      "served_any_issue": 0,
+      "served_full_cache": 1
+    },
+    "pass": true,
+    "scenario": "registry_unavailable_fail_closed",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "served_any_issue": 0,
+      "served_full_cache": 1
+    },
+    "observed": {
+      "served_any_issue": 0,
+      "served_full_cache": 1
+    },
+    "pass": true,
+    "scenario": "registry_unavailable_fail_closed",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "served_any_issue": 0,
+      "served_full_cache": 0,
+      "validation_unavailable_bypass": 4
+    },
+    "observed": {
+      "served_any_issue": 0,
+      "served_full_cache": 0,
+      "validation_unavailable_bypass": 4
+    },
+    "pass": true,
+    "scenario": "registry_unavailable_fail_closed",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
+      "flag_stale": 1
+    },
+    "observed": {
+      "flag_stale": 1
+    },
+    "pass": true,
+    "scenario": "unknown_dependency_residual",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "flag_stale": 1
+    },
+    "observed": {
+      "flag_stale": 1
+    },
+    "pass": true,
+    "scenario": "unknown_dependency_residual",
+    "strategy": "invalidation_plus_validation"
+  }
+]

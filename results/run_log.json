@@ -1,0 +1,8 @@
+{
+  "phases": [
+    "deterministic_scenarios: 19 checks passed",
+    "traces_generated_and_saved_before_replay: 10 seeds",
+    "replay_runs_completed: 260",
+    "deterministic_replay_verified: trace hash identical across strategies per seed; repeat replay of seed 11 identical"
+  ]
+}
