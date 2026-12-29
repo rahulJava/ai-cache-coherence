@@ -5,19 +5,19 @@ sequenceDiagram
     participant C as Cache layers
     participant A as Authoritative service + epoch registry
     participant B as Durable event bus
-    Note over A: 09:00:00.000 commit policy v18 · 14-day window
+    Note over A: 09:00:00.000 commit policy v18 · access ends after 14 days
     A-->>B: publish PolicyChanged v18 (delivery delayed)
-    R->>O: +50 ms · Can I return this on day 21?
+    R->>O: +50 ms · Can I open this project document? Project ended 21 days ago
     O->>C: look up candidate (semantic · retrieval · memory · tool)
-    C-->>O: +100 ms · candidate hit: v17, yes, 30 days
+    C-->>O: +100 ms · candidate: v17, yes, access allowed
     Note over O: candidate ≠ usable
     O->>A: validate epoch + dependencies + permission
     A-->>O: REJECT — v17 superseded by v18; recompute
     Note over O: recompute from v18, re-cache fresh copies
     B-->>C: +300 ms · invalidation arrives, copies evicted
-    O->>A: final eligibility check (day 21 vs 14-day window)
-    A-->>O: not eligible — do not refund
-    O-->>R: No — the window is now 14 days
+    O->>A: final authorization check (day 21 vs 14-day access)
+    A-->>O: access denied — do not open
+    O-->>R: No — access ended after 14 days
     alt validation unavailable
-        Note over O,R: don't use the candidate, don't refund — "I can't verify this yet"
+        Note over O,R: don't use the candidate, don't grant access — "I can't verify this yet", document stays closed
     end

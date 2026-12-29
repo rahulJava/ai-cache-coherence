@@ -110,16 +110,16 @@ classDiagram
   compares every `Dependency.observedVersion` with the current
   `SourceState.version` in `EpochRegistry`, plus tenant, permission,
   expiry, deployment compatibility, and lineage. `EventBus` delivery
-  (delayed, lost, duplicated, out-of-order) only affects how early
+  (delayed, lost, duplicated, out of sequence) only affects how early
   `ArtifactCache` evicts or quarantines; it cannot make a stale artifact
   servable.
 - **Monotonic epochs.** `EpochRegistry.advance` and
   `ArtifactCache.onEvent` both ignore versions that are not greater than
-  what they have already applied, so duplicate and out-of-order events
+  what they have already applied, so duplicate and out-of-sequence events
   are harmless. Deleted sources remain as tombstones, which is what
   blocks resurrection from backups or lagging replicas.
 - **Fail closed where harm is possible.** With the registry unavailable,
-  sensitive data and actions (refund, tool action) are denied; public
+  sensitive data and actions (access grant, tool action) are denied; public
   answers bypass the cache. Refills during an outage are rejected.
 - **Claim-level provenance.** A `Claim` records its supporting sources.
   When one is revoked, the artifact is quarantined and claims are

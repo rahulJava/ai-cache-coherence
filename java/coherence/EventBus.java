@@ -9,7 +9,7 @@ import java.util.function.Consumer;
 /**
  * A minimal invalidation bus with the failure modes of a real one built in:
  * events can be delayed until a later {@link #tick(long)}, dropped with
- * {@link #drop(String)}, published twice, or delivered out of order.
+ * {@link #drop(String)}, published twice, or delivered out of sequence.
  * Subscribers (see {@link ArtifactCache#onEvent}) are responsible for
  * deduplicating by event id and ignoring non-monotonic versions.
  */

@@ -16,15 +16,15 @@
 <text x="64" y="90" font-size="14.5" fill="#5F6B78" font-weight="400" text-anchor="start">Arrows point from evidence to dependents: A <tspan font-family="DejaVu Sans">→</tspan> B means B depends on A, so a change to A affects B.</text>
 <rect x="64" y="128" width="1472" height="56" rx="10" fill="#1B2A3A" stroke="#1B2A3A" stroke-width="1.2"/>
 <text x="92" y="163" font-size="16" fill="#FFFFFF" font-weight="650" text-anchor="start">Policy v18 commits</text>
-<text x="300" y="163" font-size="15" fill="#B9C6D4" font-weight="400" text-anchor="start">return window 30 days <tspan font-family="DejaVu Sans">→</tspan> 14 days</text>
-<text x="1508" y="163" font-size="13" fill="#8FA3B8" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">propagation order 1 <tspan font-family="DejaVu Sans">→</tspan> 5</text>
+<text x="300" y="163" font-size="15" fill="#B9C6D4" font-weight="400" text-anchor="start">contractor access 30 days <tspan font-family="DejaVu Sans">→</tspan> 14 days after project end</text>
+<text x="1508" y="163" font-size="13" fill="#8FA3B8" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">steps 1–5</text>
 <rect x="64.0" y="248" width="226" height="216" rx="12" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="80.0" y="262" width="194" height="4" rx="2" fill="#C26A0A" stroke="none" stroke-width="1.2"/>
 <rect x="84.0" y="274" width="40" height="40" rx="9" fill="#FBF1E2" stroke="none" stroke-width="1.2"/>
 <g transform="translate(91.0,281) scale(1.083)" fill="none" stroke="#C26A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></g>
 <text x="84.0" y="356" font-size="16.5" fill="#17222E" font-weight="620" text-anchor="start">Policy v17</text>
 <text x="84.0" y="382" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">evidence</text>
-<text x="84.0" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">30-day window</text>
+<text x="84.0" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">30 days after project end</text>
 <line x1="84.0" y1="416" x2="270.0" y2="416" stroke="#D9DFE7" stroke-width="1" stroke-linecap="round"/>
 <text x="84.0" y="444" font-size="12.5" fill="#C26A0A" font-weight="650" text-anchor="start" letter-spacing="0.6"><tspan font-family="DejaVu Sans">◐</tspan> SUPERSEDED</text>
 <line x1="293.0" y1="356.0" x2="310.2" y2="356.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-ink)"/>
@@ -46,7 +46,7 @@
 <g transform="translate(589.4,281) scale(1.083)" fill="none" stroke="#B3402E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></g>
 <text x="582.4" y="356" font-size="16.5" fill="#17222E" font-weight="620" text-anchor="start">Cached answer</text>
 <text x="582.4" y="382" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">semantic cache</text>
-<text x="582.4" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">“Yes, 30 days”</text>
+<text x="582.4" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">“Yes, you can open it”</text>
 <line x1="582.4" y1="416" x2="768.4" y2="416" stroke="#D9DFE7" stroke-width="1" stroke-linecap="round"/>
 <text x="582.4" y="444" font-size="12.5" fill="#B3402E" font-weight="650" text-anchor="start" letter-spacing="0.6"><tspan font-family="DejaVu Sans">✕</tspan> BLOCKED</text>
 <line x1="791.4" y1="356.0" x2="808.6" y2="356.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-ink)"/>
@@ -57,7 +57,7 @@
 <g transform="translate(838.5999999999999,281) scale(1.083)" fill="none" stroke="#3E6D9C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6.5 7.5 9.8 10M17.5 7.5 14.2 10M7.5 17.5 9.8 14.2M16.5 17.5 14.2 14.2"/></g>
 <text x="831.5999999999999" y="356" font-size="16.5" fill="#17222E" font-weight="620" text-anchor="start">Agent claim</text>
 <text x="831.5999999999999" y="382" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">agent memory</text>
-<text x="831.5999999999999" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">“customer eligible”</text>
+<text x="831.5999999999999" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">“contractor has access”</text>
 <line x1="831.5999999999999" y1="416" x2="1017.5999999999999" y2="416" stroke="#D9DFE7" stroke-width="1" stroke-linecap="round"/>
 <text x="831.5999999999999" y="444" font-size="12.5" fill="#3E6D9C" font-weight="650" text-anchor="start" letter-spacing="0.6"><tspan font-family="DejaVu Sans">↻</tspan> REGENERATED</text>
 <line x1="1040.6" y1="356.0" x2="1057.8" y2="356.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-ink)"/>
@@ -66,9 +66,9 @@
 <rect x="1076.8" y="262" width="194" height="4" rx="2" fill="#3E6D9C" stroke="none" stroke-width="1.2"/>
 <rect x="1080.8" y="274" width="40" height="40" rx="9" fill="#EAF0F6" stroke="none" stroke-width="1.2"/>
 <g transform="translate(1087.8,281) scale(1.083)" fill="none" stroke="#3E6D9C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 6.2a4.6 4.6 0 0 0-6.1 6.1L3 18l3 3 5.7-5.7a4.6 4.6 0 0 0 6.1-6.1L14 13l-3-3z"/></g>
-<text x="1080.8" y="356" font-size="16.5" fill="#17222E" font-weight="620" text-anchor="start">Eligibility</text>
+<text x="1080.8" y="356" font-size="16.5" fill="#17222E" font-weight="620" text-anchor="start">Access conclusion</text>
 <text x="1080.8" y="382" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">tool result</text>
-<text x="1080.8" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">eligible = true</text>
+<text x="1080.8" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">access = true</text>
 <line x1="1080.8" y1="416" x2="1266.8" y2="416" stroke="#D9DFE7" stroke-width="1" stroke-linecap="round"/>
 <text x="1080.8" y="444" font-size="12.5" fill="#3E6D9C" font-weight="650" text-anchor="start" letter-spacing="0.6"><tspan font-family="DejaVu Sans">↻</tspan> REGENERATED</text>
 <line x1="1289.8" y1="356.0" x2="1307.0" y2="356.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-ink)"/>
@@ -76,27 +76,27 @@
 <rect x="1310.0" y="248" width="226" height="216" rx="12" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="1326.0" y="262" width="194" height="4" rx="2" fill="#B3402E" stroke="none" stroke-width="1.2"/>
 <rect x="1330.0" y="274" width="40" height="40" rx="9" fill="#FAECE9" stroke="none" stroke-width="1.2"/>
-<g transform="translate(1337.0,281) scale(1.083)" fill="none" stroke="#B3402E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.4 5.2a3.4 3.4 0 0 0 4.8 0zM19 6l-2.4 5.2a3.4 3.4 0 0 0 4.8 0z"/></g>
-<text x="1330.0" y="356" font-size="16.5" fill="#17222E" font-weight="620" text-anchor="start">Pending refund</text>
+<g transform="translate(1337.0,281) scale(1.083)" fill="none" stroke="#B3402E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.4 2.4"/></g>
+<text x="1330.0" y="356" font-size="16.5" fill="#17222E" font-weight="620" text-anchor="start">Pending access grant</text>
 <text x="1330.0" y="382" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">action waiting</text>
 <text x="1330.0" y="399" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">to execute</text>
 <line x1="1330.0" y1="416" x2="1516.0" y2="416" stroke="#D9DFE7" stroke-width="1" stroke-linecap="round"/>
 <text x="1330.0" y="444" font-size="12.5" fill="#B3402E" font-weight="650" text-anchor="start" letter-spacing="0.6"><tspan font-family="DejaVu Sans">✕</tspan> BLOCKED — HELD</text>
-<text x="64" y="512" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Eligibility conclusion is regenerated under v18 before the held refund can move.</text>
+<text x="64" y="512" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">The access conclusion is regenerated under v18 before the held access grant can move.</text>
 <rect x="64" y="556" width="880" height="252" rx="14" fill="#F1F4F7" stroke="#D9DFE7" stroke-width="1.1"/>
 <text x="82" y="583" font-size="11.5" fill="#8A95A3" font-weight="650" text-anchor="start" letter-spacing="1.6">NO PATH FROM POLICY v17 — NO WORK NEEDED</text>
 <rect x="92" y="622" width="368" height="150" rx="12" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="116" y="646" width="40" height="40" rx="9" fill="#F1F4F7" stroke="none" stroke-width="1.2"/>
 <g transform="translate(123,653) scale(1.083)" fill="none" stroke="#5F6B78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
 <text x="172" y="668" font-size="16" fill="#17222E" font-weight="620" text-anchor="start">Independent evidence</text>
-<text x="116" y="712" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">delivery date, from the order record</text>
+<text x="116" y="712" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">project end date, from the project record</text>
 <text x="116" y="748" font-size="12.5" fill="#5F6B78" font-weight="650" text-anchor="start" letter-spacing="0.6">— UNCHANGED</text>
 <line x1="468" y1="697" x2="540" y2="697" stroke="#5F6B78" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ar-muted)"/>
 <rect x="548" y="622" width="368" height="150" rx="12" fill="#FFFFFF" stroke="#BFDCC9" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="572" y="646" width="40" height="40" rx="9" fill="#E9F4EC" stroke="none" stroke-width="1.2"/>
 <g transform="translate(579,653) scale(1.083)" fill="none" stroke="#1E7A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6.5 7.5 9.8 10M17.5 7.5 14.2 10M7.5 17.5 9.8 14.2M16.5 17.5 14.2 14.2"/></g>
 <text x="628" y="668" font-size="16" fill="#17222E" font-weight="620" text-anchor="start">Unrelated claim</text>
-<text x="572" y="712" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">agent memory: “address confirmed”</text>
+<text x="572" y="712" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">agent memory: “team roster confirmed”</text>
 <text x="572" y="748" font-size="12.5" fill="#1E7A4C" font-weight="650" text-anchor="start" letter-spacing="0.6"><tspan font-family="DejaVu Sans">✓</tspan> UNAFFECTED — preserved as-is</text>
 <rect x="976" y="556" width="560" height="252" rx="14" fill="#F1F4F7" stroke="#D9DFE7" stroke-width="1.1"/>
 <text x="994" y="583" font-size="11.5" fill="#8A95A3" font-weight="650" text-anchor="start" letter-spacing="1.6">HOW TO READ THIS</text>
@@ -109,5 +109,5 @@
 <text x="1004" y="764" font-size="14" fill="#C26A0A" font-weight="620" text-anchor="start"><tspan font-family="DejaVu Sans">◐</tspan>  superseded</text>
 <text x="1296" y="764" font-size="13" fill="#5F6B78" font-weight="400" text-anchor="start">replaced by a newer version</text>
 <text x="64" y="884" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Targeted invalidation: only dependents of the changed evidence are touched. Unrelated memory survives;</text>
-<text x="64" y="908" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">the pending refund stays held until eligibility is regenerated under v18 and passes the final check.</text>
+<text x="64" y="908" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">the pending access grant stays held until the access conclusion is regenerated under v18 and passes the final check.</text>
 </svg>

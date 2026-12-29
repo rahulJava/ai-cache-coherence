@@ -1,12 +1,12 @@
 # Examples
 
-`coherence/examples/RetailReturnWindowExample.java` is the runnable retail trace: policy v17 allows 30 days, policy v18 allows 14 days, a 21-day purchase is requested, invalidation is delayed, the cached v17 answer is rejected at validation, and the refund service performs a final eligibility check before any refund. On validation outage it returns a safe no-promise message.
+`coherence/examples/ContractorAccessExample.java` is the runnable contractor-access trace: access policy v17 makes project documents accessible for 30 days after project end, v18 shortens that to 14 days with no grandfathering, and a contractor whose project ended 21 days ago asks an AI assistant for a project document. Invalidation is delayed, the stale v17 answer is rejected at validation, and the authoritative access service performs a final authorization check before any access grant or document opening, and denies it. On validation outage it gives a safe message that access cannot be verified yet, grants nothing and opens nothing, and offers to retry or escalate.
 
 Build and run from the repository root:
 
 ```sh
 ./java/build.sh
-java -cp java/out coherence.examples.RetailReturnWindowExample
+java -cp java/out coherence.examples.ContractorAccessExample
 ```
 
 Cross-layer deterministic traces for updates, deletion, revocation, redeployment, stale-memory repopulation and registry outage are in `simulator/scenarios.py` and `results/deterministic_scenarios.json`.

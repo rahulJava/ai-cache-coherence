@@ -12,7 +12,7 @@ import java.util.Optional;
  * evict early, so a delayed or lost event cannot make a stale, deleted, or
  * unauthorized artifact servable.
  *
- * <p>Checks run in a fixed order so the outcome is explainable:
+ * <p>Checks run in a fixed sequence so the outcome is explainable:
  * tenant, permission, registry availability (fail closed for sensitive data
  * and actions), expiry, deployment compatibility, lineage, then every
  * dependency against current source state. When a claim's source is stale,

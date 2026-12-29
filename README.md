@@ -16,10 +16,10 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 ./java/test.sh
 ```
 
-Run the retail example after the Java tests:
+Run the contractor-access example after the Java tests:
 
 ```sh
-java -cp java/out coherence.examples.RetailReturnWindowExample
+java -cp java/out coherence.examples.ContractorAccessExample
 ```
 
 ## Full reproduction
@@ -36,7 +36,7 @@ This regenerates saved traces, replays four strategies over identical traces, ag
 - `simulator/` trace generation, replay engine, metrics, deterministic scenarios
 - `configs/` workload, TTL, strategy, seed, coverage, delay and availability settings
 - `java/` reference implementation and build/test scripts
-- `examples/` runnable retail return-window example
+- `examples/` runnable contractor-access example
 - `tests/` Python tests and Java test harness
 - `results/` traces, raw runs, aggregates, paired differences, sensitivity tables
 - `scripts/` benchmark, chart, smoke and reproduction commands
@@ -44,7 +44,7 @@ This regenerates saved traces, replays four strategies over identical traces, ag
 
 ## Boundaries and limitations
 
-The Python simulator is a synthetic mechanism test, not a production benchmark. Ticks and cost/latency units are invented. The Java code is a reference implementation of validation, invalidation, claim handling, authorization and compatible routing; it is not a production cache, identity system, event bus or refund service. Mandatory tenant and entitlement checks are identical across simulator strategies, so no authorization benefit is claimed for coherence. Dependency coverage is the binding constraint in the sensitivity analysis.
+The Python simulator is a synthetic mechanism test, not a production benchmark. Ticks and cost/latency units are invented. The Java code is a reference implementation of validation, invalidation, claim handling, authorization and compatible routing; it is not a production cache, identity system, event bus or access-grant service. Mandatory tenant and entitlement checks are identical across simulator strategies, so no authorization benefit is claimed for coherence. Dependency coverage is the binding constraint in the sensitivity analysis.
 
 ## Troubleshooting
 

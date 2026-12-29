@@ -10,8 +10,8 @@ package coherence;
  *   <li>{@code EVICT} - do not use it and remove it; it is stale, expired,
  *       or derived from deleted data.</li>
  *   <li>{@code DENY} - refuse the request or action. Used for authorization
- *       failures and for fail-closed cases (sensitive data or a refund when
- *       current state cannot be verified).</li>
+ *       failures and for fail-closed cases (sensitive data or an access
+ *       grant when current state cannot be verified).</li>
  * </ul>
  */
 public enum Outcome {

@@ -5,7 +5,7 @@ package coherence;
  * evicts or quarantines entries early; they are not the correctness
  * mechanism. Correctness comes from checking epochs against the
  * {@link EpochRegistry} before serving, so a delayed, lost, duplicated, or
- * out-of-order event can waste work but cannot make a stale artifact valid.
+ * out-of-sequence event can waste work but cannot make a stale artifact valid.
  *
  * @param version the source epoch after the change
  */

@@ -24,7 +24,8 @@
 <rect x="104" y="221.0" width="38" height="38" rx="9" fill="#EAF0F6" stroke="none" stroke-width="1.2"/>
 <g transform="translate(111,228.0) scale(1.000)" fill="none" stroke="#3E6D9C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.8 3.8-5.5 7.5-5.5s6.7 1.7 7.5 5.5"/></g>
 <text x="156" y="236.0" font-size="16" fill="#17222E" font-weight="620" text-anchor="start">Requester</text>
-<text x="156" y="258.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">“Return on day 21?”</text>
+<text x="156" y="258.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">“Open project doc?”</text>
+<text x="156" y="274.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Project ended 21 days ago</text>
 <rect x="88" y="330" width="232" height="104" rx="11" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="104" y="363.0" width="38" height="38" rx="9" fill="#EAF0F6" stroke="none" stroke-width="1.2"/>
 <g transform="translate(111,370.0) scale(1.000)" fill="none" stroke="#3E6D9C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M10.8 7 6.4 16.8M13.2 7l4.4 9.8M7.4 19h9.2"/></g>
@@ -42,7 +43,7 @@
 <line x1="204" y1="434" x2="204" y2="492" stroke="#17222E" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ar-ink)"/>
 <text x="216" y="470" font-size="12.5" fill="#8A95A3" font-weight="650" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">2.</text>
 <rect x="404" y="140" width="384" height="560" rx="14" fill="#F1F4F7" stroke="#D9DFE7" stroke-width="1.1"/>
-<text x="422" y="167" font-size="11.5" fill="#8A95A3" font-weight="650" text-anchor="start" letter-spacing="1.6">FIVE CACHE STORES</text>
+<text x="422" y="167" font-size="11.5" fill="#8A95A3" font-weight="650" text-anchor="start" letter-spacing="1.6">FIVE CACHE LAYERS</text>
 <rect x="428" y="196" width="336" height="84" rx="11" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="444" y="219.0" width="38" height="38" rx="9" fill="#E7F2F1" stroke="none" stroke-width="1.2"/>
 <g transform="translate(451,226.0) scale(1.000)" fill="none" stroke="#0E7C7B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></g>
@@ -67,7 +68,7 @@
 <rect x="444" y="619.0" width="38" height="38" rx="9" fill="#E7F2F1" stroke="none" stroke-width="1.2"/>
 <g transform="translate(451,626.0) scale(1.000)" fill="none" stroke="#0E7C7B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 6.2a4.6 4.6 0 0 0-6.1 6.1L3 18l3 3 5.7-5.7a4.6 4.6 0 0 0 6.1-6.1L14 13l-3-3z"/></g>
 <text x="496" y="634.0" font-size="16" fill="#17222E" font-weight="620" text-anchor="start">Tool result</text>
-<text x="496" y="656.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">eligibility result</text>
+<text x="496" y="656.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">access result</text>
 <path d="M320,382 L350.0,382.0 Q362,382 362.0,370.0 L362.0,250.0 Q362,238 374.0,238.0 L420,238" fill="none" stroke="#17222E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar-ink)"/>
 <text x="330" y="368" font-size="12.5" fill="#8A95A3" font-weight="650" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">3.</text>
 <path d="M764,238 L808.0,238.0 Q820,238 820.0,250.0 L820,638" fill="none" stroke="#5F6B78" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -100,7 +101,7 @@
 <rect x="1236" y="217.0" width="38" height="38" rx="9" fill="#E4E9F0" stroke="none" stroke-width="1.2"/>
 <g transform="translate(1243,224.0) scale(1.000)" fill="none" stroke="#1B2A3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
 <text x="1288" y="232.0" font-size="16" fill="#17222E" font-weight="620" text-anchor="start">Policy service</text>
-<text x="1288" y="254.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">v18 · 14-day window</text>
+<text x="1288" y="254.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">v18 · 14 days after project end</text>
 <rect x="1220" y="292" width="292" height="80" rx="11" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="1236" y="313.0" width="38" height="38" rx="9" fill="#E4E9F0" stroke="none" stroke-width="1.2"/>
 <g transform="translate(1243,320.0) scale(1.000)" fill="none" stroke="#1B2A3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.4 2.4"/></g>
@@ -120,32 +121,32 @@
 <text x="1022" y="318" font-size="12" fill="#5F6B78" font-weight="400" text-anchor="start">which entries depend on it?</text>
 <path d="M1136,392 L1154.0,392.0 Q1166,392 1166.0,404.0 L1166.0,416.0 Q1166,428 1178.0,428.0 L1212,428" fill="none" stroke="#17222E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar-ink)"/>
 <text x="1148" y="454" font-size="12" fill="#5F6B78" font-weight="400" text-anchor="start">validate</text>
-<rect x="884" y="740" width="252" height="96" rx="11" fill="#FFFFFF" stroke="#BFDCC9" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="884" y="740" width="208" height="96" rx="11" fill="#FFFFFF" stroke="#BFDCC9" stroke-width="1.2" filter="url(#sh)"/>
 <rect x="900" y="769.0" width="38" height="38" rx="9" fill="#E9F4EC" stroke="none" stroke-width="1.2"/>
 <g transform="translate(907,776.0) scale(1.000)" fill="none" stroke="#1E7A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></g>
 <text x="952" y="784.0" font-size="16" fill="#17222E" font-weight="620" text-anchor="start">Use / answer</text>
 <text x="952" y="806.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">only if validated</text>
 <path d="M950,510 L950.0,688.0 Q950,700 950.0,712.0 L950,732" fill="none" stroke="#1E7A4C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar-green)"/>
 <text x="962" y="640" font-size="12.5" fill="#8A95A3" font-weight="650" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">6.</text>
-<rect x="1168" y="740" width="160" height="96" rx="11" fill="#FFFFFF" stroke="#E4CDA8" stroke-width="1.2" filter="url(#sh)"/>
-<rect x="1184" y="769.0" width="38" height="38" rx="9" fill="#FBF1E2" stroke="none" stroke-width="1.2"/>
-<g transform="translate(1191,776.0) scale(1.000)" fill="none" stroke="#C26A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.3 14.5l2 2 3.6-3.8"/></g>
-<text x="1236" y="784.0" font-size="15" fill="#17222E" font-weight="620" text-anchor="start">Final check</text>
-<text x="1236" y="806.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">eligibility, just</text>
-<text x="1236" y="822.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">before acting</text>
-<rect x="1360" y="740" width="148" height="96" rx="11" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
-<rect x="1376" y="769.0" width="38" height="38" rx="9" fill="#E7F2F1" stroke="none" stroke-width="1.2"/>
-<g transform="translate(1383,776.0) scale(1.000)" fill="none" stroke="#0E7C7B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.4 5.2a3.4 3.4 0 0 0 4.8 0zM19 6l-2.4 5.2a3.4 3.4 0 0 0 4.8 0z"/></g>
-<text x="1428" y="784.0" font-size="15" fill="#17222E" font-weight="620" text-anchor="start">Refund</text>
-<text x="1428" y="806.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">if eligible</text>
-<text x="1428" y="822.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">under v18</text>
-<line x1="1136" y1="788" x2="1160" y2="788" stroke="#17222E" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ar-ink)"/>
-<text x="1138" y="776" font-size="12.5" fill="#8A95A3" font-weight="650" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">7.</text>
-<line x1="1328" y1="788" x2="1352" y2="788" stroke="#17222E" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ar-ink)"/>
-<text x="1332" y="776" font-size="12.5" fill="#8A95A3" font-weight="650" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">8.</text>
-<path d="M1248,740 L1248.0,552.0 Q1248,540 1260.0,540.0 L1354.0,540.0 Q1366,540 1366.0,528.0 L1366,476" fill="none" stroke="#5F6B78" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ar-muted)"/>
-<text x="1260" y="620" font-size="12" fill="#5F6B78" font-weight="400" text-anchor="start">authoritative</text>
-<text x="884" y="872" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Day 21 &gt; 14 days <tspan font-family="DejaVu Sans">→</tspan> no refund. The cached “yes” never reaches the refund action.</text>
+<rect x="1116" y="740" width="176" height="96" rx="11" fill="#FFFFFF" stroke="#E4CDA8" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="1132" y="769.0" width="38" height="38" rx="9" fill="#FBF1E2" stroke="none" stroke-width="1.2"/>
+<g transform="translate(1139,776.0) scale(1.000)" fill="none" stroke="#C26A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.3 14.5l2 2 3.6-3.8"/></g>
+<text x="1184" y="784.0" font-size="15" fill="#17222E" font-weight="620" text-anchor="start">Final check</text>
+<text x="1184" y="806.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">authorization,</text>
+<text x="1184" y="822.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">before granting</text>
+<rect x="1316" y="740" width="192" height="96" rx="11" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="1332" y="769.0" width="38" height="38" rx="9" fill="#E7F2F1" stroke="none" stroke-width="1.2"/>
+<g transform="translate(1339,776.0) scale(1.000)" fill="none" stroke="#0E7C7B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.4 2.4"/></g>
+<text x="1384" y="784.0" font-size="15" fill="#17222E" font-weight="620" text-anchor="start">Access grant</text>
+<text x="1384" y="806.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">if allowed</text>
+<text x="1384" y="822.0" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">under v18</text>
+<line x1="1092" y1="788" x2="1108" y2="788" stroke="#17222E" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ar-ink)"/>
+<text x="1094" y="776" font-size="12.5" fill="#8A95A3" font-weight="650" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">7.</text>
+<line x1="1292" y1="788" x2="1308" y2="788" stroke="#17222E" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ar-ink)"/>
+<text x="1294" y="776" font-size="12.5" fill="#8A95A3" font-weight="650" text-anchor="start" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">8.</text>
+<path d="M1204,740 L1204.0,552.0 Q1204,540 1216.0,540.0 L1354.0,540.0 Q1366,540 1366.0,528.0 L1366,476" fill="none" stroke="#5F6B78" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4" marker-end="url(#ar-muted)"/>
+<text x="1216" y="620" font-size="12" fill="#5F6B78" font-weight="400" text-anchor="start">authoritative</text>
+<text x="884" y="872" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Day 21 &gt; 14 days <tspan font-family="DejaVu Sans">→</tspan> no access grant. The cached “yes” never opens the document.</text>
 <rect x="404" y="930" width="1132" height="118" rx="14" fill="#FDF8EF" stroke="#E4CDA8" stroke-width="1.2" stroke-dasharray="7 6"/>
 <rect x="432" y="966" width="42" height="42" rx="9" fill="#FBF1E2" stroke="none" stroke-width="1.2"/>
 <g transform="translate(439,973) scale(1.167)" fill="none" stroke="#C26A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="4.5" rx="1.5"/><rect x="4" y="14.5" width="16" height="4.5" rx="1.5"/><path d="M7 7.2h.01M7 16.7h.01"/></g>
@@ -155,6 +156,6 @@
 <line x1="1524" y1="510" x2="1524" y2="922" stroke="#C26A0A" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ar-amber)"/>
 <text x="1512" y="720" font-size="12" fill="#C26A0A" font-weight="400" text-anchor="end">publish</text>
 <line x1="500" y1="930" x2="500" y2="708" stroke="#C26A0A" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ar-amber)"/>
-<text x="512" y="846" font-size="12" fill="#C26A0A" font-weight="400" text-anchor="start">invalidate dependents in every store</text>
+<text x="512" y="846" font-size="12" fill="#C26A0A" font-weight="400" text-anchor="start">invalidate dependents in every layer</text>
 <text x="64" y="1088" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Events make caches converge eventually. Validation is what protects the request that arrives before the event does.</text>
 </svg>

@@ -1,19 +1,19 @@
 %% Policy-change overview — paste into Eraser, Mermaid Live, or BlockDiagram
 flowchart LR
     subgraph SRC["Source of truth"]
-        POL["Policy service<br/>v17 · 30 days → v18 · 14 days<br/>commits 09:00, no grandfathering"]
-        CUST["Customer asks, 09:07<br/>Can I return this on day 21?"]
+        POL["Policy service<br/>contractor access to project documents<br/>v17 · 30 days after project end → v18 · 14 days<br/>commits 09:00, no grandfathering"]
+        CON["Contractor asks, 09:07<br/>Open this project document?<br/>project ended 21 days ago · day 21 > 14"]
     end
-    subgraph LAYERS["Reuse layers"]
+    subgraph LAYERS["Reuse layers — what each one holds"]
         KV["GPU KV / prefix<br/>prefix state only — not the rule"]
-        SEM["Semantic answer<br/>cached answer: Yes, 30 days"]
+        SEM["Semantic answer<br/>cached answer: Yes, you can open it"]
         RET["Retrieval / vector<br/>policy chunk quoting v17"]
-        MEM["Agent memory<br/>stored claim: customer eligible"]
-        TOOL["Tool result<br/>eligibility result: eligible = true"]
+        MEM["Agent memory<br/>stored claim: contractor has access"]
+        TOOL["Tool result<br/>access result: access = true"]
     end
-    subgraph OUT["What the customer hears"]
-        BAD["Without coherence<br/>Yes, return it on day 21."]
-        GOOD["With coherence<br/>No — the window is 14 days."]
+    subgraph OUT["What the contractor hears"]
+        BAD["Without coherence<br/>Yes, you can open it."]
+        GOOD["With coherence<br/>No — access ended after 14 days.<br/>Cannot verify: do not grant access or open it."]
     end
     POL -. "change event" .-> KV
     POL -.-> SEM

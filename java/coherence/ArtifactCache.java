@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * One cache node's store. It applies invalidation events early (evict on
+ * One cache node's entry map. It applies invalidation events early (evict on
  * update/delete, quarantine on permission revoke), but serving still goes
  * through {@link Validator}, because events can be delayed or lost.
  *
@@ -89,7 +89,7 @@ public final class ArtifactCache {
 
     /**
      * Applies one invalidation event. Duplicate event ids and versions that
-     * are not newer than the local epoch (out-of-order delivery) are ignored.
+     * are not newer than the local epoch (out-of-sequence delivery) are ignored.
      * Returns the number of entries evicted or quarantined. Entries that do
      * not depend on the changed source are left untouched and stay reusable.
      */
@@ -98,7 +98,7 @@ public final class ArtifactCache {
             return 0; // duplicate delivery
         }
         if (event.version() <= localEpoch(event.sourceId())) {
-            return 0; // out-of-order: a newer epoch was already applied
+            return 0; // out-of-sequence: a newer epoch was already applied
         }
         localEpochs.put(event.sourceId(), event.version());
         if (event.type() == InvalidationEvent.Type.DELETE

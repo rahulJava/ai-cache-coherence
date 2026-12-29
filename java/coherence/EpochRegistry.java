@@ -9,7 +9,7 @@ import java.util.Optional;
  *
  * <p>Epochs only move forward: {@link #advance(SourceState)} ignores a state
  * whose version is not greater than the version already recorded, which is
- * what makes duplicate and out-of-order invalidation events harmless.
+ * what makes duplicate and out-of-sequence invalidation events harmless.
  * Deleted sources stay in the registry as tombstones so a derived copy
  * restored from a backup or a lagging replica can be recognised and refused
  * instead of resurrecting deleted data.
@@ -30,7 +30,7 @@ public final class EpochRegistry {
     /**
      * Moves a source to a newer state. Returns true if applied; false if the
      * version was not greater than the current epoch (duplicate or
-     * out-of-order delivery), leaving the registry unchanged.
+     * out-of-sequence delivery), leaving the registry unchanged.
      */
     public synchronized boolean advance(SourceState state) {
         SourceState current = states.get(state.sourceId());

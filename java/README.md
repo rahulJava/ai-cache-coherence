@@ -7,7 +7,7 @@ agent memory, tool result) with one validation protocol: every artifact
 carries tenant/permission scope, model/prompt/tool versions, expiry,
 dependencies with observed source versions, and claim-level provenance;
 epochs are checked against a registry before serving, so delayed, lost,
-duplicated, or out-of-order invalidation events cannot make stale,
+duplicated, or out-of-sequence invalidation events cannot make stale,
 deleted, or unauthorized state servable.
 
 Plain Java, no external dependencies, no build tool. Times are logical
@@ -29,7 +29,7 @@ From the repository root:
 ```bash
 ./java/build.sh    # compile java/ + examples/ into java/out
 ./java/test.sh     # build, compile tests/, run the test harness
-java -cp java/out coherence.examples.RetailReturnWindowExample
+java -cp java/out coherence.examples.ContractorAccessExample
 ```
 
 If `java` is not on `PATH`, use `$JAVA_HOME/bin/java` instead.
@@ -43,7 +43,7 @@ it is not JUnit, so there is nothing to download.
 | Path | Contents |
 |---|---|
 | `java/coherence/` | The protocol: `CachedArtifact`, `Dependency`, `Claim`, `SourceState`, `RequestContext`, `EpochRegistry`, `InvalidationEvent`, `EventBus`, `Validator`, `ArtifactCache`, `Replica`, `Router`, and the `CacheKind`/`Outcome`/`Sensitivity`/`Purpose`/`Provenance` enums |
-| `examples/coherence/examples/` | `RetailReturnWindowExample`: policy v17 (30 days) to v18 (14 days), 21-day purchase, delayed invalidation, final eligibility check before refund, safe customer message when eligibility cannot be verified |
+| `examples/coherence/examples/` | `ContractorAccessExample`: access policy v17 (project documents accessible 30 days after project end) to v18 (14 days, no grandfathering), contractor whose project ended 21 days ago, delayed invalidation, final authorization check before any access grant or document opening, safe cannot-verify-access-yet message with retry or escalation when validation is unavailable |
 | `tests/coherence/` | `CoherenceTests` harness |
 | `docs/java-uml.md` | Class diagram and design notes (`docs/figures/uml.puml`, `docs/figures/uml.svg`) |
 
@@ -58,7 +58,7 @@ it is not JUnit, so there is nothing to download.
   opposite: an explicit check that named sources do not affect the
   artifact, so their changes do not invalidate it.
 - Registry outage fails closed for sensitive data and for actions
-  (refund, tool action): `DENY`. Public answers `BYPASS` rather than
+  (access grant, tool action): `DENY`. Public answers `BYPASS` rather than
   serving unverified state.
 - A claim supported by three sources with one revoked is quarantined and
   reassessed: it survives on the remaining two sources and the artifact

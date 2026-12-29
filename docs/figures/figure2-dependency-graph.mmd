@@ -1,13 +1,13 @@
 %% Figure 2 · What one policy change invalidates
-%% Policy v18 commits: return window 30 days → 14 days
+%% Policy v18 commits: contractor access 30 days → 14 days after project end
 flowchart LR
-    P["Policy v17<br/>evidence · 30-day window<br/>SUPERSEDED"]
+    P["Policy v17<br/>evidence · 30 days after project end<br/>SUPERSEDED"]
     C["Retrieved chunk<br/>retrieval / vector, quoting v17<br/>REVALIDATED"]
-    A["Cached answer<br/>semantic cache: Yes, 30 days<br/>BLOCKED"]
-    M["Agent claim<br/>agent memory: customer eligible<br/>REGENERATED"]
-    E["Eligibility conclusion<br/>tool result: eligible = true<br/>REGENERATED"]
-    R["Pending refund<br/>action waiting to execute<br/>BLOCKED — HELD"]
-    P -->|"1"| C -->|"2"| A -->|"3"| M -->|"4"| E -->|"5"| R
-    IE["Independent evidence<br/>delivery date, order record<br/>UNCHANGED"]
-    UC["Unrelated claim<br/>agent memory: address confirmed<br/>UNAFFECTED"]
+    A["Cached answer<br/>semantic cache: Yes, you can open it<br/>BLOCKED"]
+    M["Agent claim<br/>agent memory: contractor has access<br/>REGENERATED"]
+    E["Access conclusion<br/>tool result: access = true<br/>REGENERATED"]
+    G["Pending access grant<br/>action waiting to execute<br/>BLOCKED — HELD"]
+    P -->|"1"| C -->|"2"| A -->|"3"| M -->|"4"| E -->|"5"| G
+    IE["Independent evidence<br/>project end date, from the project record<br/>UNCHANGED"]
+    UC["Unrelated claim<br/>agent memory: team roster confirmed<br/>UNAFFECTED"]
     IE --> UC

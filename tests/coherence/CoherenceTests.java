@@ -1,10 +1,10 @@
 package coherence;
 
-import coherence.examples.RetailReturnWindowExample;
-import coherence.examples.RetailReturnWindowExample.Purchase;
-import coherence.examples.RetailReturnWindowExample.RefundDecision;
-import coherence.examples.RetailReturnWindowExample.RefundService;
-import coherence.examples.RetailReturnWindowExample.ReturnPolicy;
+import coherence.examples.ContractorAccessExample;
+import coherence.examples.ContractorAccessExample.AccessRequest;
+import coherence.examples.ContractorAccessExample.AccessDecision;
+import coherence.examples.ContractorAccessExample.AccessService;
+import coherence.examples.ContractorAccessExample.AccessPolicy;
 
 import java.util.List;
 import java.util.Map;
@@ -32,7 +32,7 @@ public final class CoherenceTests {
         incompatibleDeploymentBypasses();
         registryOutageFailsClosed();
         delayedAndLostEventsCannotServeStale();
-        duplicateAndOutOfOrderEventsAreHarmless();
+        duplicateAndOutOfSequenceEventsAreHarmless();
         monotonicEpochsRejectOlderStates();
         unaffectedEntriesRemainReusable();
         revokeQuarantinesInsteadOfDeleting();
@@ -44,8 +44,8 @@ public final class CoherenceTests {
         resurrectionAfterDeleteRejected();
         routerFiltersBeforeLocality();
         routerWithNoCompatibleReplicaReturnsEmpty();
-        retailReturnWindowScenario();
-        retailRefundFinalCheckAndOutage();
+        contractorAccessScenario();
+        contractorAccessFinalCheckAndOutage();
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -149,11 +149,11 @@ public final class CoherenceTests {
 
     private static void missingPermissionDenies() {
         var registry = registryWith("doc-1", 1);
-        var artifact = CachedArtifact.builder("a").requiredPermission("billing:read")
+        var artifact = CachedArtifact.builder("a").requiredPermission("records:read")
                 .dependencies(new Dependency("doc-1", 1)).build();
         check("missing artifact permission denied",
                 VALIDATOR.validate(artifact, ctx(), registry).outcome() == Outcome.DENY);
-        var permitted = RequestContext.builder("tenant-a").permissions("billing:read").build();
+        var permitted = RequestContext.builder("tenant-a").permissions("records:read").build();
         check("with permission the fresh artifact serves",
                 VALIDATOR.validate(artifact, permitted, registry).outcome() == Outcome.SERVE);
     }
@@ -217,9 +217,9 @@ public final class CoherenceTests {
                 .sensitivity(Sensitivity.SENSITIVE).build();
         check("registry outage denies sensitive request (fail closed)",
                 VALIDATOR.validate(artifact, sensitive, registry).outcome() == Outcome.DENY);
-        var refund = RequestContext.builder("tenant-a").purpose(Purpose.REFUND).build();
-        check("registry outage denies refund (fail closed)",
-                VALIDATOR.validate(artifact, refund, registry).outcome() == Outcome.DENY);
+        var accessGrant = RequestContext.builder("tenant-a").purpose(Purpose.ACCESS_GRANT).build();
+        check("registry outage denies access grant (fail closed)",
+                VALIDATOR.validate(artifact, accessGrant, registry).outcome() == Outcome.DENY);
         var toolAction = RequestContext.builder("tenant-a").purpose(Purpose.TOOL_ACTION).build();
         check("registry outage denies tool action (fail closed)",
                 VALIDATOR.validate(artifact, toolAction, registry).outcome() == Outcome.DENY);
@@ -263,13 +263,13 @@ public final class CoherenceTests {
                         && VALIDATOR.validate(artifact, ctx(), registry).outcome() == Outcome.EVICT);
     }
 
-    private static void duplicateAndOutOfOrderEventsAreHarmless() {
+    private static void duplicateAndOutOfSequenceEventsAreHarmless() {
         var cache = new ArtifactCache();
         cache.putUncheckedForSimulation(artifactOn("doc-1", 1));
         var event = InvalidationEvent.of("e1", "doc-1", 3, InvalidationEvent.Type.UPDATE);
         check("first delivery evicts dependent entry", cache.onEvent(event) == 1);
         check("duplicate delivery is a no-op", cache.onEvent(event) == 0);
-        check("out-of-order older event ignored",
+        check("out-of-sequence older event ignored",
                 cache.onEvent(InvalidationEvent.of("e2", "doc-1", 2,
                         InvalidationEvent.Type.UPDATE)) == 0
                         && cache.localEpoch("doc-1") == 3);
@@ -464,51 +464,64 @@ public final class CoherenceTests {
                 decision.chosen().isEmpty() && decision.rejected().size() == 2);
     }
 
-    // ---------- retail example ----------
+    // ---------- contractor access example ----------
 
-    private static void retailReturnWindowScenario() {
+    private static void contractorAccessScenario() {
         var registry = new EpochRegistry();
-        registry.register(SourceState.live(RetailReturnWindowExample.POLICY_SOURCE, "tenant-a", 17));
+        registry.register(SourceState.live(ContractorAccessExample.POLICY_SOURCE, "tenant-a", 17));
         var cachedAnswer = CachedArtifact.builder("answer")
-                .payload("Eligible for a return")
-                .dependencies(new Dependency(RetailReturnWindowExample.POLICY_SOURCE, 17))
+                .payload("Access allowed: the contractor may open the project document")
+                .dependencies(new Dependency(ContractorAccessExample.POLICY_SOURCE, 17))
                 .build();
-        check("retail: cached answer serves under policy v17 (30-day window)",
+        check("contractor access: cached answer serves under policy v17 "
+                        + "(30 days after project end)",
                 VALIDATOR.validate(cachedAnswer, ctx(), registry).outcome() == Outcome.SERVE);
-        check("retail: 21-day purchase eligible under v17, not under v18",
-                new ReturnPolicy(17, 30).eligible(21) && !new ReturnPolicy(18, 14).eligible(21));
+        check("contractor access: project ended 21 days ago, access allowed "
+                        + "under v17, not under v18",
+                new AccessPolicy(17, 30).allowsAccess(21)
+                        && !new AccessPolicy(18, 14).allowsAccess(21));
 
-        registry.advance(SourceState.live(RetailReturnWindowExample.POLICY_SOURCE, "tenant-a", 18));
-        check("retail: cached v17 answer evicted after policy v18 (14-day window)",
+        registry.advance(SourceState.live(ContractorAccessExample.POLICY_SOURCE, "tenant-a", 18));
+        check("contractor access: cached v17 answer rejected after policy v18 "
+                        + "(14 days after project end)",
                 VALIDATOR.validate(cachedAnswer, ctx(), registry).outcome() == Outcome.EVICT);
     }
 
-    private static void retailRefundFinalCheckAndOutage() {
-        var refunds = new RefundService(Map.of(
-                17, new ReturnPolicy(17, 30),
-                18, new ReturnPolicy(18, 14)));
+    private static void contractorAccessFinalCheckAndOutage() {
+        var access = new AccessService(Map.of(
+                17, new AccessPolicy(17, 30),
+                18, new AccessPolicy(18, 14)));
         var registry = new EpochRegistry();
-        registry.register(SourceState.live(RetailReturnWindowExample.POLICY_SOURCE, "tenant-a", 18));
+        registry.register(SourceState.live(ContractorAccessExample.POLICY_SOURCE, "tenant-a", 18));
 
-        RefundDecision denied = refunds.authorizeRefund(new Purchase("o1", 21, 4_999), registry);
-        check("retail: final check denies refund for 21-day purchase under v18",
+        AccessDecision denied = access.authorizeAccess(
+                new AccessRequest("contractor-1", "project-document-1", 21), registry);
+        check("contractor access: final authorization denies access when the "
+                        + "project ended 21 days ago under v18",
                 !denied.approved());
-        RefundDecision approved = refunds.authorizeRefund(new Purchase("o2", 10, 4_999), registry);
-        check("retail: final check approves refund inside the 14-day window",
+        AccessDecision approved = access.authorizeAccess(
+                new AccessRequest("contractor-1", "project-document-1", 10), registry);
+        check("contractor access: final authorization approves access inside "
+                        + "14 days after project end",
                 approved.approved());
 
         registry.setAvailable(false);
-        RefundDecision unverified = refunds.authorizeRefund(new Purchase("o3", 10, 4_999), registry);
-        check("retail: outage approves no refund and makes no promise",
+        AccessDecision unverified = access.authorizeAccess(
+                new AccessRequest("contractor-1", "project-document-1", 10), registry);
+        check("contractor access: outage grants no access, opens no document, "
+                        + "and makes no promise",
                 !unverified.approved()
-                        && unverified.customerMessage().contains("no refund has been issued"));
-        var refundCtx = RequestContext.builder("tenant-a")
-                .sensitivity(Sensitivity.SENSITIVE).purpose(Purpose.REFUND).build();
+                        && unverified.userMessage().contains("cannot verify access yet")
+                        && unverified.userMessage().contains("no access has been granted")
+                        && unverified.userMessage().contains("no document has been opened"));
+        var accessCtx = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.SENSITIVE).purpose(Purpose.ACCESS_GRANT).build();
         var cachedAnswer = CachedArtifact.builder("answer")
-                .dependencies(new Dependency(RetailReturnWindowExample.POLICY_SOURCE, 18))
+                .dependencies(new Dependency(ContractorAccessExample.POLICY_SOURCE, 18))
                 .build();
-        check("retail: outage denies refund request against cache (fail closed)",
-                VALIDATOR.validate(cachedAnswer, refundCtx, registry).outcome() == Outcome.DENY);
+        check("contractor access: outage denies access grant request against "
+                        + "cache (fail closed)",
+                VALIDATOR.validate(cachedAnswer, accessCtx, registry).outcome() == Outcome.DENY);
     }
 
     private CoherenceTests() {
