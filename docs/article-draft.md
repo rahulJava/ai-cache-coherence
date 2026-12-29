@@ -137,7 +137,7 @@ Return to 9:07. The cached result names policy v17, but the epoch has advanced. 
 
 Five caches are fine. Five independent versions of reality are not.
 
-Companion repository: link to be added at publication.
+Companion repository and release: https://github.com/rahulJava/ai-cache-coherence/releases/tag/v1.0.0
 
 ## About the author
 
