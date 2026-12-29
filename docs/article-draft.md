@@ -28,13 +28,13 @@ Not every architecture has all five layers, and boundaries vary, but the pattern
 | Agent memory | Summaries, facts, conclusions | Re-reading history, re-deriving context | Conclusion outlives its evidence or permission | Provenance, source status, scope, reassessment |
 | Tool-result cache | Access, status and record responses | External calls | Decision replayed after state changed | Authoritative version or recheck before commit |
 
-These layers fail differently. A KV cache does not normally produce an old access answer itself; vLLM's prefix-caching configuration concerns shared computation, correct only if the prefix is identical in context [5]. A semantic cache can skip the whole reasoning path. Enterprise retrieval writing treats event-based invalidation as part of keeping answers current [1], and recent work on semantic caching for private AI argues a hit should be re-authorized and checked against dependency revisions, not admitted on similarity alone [2]. Those mechanisms are not new in isolation. The gap is one coherence discipline across all five layers and pending actions.
+These layers fail differently. A KV cache does not normally produce an old access answer itself; prefix caching concerns shared computation, correct only if the prefix is identical in context. A semantic cache can skip the whole reasoning path. Recent work on semantic caching for private AI argues a hit should be re-authorized and checked against dependency revisions, not admitted on similarity alone [1]. Those mechanisms are not new in isolation. The gap is one coherence discipline across all five layers and pending actions.
 
 ## A TTL is a guess, not coherence
 
 Expire answers after an hour, refresh the index nightly, keep tool results five minutes. TTLs are a useful backstop, but they say how old an entry is, not whether its facts are still true. A policy can change one minute after caching, leaving 59 minutes of confident error. A permission can be revoked seconds after a summary is written. Shortening the TTL narrows the window and raises cost; it cannot distinguish a stale public description from a stale access promise.
 
-FreshCache, a July 2026 preprint on freshness-aware semantic caching, treats reuse as a risk decision against per-tier error budgets [3]. That helps with public, probabilistic freshness. It cannot prove a known-superseded policy or revoked permission is absent. Risk-based expiry decides when to recheck, not whether a specific dependency is still valid.
+FreshCache, a July 2026 preprint on freshness-aware semantic caching, treats reuse as a risk decision against per-tier error budgets [2]. That helps with public, probabilistic freshness. It cannot prove a known-superseded policy or revoked permission is absent. Risk-based expiry decides when to recheck, not whether a specific dependency is still valid.
 
 ## What happens when AI remembers a conclusion after its evidence disappears?
 
@@ -44,7 +44,7 @@ Deleting the source is not enough; deleting everything is too much. Quarantine t
 
 Blocking reuse differs from physical erasure. Stop serving the memory immediately while replicas, indexes, backups and logs are cleaned up separately. For sensitive material, the read path must refuse it before erasure completes everywhere, or "deleted" means only one table no longer shows it.
 
-With incomplete lineage, the safe options are broader quarantine, reconstruction from authorized sources, or retirement. Guessing it is probably unaffected is how revoked material survives. Provenance can itself be sensitive, so keep identifiers, versions and hashes under access control, not copied source text. A December 2026 IETF Internet-Draft, still work in progress, explores transitive revocation and non-revival for derived memory [4]. Read it as a proposal, not a settled standard.
+With incomplete lineage, the safe options are broader quarantine, reconstruction from authorized sources, or retirement. Guessing it is probably unaffected is how revoked material survives. Provenance can itself be sensitive, so keep identifiers, versions and hashes under access control, not copied source text. A December 2026 IETF Internet-Draft, still work in progress, explores transitive revocation and non-revival for derived memory [3]. Read it as a proposal, not a settled standard.
 
 [[FIGURE:figure2]]
 
@@ -145,8 +145,6 @@ Rahul Ratra is a Staff Software Engineer working on large-scale distributed syst
 
 ## References
 
-1. Beyond Simple Lookups: Building Enterprise-Grade RAG Systems, The AI Journal. https://aijourn.com/beyond-simple-lookups-building-enterprise-grade-rag-systems/
-2. Semantic Caching for Private AI: Security, Freshness, Cost, VDF. https://vdf.ai/blog/semantic-caching-private-ai-security-freshness/
-3. Muhammad Mansoor, Tahir Ahmad and Yeo-Chan Yoon, Risk-Constrained Freshness-Aware Semantic Caching for Open-Web Retrieval-Augmented LLMs, arXiv:2607.04281, preprint submitted 5 July 2026. https://arxiv.org/abs/2607.04281
-4. Sangam Das, Derived-Memory Provenance Erasure, Non-Revival and Task-Preserving Context Minimization for AI Agents, draft-das-agent-memory-erasure-minimization-00, Internet-Draft, work in progress, December 2026, expires 4 June 2027. https://datatracker.ietf.org/doc/draft-das-agent-memory-erasure-minimization/00/
-5. vLLM cache configuration documentation. https://docs.vllm.ai/en/latest/api/vllm/config/cache/
+1. Semantic Caching for Private AI: Security, Freshness, Cost, VDF. https://vdf.ai/blog/semantic-caching-private-ai-security-freshness/
+2. Muhammad Mansoor, Tahir Ahmad and Yeo-Chan Yoon, Risk-Constrained Freshness-Aware Semantic Caching for Open-Web Retrieval-Augmented LLMs, arXiv:2607.04281, preprint submitted 5 July 2026. https://arxiv.org/abs/2607.04281
+3. Sangam Das, Derived-Memory Provenance Erasure, Non-Revival and Task-Preserving Context Minimization for AI Agents, draft-das-agent-memory-erasure-minimization-00, Internet-Draft, work in progress, December 2026, expires 4 June 2027. https://datatracker.ietf.org/doc/draft-das-agent-memory-erasure-minimization/00/
