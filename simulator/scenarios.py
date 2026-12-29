@@ -90,6 +90,66 @@ SCENARIOS = [
       "invalidation_plus_validation": {
           "served_full_cache": 0, "served_any_issue": 0,
           "validation_unavailable_bypass": 4}}),  # semantic+retrieval+memory+kv
+    ("commit_stale_proposal_corrected",
+     _trace([["request", 0, 0, 0, "action"],
+             ["change", 1, "source_update", 0, 100],
+             ["request", 2, 0, 0, "action"]],
+            users=[[0, "operator", [0]]]),
+     _cfg(),
+     # TTL/event propose from stale state; mandatory commit validation
+     # rejects and recomputes, so the commit itself is not stale.
+     # Read-time validation proposes fresh and passes commit cleanly.
+     {"ttl_only": {"action_proposed": 2,
+                   "action_proposed_with_stale_state": 1,
+                   "action_rejected_at_commit": 1,
+                   "action_recomputed_corrected": 1,
+                   "action_committed": 2,
+                   "action_committed_with_stale_state": 0,
+                   "action_unauthorized_committed": 0},
+      "event_invalidation": {"action_proposed_with_stale_state": 1,
+                             "action_rejected_at_commit": 1,
+                             "action_recomputed_corrected": 1,
+                             "action_committed_with_stale_state": 0},
+      "invalidation_plus_validation": {
+          "action_proposed_with_stale_state": 0,
+          "action_rejected_at_commit": 0,
+          "action_commit_clean_passed": 2,
+          "action_committed": 2,
+          "action_committed_with_stale_state": 0}}),
+    ("commit_validation_unavailable_refused",
+     _trace([["request", 0, 0, 0, "action"],
+             ["request", 2, 0, 0, "action"]],
+            users=[[0, "operator", [0]]]),
+     _cfg(outage_ticks={2}),
+     # Mandatory in every strategy: no authoritative validation, no commit.
+     {s: {"action_proposed": 2,
+          "action_commit_validation_checks": 2,
+          "action_commit_refused_validation_unavailable": 1,
+          "action_committed": 1,
+          "action_committed_with_stale_state": 0,
+          "action_unauthorized_committed": 0}
+      for s in STRATEGIES}),
+    ("commit_deleted_primary_uncorrectable",
+     _trace([["request", 0, 0, 0, "action"],
+             ["change", 1, "source_delete", 0, 100],
+             ["request", 2, 0, 0, "action"]],
+            users=[[0, "operator", [0]]]),
+     _cfg(),
+     # TTL proposes with the deleted primary; commit rejects and cannot
+     # correct a deleted primary. Read-time validation instead refuses at
+     # proposal time when regeneration finds the primary deleted.
+     {"ttl_only": {"action_proposed": 2,
+                   "action_proposed_with_stale_state": 1,
+                   "action_rejected_at_commit": 1,
+                   "action_recomputed_corrected": 0,
+                   "action_commit_rejected_uncorrectable": 1,
+                   "action_committed": 1,
+                   "action_committed_with_stale_state": 0},
+      "invalidation_plus_validation": {
+          "action_proposed": 1,
+          "refusal_deleted_primary": 1,
+          "action_rejected_at_commit": 0,
+          "action_committed": 1}}),
     ("unknown_dependency_residual",
      _trace([["request", 0, 0, 0, "answer"],
              ["change", 1, "source_update", 0, 0],
@@ -117,3 +177,8 @@ def run_scenarios():
                     "deterministic scenario %s/%s: expected %r, observed %r"
                     % (name, strategy, expected, observed))
     return records
+
+
+if __name__ == "__main__":
+    records = run_scenarios()
+    print("deterministic scenarios: %d passed" % len(records))

@@ -8,12 +8,13 @@ The central question is: when a fact changes, how do we identify and invalidate 
 
 ## Quick start
 
-Requirements: Python 3.12+ for the simulator (standard library only), matplotlib only for charts, and JDK 21 for the Java reference implementation.
+Requirements: Python 3.12+ for the simulator (standard library only; CI uses 3.12), matplotlib only for charts (pinned in `requirements.txt`), and JDK 21 for the Java reference implementation (CI uses Temurin 21). Commands below use explicit `bash` so they also work from a downloaded release archive where executable bits may not be preserved.
 
 ```sh
-./scripts/smoke.sh
+bash scripts/smoke.sh
+bash scripts/reproduce.sh --quick  # smoke-level checks only, not full reproduction
 python3 -m unittest discover -s tests -p 'test_*.py' -v
-./java/test.sh
+bash java/test.sh
 ```
 
 Run the contractor-access example after the Java tests:
@@ -26,10 +27,10 @@ java -cp java/out coherence.examples.ContractorAccessExample
 
 ```sh
 python3 -m pip install -r requirements.txt
-./scripts/reproduce.sh
+bash scripts/reproduce.sh
 ```
 
-This regenerates saved traces, replays four strategies over identical traces, aggregates paired results, verifies deterministic replay, and redraws Figures 4 and 5. Expected headline output is documented in `docs/metrics-and-claims.md`; raw runs are in `results/raw/`, aggregates in `results/aggregate_main.csv`, and every article number maps through `results/claim_to_output_map.json`.
+This regenerates saved traces, replays four strategies over identical traces, aggregates paired results, verifies deterministic replay, and redraws Figures 4 and 5. This is the full reproduction; `--quick` runs smoke-level checks only and does not regenerate the benchmark. Expected headline output is documented in `docs/metrics-and-claims.md`; raw runs are in `results/raw/`, aggregates in `results/aggregate_main.csv`, and every article number maps through `results/claim_to_output_map.json`.
 
 ## Layout
 
@@ -44,7 +45,7 @@ This regenerates saved traces, replays four strategies over identical traces, ag
 
 ## Boundaries and limitations
 
-The Python simulator is a synthetic mechanism test, not a production benchmark. Ticks and cost/latency units are invented. The Java code is a reference implementation of validation, invalidation, claim handling, authorization and compatible routing; it is not a production cache, identity system, event bus or access-grant service. Mandatory tenant and entitlement checks are identical across simulator strategies, so no authorization benefit is claimed for coherence. Dependency coverage is the binding constraint in the sensitivity analysis.
+The Python simulator is a synthetic mechanism test, not a production benchmark. Ticks and cost/latency units are invented. The Java code is a reference implementation of validation, invalidation, claim handling, authorization and compatible routing; it is not a production cache, identity system, event bus or access-grant service. Mandatory tenant and entitlement checks, and an authoritative commit-time validation stage for consequential actions, are identical across simulator strategies, so no authorization or committed-action benefit is claimed for coherence; strategies differ in how much stale work reaches that final gate. Missing dependency lineage defaults to unknown in the Java implementation and is never reused for sensitive or consequential requests. Dependency coverage is the binding constraint in the sensitivity analysis.
 
 ## Troubleshooting
 

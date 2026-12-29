@@ -151,7 +151,10 @@ def figure5():
     _line_panel(axes[0], cov, "coverage_pct",
                 "A. Dependency coverage", "captured dependencies (%)",
                 reverse=True)
-    # TTL references: invariant to coverage/delay/availability by construction.
+    # TTL references: invariant to coverage/delay for served content.
+    # (Availability now affects commit refusal in every strategy; the
+    # availability panel plots served content issues for the two
+    # event/validation strategies, as before.)
     y_short = float(main["short_ttl"]["any_content_issue_rate_of_served_pct_mean"])
     axes[0].axhline(y_short, linestyle="--", color=COLORS["short_ttl"],
                     alpha=0.8, label="Short TTL reference (%.3g%%)" % y_short)

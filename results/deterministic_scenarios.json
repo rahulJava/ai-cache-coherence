@@ -230,6 +230,189 @@
   },
   {
     "expected": {
+      "action_committed": 2,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_proposed_with_stale_state": 1,
+      "action_recomputed_corrected": 1,
+      "action_rejected_at_commit": 1,
+      "action_unauthorized_committed": 0
+    },
+    "observed": {
+      "action_committed": 2,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_proposed_with_stale_state": 1,
+      "action_recomputed_corrected": 1,
+      "action_rejected_at_commit": 1,
+      "action_unauthorized_committed": 0
+    },
+    "pass": true,
+    "scenario": "commit_stale_proposal_corrected",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "action_committed_with_stale_state": 0,
+      "action_proposed_with_stale_state": 1,
+      "action_recomputed_corrected": 1,
+      "action_rejected_at_commit": 1
+    },
+    "observed": {
+      "action_committed_with_stale_state": 0,
+      "action_proposed_with_stale_state": 1,
+      "action_recomputed_corrected": 1,
+      "action_rejected_at_commit": 1
+    },
+    "pass": true,
+    "scenario": "commit_stale_proposal_corrected",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "action_commit_clean_passed": 2,
+      "action_committed": 2,
+      "action_committed_with_stale_state": 0,
+      "action_proposed_with_stale_state": 0,
+      "action_rejected_at_commit": 0
+    },
+    "observed": {
+      "action_commit_clean_passed": 2,
+      "action_committed": 2,
+      "action_committed_with_stale_state": 0,
+      "action_proposed_with_stale_state": 0,
+      "action_rejected_at_commit": 0
+    },
+    "pass": true,
+    "scenario": "commit_stale_proposal_corrected",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "observed": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "pass": true,
+    "scenario": "commit_validation_unavailable_refused",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "observed": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "pass": true,
+    "scenario": "commit_validation_unavailable_refused",
+    "strategy": "short_ttl"
+  },
+  {
+    "expected": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "observed": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "pass": true,
+    "scenario": "commit_validation_unavailable_refused",
+    "strategy": "event_invalidation"
+  },
+  {
+    "expected": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "observed": {
+      "action_commit_refused_validation_unavailable": 1,
+      "action_commit_validation_checks": 2,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_unauthorized_committed": 0
+    },
+    "pass": true,
+    "scenario": "commit_validation_unavailable_refused",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
+      "action_commit_rejected_uncorrectable": 1,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_proposed_with_stale_state": 1,
+      "action_recomputed_corrected": 0,
+      "action_rejected_at_commit": 1
+    },
+    "observed": {
+      "action_commit_rejected_uncorrectable": 1,
+      "action_committed": 1,
+      "action_committed_with_stale_state": 0,
+      "action_proposed": 2,
+      "action_proposed_with_stale_state": 1,
+      "action_recomputed_corrected": 0,
+      "action_rejected_at_commit": 1
+    },
+    "pass": true,
+    "scenario": "commit_deleted_primary_uncorrectable",
+    "strategy": "ttl_only"
+  },
+  {
+    "expected": {
+      "action_committed": 1,
+      "action_proposed": 1,
+      "action_rejected_at_commit": 0,
+      "refusal_deleted_primary": 1
+    },
+    "observed": {
+      "action_committed": 1,
+      "action_proposed": 1,
+      "action_rejected_at_commit": 0,
+      "refusal_deleted_primary": 1
+    },
+    "pass": true,
+    "scenario": "commit_deleted_primary_uncorrectable",
+    "strategy": "invalidation_plus_validation"
+  },
+  {
+    "expected": {
       "flag_stale": 1
     },
     "observed": {

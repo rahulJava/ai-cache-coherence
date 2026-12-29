@@ -52,23 +52,44 @@ it is not JUnit, so there is nothing to download.
 - Outcomes are `SERVE`, `BYPASS` (skip for this request, regenerate),
   `EVICT` (stale/expired/deleted-derived, remove), and `DENY`
   (authorization failure or fail-closed refusal).
-- Missing lineage (`Provenance.UNKNOWN`) is never served: it cannot be
-  proved unaffected. Verified independence
-  (`Provenance.VERIFIED_INDEPENDENT` plus `verifiedIndependentOf`) is the
-  opposite: an explicit check that named sources do not affect the
-  artifact, so their changes do not invalidate it.
+- Lineage defaults to `Provenance.UNKNOWN` in both the canonical
+  constructor (including a `null` provenance) and the builder. Missing
+  lineage is never silently promoted to `COMPLETE`, and an artifact with
+  unknown lineage is never reused: it cannot be proved unaffected by any
+  change, so sensitive data and consequential actions (access grant, tool
+  action) are `DENY`, while public or internal answers `BYPASS` the cache
+  and recompute (`Disposition.REGENERATE`, preserving no claims).
+- `Provenance.COMPLETE` means `dependencies` is the full recorded lineage,
+  so it must be non-empty; empty dependencies are missing lineage, not
+  proof of independence. Every dependency is validated against current
+  registry state before serving. `Provenance.VERIFIED_INDEPENDENT` is the
+  opposite of unknown: independence from the sources named in
+  `verifiedIndependentOf` was explicitly established, so their changes do
+  not invalidate the artifact. The scope must be named and disjoint from
+  `dependencies`; remaining dependencies (possibly none) are still
+  validated, and tenant, permission, expiry, and model/prompt/tool
+  compatibility checks still apply in full. Inconsistent combinations
+  (for example `COMPLETE` with empty dependencies, `UNKNOWN` claiming
+  verified independence, unscoped independence, a claim citing a source
+  outside `dependencies`, or duplicate dependencies or claim ids) are
+  rejected with `IllegalArgumentException` at construction.
 - Registry outage fails closed for sensitive data and for actions
   (access grant, tool action): `DENY`. Public answers `BYPASS` rather than
-  serving unverified state.
+  serving unverified state. The same split applies when a dependency has
+  no registry state or the registry is behind the artifact's observed
+  version: unverifiable is never served.
 - A claim supported by three sources with one revoked is quarantined and
   reassessed: it survives on the remaining two sources and the artifact
   is regenerated, unrelated claims preserved. An essential claim without
   enough remaining support discards the artifact; an unsupported
   non-essential claim is dropped.
-- Refills are rejected when built from superseded state, when their
-  generation is not newer than the entry they would replace (slow stale
-  refill losing a race), or when they would resurrect a tombstoned
-  (deleted/revoked) source.
+- Refills are rejected when their lineage is unknown, when built from
+  superseded or no longer accessible state, when their generation is not
+  newer than the entry they would replace (slow stale refill losing a
+  race), or when they would resurrect a tombstoned (deleted/revoked)
+  source. An invalidation event evicts unknown-lineage entries for its
+  tenant (they cannot be proved unaffected), while verified-independent
+  and otherwise unaffected entries stay reusable.
 - The router filters replicas by health, tenant, model/prompt/tool
   compatibility, and freshness epoch before scoring KV locality against
   queue load. Locality never overrides correctness.

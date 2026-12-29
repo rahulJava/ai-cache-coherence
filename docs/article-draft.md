@@ -14,6 +14,8 @@ Telling the contractor they can access the documents is not the same as granting
 
 That leads to the question this article is organized around: when a fact changes, how do we identify and invalidate every cached answer, memory, derived conclusion and pending action that depended on it?
 
+The engineering judgment behind the design in this article is simple to state and hard to retrofit: before reusing anything, ask which facts support it, which changes would invalidate it, which decisions need authoritative verification rather than a good-looking cache hit, and what the system does when dependency tracking is incomplete. Teams that cannot answer those questions do not have a caching strategy; they have several independent bets that yesterday is still true.
+
 If it cannot verify the current policy, the safe message is: "I cannot verify your access yet, so I should not tell you that you can access these documents, and I will not grant access or open them. I can retry, or escalate this before you rely on an answer."
 
 ## Five places where yesterday survives
@@ -46,7 +48,7 @@ Blocking reuse differs from physical erasure. Stop serving the memory immediatel
 
 With incomplete lineage, the safe options are broader quarantine, reconstruction from authorized sources, or retirement. Guessing it is probably unaffected is how revoked material survives. Provenance can itself be sensitive, so keep identifiers, versions and hashes under access control, not copied source text. A December 2026 IETF Internet-Draft, still work in progress, explores transitive revocation and non-revival for derived memory [3]. Read it as a proposal, not a settled standard.
 
-[[FIGURE:figure2]]
+[[FIGURE:figure1]]
 
 ## A coherence protocol in five rules
 
@@ -65,22 +67,33 @@ This needs shared dependency metadata and read-time validation across separate c
 Cache layers keep their own eviction and latency profiles. They cannot keep separate notions of whether v17 is current.
 
 ```java
-Decision validate(Entry e, Request r, Registry reg) {
-    if (!e.tenantId().equals(r.tenantId()) || !r.authorizedFor(e.scope())) return DENY;
-    if (e.deleted() || e.dependencies().isEmpty()) return EVICT;
-    for (Dependency d : e.dependencies()) {
-        var current = reg.current(d.id());          // version, epoch, deleted flag
-        if (current == null || current.deleted()) return EVICT;
-        if (current.epoch() != d.epoch() || !current.version().equals(d.version()))
-            return BYPASS; // recompute from authoritative sources; do not serve stale
+// Simplified excerpt of the tested Validator (full code linked below).
+// Epochs are monotonic source revisions: each dependency records the
+// source version it observed; the registry holds the current version.
+ValidationResult validate(CachedArtifact a, RequestContext ctx, EpochRegistry reg) {
+    if (!a.tenantId().equals(ctx.tenantId())) return deny("cross-tenant");
+    if (!ctx.hasPermission(a.requiredPermission())) return deny("missing permission");
+    if (!reg.isAvailable())
+        return ctx.failClosed() ? deny("registry unavailable") : bypass("cannot verify");
+    if (ctx.now() >= a.expiresAt()) return evict("expired");
+    if (a.provenance() == Provenance.UNKNOWN)   // default when lineage is missing
+        return ctx.failClosed() ? deny("unknown lineage") : bypass("recompute");
+    if (incompatibleModelPromptOrTool(a, ctx)) return bypass("incompatible deployment");
+    for (Dependency d : a.dependencies()) {
+        SourceState cur = reg.state(d.sourceId()).orElse(null);
+        if (cur == null || cur.version() < d.observedVersion())
+            return ctx.failClosed() ? deny("unverifiable") : bypass("unverifiable");
+        if (revokedFor(cur, ctx)) return deny("source access revoked");
+        if (cur.deleted() || cur.version() > d.observedVersion())
+            return evict("source deleted or superseded");
     }
-    return SERVE;
+    return serve(); // complete lineage, or scoped verified independence
 }
 ```
 
-Bypass means recompute, evict means never offer it again, deny means this requester must not receive it even if another could.
+Bypass means recompute through an authorized path, evict means never offer that entry again, and deny means this requester must not receive it even if another could. Missing lineage defaults to unknown, never to complete: an artifact with no recorded dependencies is not independent, it is unproven. The full tested implementation, including claim-level reassessment under quarantine, is at https://github.com/rahulJava/ai-cache-coherence/blob/v1.1.0/java/coherence/Validator.java
 
-[[FIGURE:figure1]]
+[[FIGURE:figure2]]
 
 ## Not every answer needs the same guarantee
 
@@ -97,9 +110,9 @@ Bounded staleness is acceptable only where the bound is stated and the error abs
 
 ## The 9:00 race
 
-At 9:00:00.000 the policy changes and the epoch advances. At +50 milliseconds the invalidation event is in flight. At +100 milliseconds a request reads an answer built under the old epoch. At +300 milliseconds the event arrives and evicts it.
+At 09:00:00.000 policy v18 is committed and the authoritative revision advances; an asynchronous invalidation event is published. At about +50 milliseconds a request arrives while that event is still in transit. At about +100 milliseconds the cache layers return a candidate answer built under v17. The orchestrator validates the candidate against the registry, which returns the current revision, v18, so the validation gate rejects the v17 candidate and the answer is recomputed under v18. Final authorization then denies access, because 21 days exceeds the 14-day window. At about +300 milliseconds the delayed invalidation event reaches the cache layers and evicts the stale copies. Correctness never depended on waiting for it.
 
-If the +100 millisecond request only listens for events, it serves stale data. If it validates epoch against the registry, it bypasses. State the assumption plainly: delivery may lag, so consequential correctness cannot depend on events alone. Events clean up; read-time validation protects the decision. Low-risk public content may accept that stale read inside a declared bound. An access decision should not.
+Because invalidation events can arrive late, an access decision must be checked against an authoritative source that reflects the latest committed policy. That carries a consistency assumption worth naming: the registry read used for validation must reflect the committed change, through a linearizable or read-your-writes read. A lagging registry replica cannot independently guarantee freshness, so if the registry cannot prove it is current, sensitive requests fail closed: no cached access decision is trusted, no access is granted, no document is opened, and the requester is told access cannot currently be verified. Events clean up; read-time validation protects the decision. Low-risk public content may accept a stale read inside a declared bound. An access decision should not.
 
 [[FIGURE:figure3]]
 
@@ -117,9 +130,22 @@ A deterministic simulation checks protocol logic under controlled change rates. 
 
 The companion simulator saves one workload trace per seed before any strategy runs, then replays identical requests, identities, entitlements and truth changes under four strategies: TTL only, short TTL, event invalidation, and invalidation plus read-time validation. The main run uses 10 seeds, 15,000 requests per seed, 150,000 requests per strategy, multi-layer answer, summary and action pipelines, artifacts with two to four dependencies, 98% dependency coverage, 99% registry availability and propagation delays. Mandatory tenant and entitlement checks are identical in every strategy, so coherence gets no benefit from authorization.
 
-Pooled content issues, meaning stale, deleted or unauthorized material actually served, were 4,476 of 138,467 served requests for TTL only (3.233%), 165 of 138,374 for short TTL (0.119%), 212 of 138,373 for event invalidation (0.153%), and 109 of 138,372 for invalidation plus validation (0.079%). Unauthorized disclosure was zero in every strategy because the entitlement gate was mandatory. Short TTL nearly matched validation on content issues but served any layer from cache for only 40.14% of requests at 10.94 synthetic cost units per request. Validation served 78.77% from some cache layer at 5.81 units, versus 80.54% and 5.05 units for TTL only. The paired validation improvement over TTL was 3.154 percentage points on average across seeds, with standard deviation 0.850. At 90% dependency coverage, validation content issues rose to 0.287%; coverage, not event speed, became the binding constraint. These are synthetic paired comparisons, not production rates.
+A content issue is stale, deleted or unauthorized material actually served; its rate uses served requests as the denominator. Cache reuse is the share of all requests served from at least one cache layer, which is different from merely finding a candidate: candidates can be rejected by validation, and that rejection is the mechanism working, not a failed lookup. Cost is in synthetic units per request, including read-time validation and the commit-time check described below, so the strategies are compared on equal terms.
 
-Report stale reuse removed, hit rate given up and validation load together.
+| Strategy | Content issue rate | Cache reuse | Synthetic cost/request |
+|---|---|---|---|
+| TTL only | 3.233% (4,476 / 138,467 served) | 80.54% | 5.14 |
+| Short TTL | 0.119% (165 / 138,374 served) | 40.14% | 11.01 |
+| Event invalidation | 0.153% (212 / 138,373 served) | 79.63% | 5.41 |
+| Invalidation + validation | 0.079% (109 / 138,372 served) | 78.77% | 5.88 |
+
+The trade-off is the finding. Short TTL nearly matches validation on content issues, but it buys that safety by giving up most reuse: 40.14% of requests served from cache at 11.01 synthetic cost units, about 1.87 times the cost of invalidation plus validation, which keeps 78.77% reuse. Event invalidation alone is cheap and effective until an event is delayed or a dependency was never recorded; those are exactly the cases read-time validation exists to catch. No strategy here is universally optimal. A public help page and an access decision should not pay the same price for freshness, which is why the guarantee table earlier matters more than any single row.
+
+Unauthorized disclosure was zero in every strategy, because mandatory tenant and entitlement checks were identical across strategies. That zero belongs to the authorization gate, not to coherence, and this article does not claim otherwise. The paired improvement of validation over TTL only was 3.154 percentage points on average across the ten seeds (standard deviation 0.850). These are synthetic paired comparisons under stated assumptions, not production rates.
+
+Why do 109 content issues remain under validation? Because validation can only inspect recorded dependencies. At 98% dependency coverage, roughly two in every hundred dependencies were never captured, so an artifact can pass every check the system knows how to run while still resting on a fact that changed. That is different from explicitly unknown provenance, which the protocol handles conservatively by bypassing or denying: the residual failures come from dependencies the system failed to discover at all, compounded in some runs by delayed events and registry unavailability. The sensitivity analysis makes the point directly. At 100% captured dependencies, validation produced zero observed content issues in this simulation; at 90% coverage the rate rose to 0.287%. Coverage, not event speed, is the binding constraint, and complete capture in a simulator is not a promise of zero failures in production, where lineage is messier than any trace generator.
+
+Actions need one more distinction. Before commit, the strategies proposed stale-state actions at very different rates: 782 of 26,413 proposed actions under TTL only, 27 under short TTL, 36 under event invalidation and 26 under validation, each out of 26,412 proposed. Those are proposals, not executions. The simulator therefore adds a separate authoritative commit-time stage, identical for every strategy, which re-verifies current state, policy and authorization immediately before an action commits, at a charged cost of 0.4 synthetic units per proposed action. Stale proposals are rejected and recomputed where possible; 306 proposals per strategy were refused outright when validation was unavailable, failing closed. After that stage, committed actions carrying stale state were zero in every strategy, as were unauthorized committed actions. That zero is a property of the shared mandatory commit check, not of any caching strategy. What coherence changes is how much wrong work reaches that gate: 771 rejected proposals under TTL only, against 26 under validation. Report the layers separately, or the final safeguard hides the very differences the experiment was built to measure.
 
 [[FIGURE:figure4]]
 
@@ -137,7 +163,7 @@ Back to 9:07. The cached result names policy v17, but the epoch has advanced. Va
 
 Five caches are fine. Five independent versions of reality are not.
 
-Companion repository and release: https://github.com/rahulJava/ai-cache-coherence/releases/tag/v1.0.0
+Companion repository and release: https://github.com/rahulJava/ai-cache-coherence/releases/tag/v1.1.0
 
 ## About the author
 

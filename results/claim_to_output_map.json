@@ -24,10 +24,76 @@
         "numerator": 4476,
         "pct": 3.232539160955318
       }
-    }
+    },
+    "verification": [
+      {
+        "expected": 4476,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.any_content_issue_rate_of_served.numerator"
+      },
+      {
+        "expected": 138467,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.any_content_issue_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 3.233,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.any_content_issue_rate_of_served.pct"
+      },
+      {
+        "expected": 165,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.any_content_issue_rate_of_served.numerator"
+      },
+      {
+        "expected": 138374,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.any_content_issue_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.119,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.any_content_issue_rate_of_served.pct"
+      },
+      {
+        "expected": 212,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.any_content_issue_rate_of_served.numerator"
+      },
+      {
+        "expected": 138373,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.any_content_issue_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.153,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.any_content_issue_rate_of_served.pct"
+      },
+      {
+        "expected": 109,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.any_content_issue_rate_of_served.numerator"
+      },
+      {
+        "expected": 138372,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.any_content_issue_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.079,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.any_content_issue_rate_of_served.pct"
+      }
+    ]
   },
   {
-    "claim": "Unauthorized disclosure actually served is zero in every strategy under the identical mandatory entitlement gate; prevented disclosures are counted separately",
+    "claim": "Unauthorized disclosure actually served is zero in every strategy under the identical mandatory entitlement gate; prevented disclosures are counted separately. The zero is retained under the mandatory gates and is not credited to cache coherence or to the commit stage",
     "metric": "flag_unauthorized (mean) and prevented_disclosure_candidates (mean)",
     "output": "results/aggregate_main.json",
     "values": {
@@ -47,7 +113,880 @@
         "prevented_mean": 813.7,
         "unauthorized_mean": 0.0
       }
-    }
+    },
+    "verification": [
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only.flag_unauthorized.mean"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl.flag_unauthorized.mean"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation.flag_unauthorized.mean"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation.flag_unauthorized.mean"
+      },
+      {
+        "decimals": 1,
+        "expected": 813.7,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only.prevented_disclosure_candidates.mean"
+      },
+      {
+        "decimals": 1,
+        "expected": 634.4,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl.prevented_disclosure_candidates.mean"
+      },
+      {
+        "decimals": 1,
+        "expected": 812.6,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation.prevented_disclosure_candidates.mean"
+      },
+      {
+        "decimals": 1,
+        "expected": 813.9,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation.prevented_disclosure_candidates.mean"
+      }
+    ]
+  },
+  {
+    "claim": "Pre-commit proposed stale actions per strategy (proposal stage only; nothing has committed yet)",
+    "metric": "_pooled_rates.action_proposed_stale_rate_of_proposed",
+    "output": "results/aggregate_main.json",
+    "values": {
+      "event_invalidation": {
+        "denominator": 26412,
+        "numerator": 36,
+        "pct": 0.13630168105406634
+      },
+      "invalidation_plus_validation": {
+        "denominator": 26412,
+        "numerator": 26,
+        "pct": 0.09844010298349236
+      },
+      "short_ttl": {
+        "denominator": 26412,
+        "numerator": 27,
+        "pct": 0.10222626079054975
+      },
+      "ttl_only": {
+        "denominator": 26413,
+        "numerator": 782,
+        "pct": 2.9606633097338433
+      }
+    },
+    "verification": [
+      {
+        "expected": 782,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_proposed_stale_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26413,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_proposed_stale_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 2.961,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_proposed_stale_rate_of_proposed.pct"
+      },
+      {
+        "expected": 27,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_proposed_stale_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_proposed_stale_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.102,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_proposed_stale_rate_of_proposed.pct"
+      },
+      {
+        "expected": 36,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_proposed_stale_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_proposed_stale_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.136,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_proposed_stale_rate_of_proposed.pct"
+      },
+      {
+        "expected": 26,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_proposed_stale_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_proposed_stale_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.098,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_proposed_stale_rate_of_proposed.pct"
+      }
+    ]
+  },
+  {
+    "claim": "Mandatory commit-time validation outcomes per strategy: rejected at commit, recomputed/corrected, prevented by final authorization, refused when validation unavailable, committed, committed with stale state, unauthorized committed (identical stage in all four strategies)",
+    "metric": "_pooled_rates.action_rejected_at_commit_rate_of_checked, _pooled_rates.action_recomputed_corrected_rate_of_rejected, _pooled_rates.action_prevented_by_authorization_rate_of_checked, _pooled_rates.action_refused_unavailable_rate_of_proposed, _pooled_rates.action_committed_rate_of_proposed, _pooled_rates.action_committed_stale_rate_of_committed, _pooled_rates.action_unauthorized_committed_rate_of_committed",
+    "output": "results/aggregate_main.json",
+    "values": {
+      "event_invalidation": {
+        "committed": {
+          "denominator": 26412,
+          "numerator": 26106,
+          "pct": 98.84143571104043
+        },
+        "committed_with_stale_state": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "prevented_by_authorization": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "recomputed_corrected": {
+          "denominator": 35,
+          "numerator": 35,
+          "pct": 100.0
+        },
+        "refused_validation_unavailable": {
+          "denominator": 26412,
+          "numerator": 306,
+          "pct": 1.1585642889595638
+        },
+        "rejected_at_commit": {
+          "denominator": 26106,
+          "numerator": 35,
+          "pct": 0.13406879644526162
+        },
+        "unauthorized_committed": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        }
+      },
+      "invalidation_plus_validation": {
+        "committed": {
+          "denominator": 26412,
+          "numerator": 26106,
+          "pct": 98.84143571104043
+        },
+        "committed_with_stale_state": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "prevented_by_authorization": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "recomputed_corrected": {
+          "denominator": 26,
+          "numerator": 26,
+          "pct": 100.0
+        },
+        "refused_validation_unavailable": {
+          "denominator": 26412,
+          "numerator": 306,
+          "pct": 1.1585642889595638
+        },
+        "rejected_at_commit": {
+          "denominator": 26106,
+          "numerator": 26,
+          "pct": 0.09959396307362292
+        },
+        "unauthorized_committed": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        }
+      },
+      "short_ttl": {
+        "committed": {
+          "denominator": 26412,
+          "numerator": 26106,
+          "pct": 98.84143571104043
+        },
+        "committed_with_stale_state": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "prevented_by_authorization": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "recomputed_corrected": {
+          "denominator": 27,
+          "numerator": 27,
+          "pct": 100.0
+        },
+        "refused_validation_unavailable": {
+          "denominator": 26412,
+          "numerator": 306,
+          "pct": 1.1585642889595638
+        },
+        "rejected_at_commit": {
+          "denominator": 26106,
+          "numerator": 27,
+          "pct": 0.10342450011491611
+        },
+        "unauthorized_committed": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        }
+      },
+      "ttl_only": {
+        "committed": {
+          "denominator": 26413,
+          "numerator": 26106,
+          "pct": 98.8376935599894
+        },
+        "committed_with_stale_state": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "prevented_by_authorization": {
+          "denominator": 26107,
+          "numerator": 0,
+          "pct": 0.0
+        },
+        "recomputed_corrected": {
+          "denominator": 771,
+          "numerator": 770,
+          "pct": 99.87029831387808
+        },
+        "refused_validation_unavailable": {
+          "denominator": 26413,
+          "numerator": 306,
+          "pct": 1.1585204255480257
+        },
+        "rejected_at_commit": {
+          "denominator": 26107,
+          "numerator": 771,
+          "pct": 2.9532309342321983
+        },
+        "unauthorized_committed": {
+          "denominator": 26106,
+          "numerator": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    "verification": [
+      {
+        "expected": 771,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_rejected_at_commit_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26107,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_rejected_at_commit_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 2.953,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_rejected_at_commit_rate_of_checked.pct"
+      },
+      {
+        "expected": 27,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_rejected_at_commit_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_rejected_at_commit_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.103,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_rejected_at_commit_rate_of_checked.pct"
+      },
+      {
+        "expected": 35,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_rejected_at_commit_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_rejected_at_commit_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.134,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_rejected_at_commit_rate_of_checked.pct"
+      },
+      {
+        "expected": 26,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_rejected_at_commit_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_rejected_at_commit_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.1,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_rejected_at_commit_rate_of_checked.pct"
+      },
+      {
+        "expected": 770,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_recomputed_corrected_rate_of_rejected.numerator"
+      },
+      {
+        "expected": 771,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_recomputed_corrected_rate_of_rejected.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 99.87,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_recomputed_corrected_rate_of_rejected.pct"
+      },
+      {
+        "expected": 27,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_recomputed_corrected_rate_of_rejected.numerator"
+      },
+      {
+        "expected": 27,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_recomputed_corrected_rate_of_rejected.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 100.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_recomputed_corrected_rate_of_rejected.pct"
+      },
+      {
+        "expected": 35,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_recomputed_corrected_rate_of_rejected.numerator"
+      },
+      {
+        "expected": 35,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_recomputed_corrected_rate_of_rejected.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 100.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_recomputed_corrected_rate_of_rejected.pct"
+      },
+      {
+        "expected": 26,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_recomputed_corrected_rate_of_rejected.numerator"
+      },
+      {
+        "expected": 26,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_recomputed_corrected_rate_of_rejected.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 100.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_recomputed_corrected_rate_of_rejected.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_prevented_by_authorization_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26107,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_prevented_by_authorization_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_prevented_by_authorization_rate_of_checked.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_prevented_by_authorization_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_prevented_by_authorization_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_prevented_by_authorization_rate_of_checked.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_prevented_by_authorization_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_prevented_by_authorization_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_prevented_by_authorization_rate_of_checked.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_prevented_by_authorization_rate_of_checked.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_prevented_by_authorization_rate_of_checked.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_prevented_by_authorization_rate_of_checked.pct"
+      },
+      {
+        "expected": 306,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_refused_unavailable_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26413,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_refused_unavailable_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 1.159,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_refused_unavailable_rate_of_proposed.pct"
+      },
+      {
+        "expected": 306,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_refused_unavailable_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_refused_unavailable_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 1.159,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_refused_unavailable_rate_of_proposed.pct"
+      },
+      {
+        "expected": 306,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_refused_unavailable_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_refused_unavailable_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 1.159,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_refused_unavailable_rate_of_proposed.pct"
+      },
+      {
+        "expected": 306,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_refused_unavailable_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_refused_unavailable_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 1.159,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_refused_unavailable_rate_of_proposed.pct"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_committed_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26413,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_committed_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 98.838,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_committed_rate_of_proposed.pct"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_committed_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_committed_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 98.841,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_committed_rate_of_proposed.pct"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_committed_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_committed_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 98.841,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_committed_rate_of_proposed.pct"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_committed_rate_of_proposed.numerator"
+      },
+      {
+        "expected": 26412,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_committed_rate_of_proposed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 98.841,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_committed_rate_of_proposed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_committed_stale_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_committed_stale_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_committed_stale_rate_of_committed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_committed_stale_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_committed_stale_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_committed_stale_rate_of_committed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_committed_stale_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_committed_stale_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_committed_stale_rate_of_committed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_committed_stale_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_committed_stale_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_committed_stale_rate_of_committed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_unauthorized_committed_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_unauthorized_committed_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.action_unauthorized_committed_rate_of_committed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_unauthorized_committed_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_unauthorized_committed_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.action_unauthorized_committed_rate_of_committed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_unauthorized_committed_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_unauthorized_committed_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.action_unauthorized_committed_rate_of_committed.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_unauthorized_committed_rate_of_committed.numerator"
+      },
+      {
+        "expected": 26106,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_unauthorized_committed_rate_of_committed.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.action_unauthorized_committed_rate_of_committed.pct"
+      }
+    ]
+  },
+  {
+    "claim": "Commit-validation and commit-recompute cost/latency (arbitrary simulation units, mean per proposed action)",
+    "metric": "mean_commit_validation_cost_units_per_proposed, mean_commit_validation_latency_units_per_proposed, mean_commit_recompute_cost_units_per_proposed, mean_commit_recompute_latency_units_per_proposed",
+    "output": "results/aggregate_main.json",
+    "values": {
+      "event_invalidation": {
+        "recompute_cost": 0.003981517761984252,
+        "recompute_latency": 0.10617380698624675,
+        "validation_cost": 0.3999999999999872,
+        "validation_latency": 3.0
+      },
+      "invalidation_plus_validation": {
+        "recompute_cost": 0.0029624348823558675,
+        "recompute_latency": 0.0789982635294898,
+        "validation_cost": 0.3999999999999872,
+        "validation_latency": 3.0
+      },
+      "short_ttl": {
+        "recompute_cost": 0.0030815850378455947,
+        "recompute_latency": 0.08217560100921587,
+        "validation_cost": 0.3999999999999872,
+        "validation_latency": 3.0
+      },
+      "ttl_only": {
+        "recompute_cost": 0.0875031367521946,
+        "recompute_latency": 2.3334169800585225,
+        "validation_cost": 0.3999999999999872,
+        "validation_latency": 3.0
+      }
+    },
+    "verification": [
+      {
+        "decimals": 4,
+        "expected": 0.4,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only.mean_commit_validation_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 3.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only.mean_commit_validation_latency_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.0875,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only.mean_commit_recompute_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 2.3334,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only.mean_commit_recompute_latency_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.4,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl.mean_commit_validation_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 3.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl.mean_commit_validation_latency_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.0031,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl.mean_commit_recompute_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.0822,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl.mean_commit_recompute_latency_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.4,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation.mean_commit_validation_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 3.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation.mean_commit_validation_latency_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.004,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation.mean_commit_recompute_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.1062,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation.mean_commit_recompute_latency_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.4,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation.mean_commit_validation_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 3.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation.mean_commit_validation_latency_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.003,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation.mean_commit_recompute_cost_units_per_proposed.mean"
+      },
+      {
+        "decimals": 4,
+        "expected": 0.079,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation.mean_commit_recompute_latency_units_per_proposed.mean"
+      }
+    ]
   },
   {
     "claim": "Model/prompt mismatch and KV deployment mismatch are separate from the headline content rate",
@@ -102,7 +1041,137 @@
           "pct": 6.513465302201968
         }
       }
-    }
+    },
+    "verification": [
+      {
+        "expected": 9019,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.model_prompt_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138467,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.model_prompt_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 6.513,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.model_prompt_mismatch_rate_of_served.pct"
+      },
+      {
+        "expected": 391,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.model_prompt_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138374,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.model_prompt_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.283,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.model_prompt_mismatch_rate_of_served.pct"
+      },
+      {
+        "expected": 163,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.model_prompt_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138373,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.model_prompt_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.118,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.model_prompt_mismatch_rate_of_served.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.model_prompt_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138372,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.model_prompt_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.model_prompt_mismatch_rate_of_served.pct"
+      },
+      {
+        "expected": 476,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.kv_deployment_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138467,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.kv_deployment_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.344,
+        "file": "results/aggregate_main.json",
+        "pointer": "ttl_only._pooled_rates.kv_deployment_mismatch_rate_of_served.pct"
+      },
+      {
+        "expected": 13,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.kv_deployment_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138374,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.kv_deployment_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.009,
+        "file": "results/aggregate_main.json",
+        "pointer": "short_ttl._pooled_rates.kv_deployment_mismatch_rate_of_served.pct"
+      },
+      {
+        "expected": 60,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.kv_deployment_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138373,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.kv_deployment_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.043,
+        "file": "results/aggregate_main.json",
+        "pointer": "event_invalidation._pooled_rates.kv_deployment_mismatch_rate_of_served.pct"
+      },
+      {
+        "expected": 0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.kv_deployment_mismatch_rate_of_served.numerator"
+      },
+      {
+        "expected": 138372,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.kv_deployment_mismatch_rate_of_served.denominator"
+      },
+      {
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/aggregate_main.json",
+        "pointer": "invalidation_plus_validation._pooled_rates.kv_deployment_mismatch_rate_of_served.pct"
+      }
+    ]
   },
   {
     "claim": "Dependency-coverage sensitivity (100/99/98/95/90%)",
@@ -110,14 +1179,29 @@
     "output": "results/sensitivity_coverage.csv",
     "values": [
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.037861578070573984,
+        "action_proposed_with_stale_state_pooled": 10,
+        "action_recomputed_corrected_pooled": 9,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 9,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.05817440225618112,
         "any_content_issue_rate_ci95_low_pct": 0.024027127788658453,
         "any_content_issue_rate_mean_pct": 0.041100765022419786,
         "any_content_issue_rate_sd_pct": 0.02754672530721557,
         "coverage_pct": 100,
         "deleted_rate_mean_pct": 0.0007182876023559833,
-        "mean_cost_units_per_request": 5.341401666666583,
-        "mean_latency_units_per_request": 123.54723333333334,
+        "mean_commit_recompute_cost_units_per_proposed": 0.001019040718481737,
+        "mean_commit_recompute_latency_units_per_proposed": 0.02717441915951298,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.412013666666579,
+        "mean_latency_units_per_request": 124.08027333333334,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 57,
         "pooled_pct": 0.041193305003902524,
@@ -127,14 +1211,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.0,
+        "action_proposed_with_stale_state_pooled": 0,
+        "action_recomputed_corrected_pooled": 0,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 0,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.0,
         "any_content_issue_rate_ci95_low_pct": 0.0,
         "any_content_issue_rate_mean_pct": 0.0,
         "any_content_issue_rate_sd_pct": 0.0,
         "coverage_pct": 100,
         "deleted_rate_mean_pct": 0.0,
-        "mean_cost_units_per_request": 5.8124773333355035,
-        "mean_latency_units_per_request": 128.57878,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0,
+        "mean_commit_recompute_latency_units_per_proposed": 0.0,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.882909333335457,
+        "mean_latency_units_per_request": 129.10702,
         "pooled_denominator_served": 138371,
         "pooled_numerator": 0,
         "pooled_pct": 0.0,
@@ -144,14 +1243,29 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.05300620929880357,
+        "action_proposed_with_stale_state_pooled": 14,
+        "action_recomputed_corrected_pooled": 13,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 13,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.11799714345485907,
         "any_content_issue_rate_ci95_low_pct": 0.047832826584236036,
         "any_content_issue_rate_mean_pct": 0.08291498501954755,
         "any_content_issue_rate_sd_pct": 0.05660179892371085,
         "coverage_pct": 99,
         "deleted_rate_mean_pct": 0.004335459395312652,
-        "mean_cost_units_per_request": 5.3407689999999155,
-        "mean_latency_units_per_request": 123.53420000000001,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0014703112658450653,
+        "mean_commit_recompute_latency_units_per_proposed": 0.03920830042253508,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.411460999999912,
+        "mean_latency_units_per_request": 124.06937333333333,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 115,
         "pooled_pct": 0.08310929956927703,
@@ -161,14 +1275,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.011358473421172195,
+        "action_proposed_with_stale_state_pooled": 3,
+        "action_recomputed_corrected_pooled": 3,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 3,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.04392801098449522,
         "any_content_issue_rate_ci95_low_pct": 0.013633347721007534,
         "any_content_issue_rate_mean_pct": 0.028780679352751377,
         "any_content_issue_rate_sd_pct": 0.024438810423584388,
         "coverage_pct": 99,
         "deleted_rate_mean_pct": 0.003617326585199113,
-        "mean_cost_units_per_request": 5.812319000002171,
-        "mean_latency_units_per_request": 128.57549999999998,
+        "mean_commit_recompute_cost_units_per_proposed": 0.00033878460810573576,
+        "mean_commit_recompute_latency_units_per_proposed": 0.009034256216152954,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.882811000002124,
+        "mean_latency_units_per_request": 129.10534,
         "pooled_denominator_served": 138371,
         "pooled_numerator": 40,
         "pooled_pct": 0.028907791372469665,
@@ -178,14 +1307,29 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.13630168105406634,
+        "action_proposed_with_stale_state_pooled": 36,
+        "action_recomputed_corrected_pooled": 35,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 35,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.2282050904289446,
         "any_content_issue_rate_ci95_low_pct": 0.07856698330461542,
         "any_content_issue_rate_mean_pct": 0.15338603686678,
         "any_content_issue_rate_sd_pct": 0.12071358246661963,
         "coverage_pct": 98,
         "deleted_rate_mean_pct": 0.006518904892342929,
-        "mean_cost_units_per_request": 5.339850666666581,
-        "mean_latency_units_per_request": 123.51363333333333,
+        "mean_commit_recompute_cost_units_per_proposed": 0.003981517761984252,
+        "mean_commit_recompute_latency_units_per_proposed": 0.10617380698624675,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.410982666666579,
+        "mean_latency_units_per_request": 124.06053999999999,
         "pooled_denominator_served": 138373,
         "pooled_numerator": 212,
         "pooled_pct": 0.15320907980603152,
@@ -195,14 +1339,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.09844010298349236,
+        "action_proposed_with_stale_state_pooled": 26,
+        "action_recomputed_corrected_pooled": 26,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 26,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.10913260042805588,
         "any_content_issue_rate_ci95_low_pct": 0.04849107152979713,
         "any_content_issue_rate_mean_pct": 0.0788118359789265,
         "any_content_issue_rate_sd_pct": 0.04891973268199459,
         "coverage_pct": 98,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 5.812387333335505,
-        "mean_latency_units_per_request": 128.57421333333335,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0029624348823558675,
+        "mean_commit_recompute_latency_units_per_proposed": 0.0789982635294898,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.883339333335458,
+        "mean_latency_units_per_request": 129.11632,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 109,
         "pooled_pct": 0.07877316220044518,
@@ -212,14 +1371,29 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.1703771013175829,
+        "action_proposed_with_stale_state_pooled": 45,
+        "action_recomputed_corrected_pooled": 43,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 43,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.3410966869381945,
         "any_content_issue_rate_ci95_low_pct": 0.18694314962719602,
         "any_content_issue_rate_mean_pct": 0.2640199182826953,
         "any_content_issue_rate_sd_pct": 0.12435619573329168,
         "coverage_pct": 95,
         "deleted_rate_mean_pct": 0.013038980606804404,
-        "mean_cost_units_per_request": 5.338292999999913,
-        "mean_latency_units_per_request": 123.48153333333332,
+        "mean_commit_recompute_cost_units_per_proposed": 0.004894054977791178,
+        "mean_commit_recompute_latency_units_per_proposed": 0.1305081327410981,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.409584999999912,
+        "mean_latency_units_per_request": 124.03270666666667,
         "pooled_denominator_served": 138378,
         "pooled_numerator": 365,
         "pooled_pct": 0.26377025249678415,
@@ -229,14 +1403,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.12872936543995153,
+        "action_proposed_with_stale_state_pooled": 34,
+        "action_recomputed_corrected_pooled": 34,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 34,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.19129906569663818,
         "any_content_issue_rate_ci95_low_pct": 0.11653599778751365,
         "any_content_issue_rate_mean_pct": 0.15391753174207592,
         "any_content_issue_rate_sd_pct": 0.060311627411907154,
         "coverage_pct": 95,
         "deleted_rate_mean_pct": 0.011585445579402588,
-        "mean_cost_units_per_request": 5.812200333335506,
-        "mean_latency_units_per_request": 128.56952,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0038749720981627934,
+        "mean_commit_recompute_latency_units_per_proposed": 0.10333258928434115,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.883312333335461,
+        "mean_latency_units_per_request": 129.11589333333333,
         "pooled_denominator_served": 138376,
         "pooled_numerator": 213,
         "pooled_pct": 0.15392842689483727,
@@ -246,14 +1435,29 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.2612448886869605,
+        "action_proposed_with_stale_state_pooled": 69,
+        "action_recomputed_corrected_pooled": 67,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 67,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.5461981140603113,
         "any_content_issue_rate_ci95_low_pct": 0.35220546770221167,
         "any_content_issue_rate_mean_pct": 0.44920179088126144,
         "any_content_issue_rate_sd_pct": 0.15649454383039874,
         "coverage_pct": 90,
         "deleted_rate_mean_pct": 0.01955951384525645,
-        "mean_cost_units_per_request": 5.336200666666579,
-        "mean_latency_units_per_request": 123.43493333333333,
+        "mean_commit_recompute_cost_units_per_proposed": 0.007627535768696269,
+        "mean_commit_recompute_latency_units_per_proposed": 0.20340095383190052,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.407972666666578,
+        "mean_latency_units_per_request": 123.99890666666667,
         "pooled_denominator_served": 138382,
         "pooled_numerator": 621,
         "pooled_pct": 0.4487577864173086,
@@ -263,14 +1467,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.2082386793881569,
+        "action_proposed_with_stale_state_pooled": 55,
+        "action_recomputed_corrected_pooled": 55,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 55,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.35142000345250785,
         "any_content_issue_rate_ci95_low_pct": 0.22254602882056668,
         "any_content_issue_rate_mean_pct": 0.28698301613653726,
         "any_content_issue_rate_sd_pct": 0.103963084427473,
         "coverage_pct": 90,
         "deleted_rate_mean_pct": 0.015224160500463912,
-        "mean_cost_units_per_request": 5.813332333335509,
-        "mean_latency_units_per_request": 128.58918,
+        "mean_commit_recompute_cost_units_per_proposed": 0.006267696734102578,
+        "mean_commit_recompute_latency_units_per_proposed": 0.16713857957606873,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.8848643333354635,
+        "mean_latency_units_per_request": 129.14675333333335,
         "pooled_denominator_served": 138380,
         "pooled_numerator": 397,
         "pooled_pct": 0.2868911692441104,
@@ -279,22 +1498,139 @@
         "stale_rate_mean_pct": 0.2717588556360733,
         "strategy": "invalidation_plus_validation"
       }
+    ],
+    "verification": [
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.041,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "100",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.0,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "100",
+          "strategy": "invalidation_plus_validation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.083,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "99",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.029,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "99",
+          "strategy": "invalidation_plus_validation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.153,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "98",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.079,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "98",
+          "strategy": "invalidation_plus_validation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.264,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "95",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.154,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "95",
+          "strategy": "invalidation_plus_validation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.449,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "90",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.287,
+        "file": "results/sensitivity_coverage.csv",
+        "where": {
+          "coverage_pct": "90",
+          "strategy": "invalidation_plus_validation"
+        }
+      }
     ]
   },
   {
-    "claim": "Propagation-delay and registry-availability sensitivity",
-    "metric": "any_content_issue_rate_mean_pct by sweep/strategy",
+    "claim": "Propagation-delay and registry-availability sensitivity (availability swept for all four strategies because commit-time validation needs the authoritative service)",
+    "metric": "any_content_issue_rate_mean_pct by sweep/strategy; action_refused_validation_unavailable_pooled by availability/strategy",
     "output": "results/sensitivity_delay_availability.csv",
     "values": [
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.10222626079054975,
+        "action_proposed_with_stale_state_pooled": 27,
+        "action_recomputed_corrected_pooled": 26,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 26,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.186176227636355,
         "any_content_issue_rate_ci95_low_pct": 0.04559297275415146,
         "any_content_issue_rate_mean_pct": 0.11588460019525323,
         "any_content_issue_rate_sd_pct": 0.1134090016091198,
         "delay_multiplier": 0.0,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 5.339170999999913,
-        "mean_latency_units_per_request": 123.49916666666668,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0029624770435025156,
+        "mean_commit_recompute_latency_units_per_proposed": 0.07899938782673374,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.410122999999912,
+        "mean_latency_units_per_request": 124.04127333333334,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 160,
         "pooled_pct": 0.11563032983551585,
@@ -304,14 +1640,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.09844010298349236,
+        "action_proposed_with_stale_state_pooled": 26,
+        "action_recomputed_corrected_pooled": 26,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 26,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.10913260042805588,
         "any_content_issue_rate_ci95_low_pct": 0.04849107152979713,
         "any_content_issue_rate_mean_pct": 0.0788118359789265,
         "any_content_issue_rate_sd_pct": 0.04891973268199459,
         "delay_multiplier": 0.0,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 5.795478666668816,
-        "mean_latency_units_per_request": 128.19378666666665,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0029624348823558675,
+        "mean_commit_recompute_latency_units_per_proposed": 0.0789982635294898,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.866430666668775,
+        "mean_latency_units_per_request": 128.73589333333334,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 109,
         "pooled_pct": 0.07877316220044518,
@@ -321,14 +1672,29 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.13630168105406634,
+        "action_proposed_with_stale_state_pooled": 36,
+        "action_recomputed_corrected_pooled": 35,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 35,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.2282050904289446,
         "any_content_issue_rate_ci95_low_pct": 0.07856698330461542,
         "any_content_issue_rate_mean_pct": 0.15338603686678,
         "any_content_issue_rate_sd_pct": 0.12071358246661963,
         "delay_multiplier": 1.0,
         "deleted_rate_mean_pct": 0.006518904892342929,
-        "mean_cost_units_per_request": 5.339850666666581,
-        "mean_latency_units_per_request": 123.51363333333333,
+        "mean_commit_recompute_cost_units_per_proposed": 0.003981517761984252,
+        "mean_commit_recompute_latency_units_per_proposed": 0.10617380698624675,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.410982666666579,
+        "mean_latency_units_per_request": 124.06053999999999,
         "pooled_denominator_served": 138373,
         "pooled_numerator": 212,
         "pooled_pct": 0.15320907980603152,
@@ -338,14 +1704,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.09844010298349236,
+        "action_proposed_with_stale_state_pooled": 26,
+        "action_recomputed_corrected_pooled": 26,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 26,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.10913260042805588,
         "any_content_issue_rate_ci95_low_pct": 0.04849107152979713,
         "any_content_issue_rate_mean_pct": 0.0788118359789265,
         "any_content_issue_rate_sd_pct": 0.04891973268199459,
         "delay_multiplier": 1.0,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 5.812387333335505,
-        "mean_latency_units_per_request": 128.57421333333335,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0029624348823558675,
+        "mean_commit_recompute_latency_units_per_proposed": 0.0789982635294898,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.883339333335458,
+        "mean_latency_units_per_request": 129.11632,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 109,
         "pooled_pct": 0.07877316220044518,
@@ -355,14 +1736,29 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.3483265182492806,
+        "action_proposed_with_stale_state_pooled": 92,
+        "action_recomputed_corrected_pooled": 88,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 88,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.36394035010871933,
         "any_content_issue_rate_ci95_low_pct": 0.19706261890569038,
         "any_content_issue_rate_mean_pct": 0.28050148450720486,
         "any_content_issue_rate_sd_pct": 0.13462084728645976,
         "delay_multiplier": 5.0,
         "deleted_rate_mean_pct": 0.018172430816568722,
-        "mean_cost_units_per_request": 5.337030333333241,
-        "mean_latency_units_per_request": 123.45186666666666,
+        "mean_commit_recompute_cost_units_per_proposed": 0.010016552341074934,
+        "mean_commit_recompute_latency_units_per_proposed": 0.2671080624286649,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.409222333333243,
+        "mean_latency_units_per_request": 124.02703999999999,
         "pooled_denominator_served": 138379,
         "pooled_numerator": 388,
         "pooled_pct": 0.28038936543839743,
@@ -372,14 +1768,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.09844010298349236,
+        "action_proposed_with_stale_state_pooled": 26,
+        "action_recomputed_corrected_pooled": 26,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 26,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.11102101782954522,
         "any_content_issue_rate_ci95_low_pct": 0.048064963114196516,
         "any_content_issue_rate_mean_pct": 0.07954299047187087,
         "any_content_issue_rate_sd_pct": 0.050786868724154444,
         "delay_multiplier": 5.0,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 5.843022333335547,
-        "mean_latency_units_per_request": 129.25560666666667,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0029624348823558675,
+        "mean_commit_recompute_latency_units_per_proposed": 0.0789982635294898,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.913974333335494,
+        "mean_latency_units_per_request": 129.79771333333332,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 110,
         "pooled_pct": 0.07949585176191715,
@@ -389,14 +1800,93 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26413,
+        "action_committed_pooled": 26412,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26413,
+        "action_proposed_stale_rate_pct": 2.9606633097338433,
+        "action_proposed_with_stale_state_pooled": 782,
+        "action_recomputed_corrected_pooled": 781,
+        "action_refused_validation_unavailable_pooled": 0,
+        "action_rejected_at_commit_pooled": 782,
+        "action_unauthorized_committed_pooled": 0,
+        "any_content_issue_rate_ci95_high_pct": 3.76288192155711,
+        "any_content_issue_rate_ci95_low_pct": 2.701929821261257,
+        "any_content_issue_rate_mean_pct": 3.2324058714091835,
+        "any_content_issue_rate_sd_pct": 0.8558737564475246,
+        "availability_pct": 100.0,
+        "deleted_rate_mean_pct": 0.17091821731845766,
+        "mean_commit_recompute_cost_units_per_proposed": 0.08876681011383167,
+        "mean_commit_recompute_latency_units_per_proposed": 2.3671149363688446,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.136302666666322,
+        "mean_latency_units_per_request": 120.09542666666667,
+        "pooled_denominator_served": 138467,
+        "pooled_numerator": 4476,
+        "pooled_pct": 3.232539160955318,
+        "seeds": "11;23;37;41;53;67;71;83;97;103",
+        "served_any_cache_rate_mean_pct": 80.53999999999999,
+        "stale_rate_mean_pct": 3.0636539671053065,
+        "strategy": "ttl_only"
+      },
+      {
+        "action_commit_checked_pooled": 26412,
+        "action_committed_pooled": 26412,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.10222626079054975,
+        "action_proposed_with_stale_state_pooled": 27,
+        "action_recomputed_corrected_pooled": 27,
+        "action_refused_validation_unavailable_pooled": 0,
+        "action_rejected_at_commit_pooled": 27,
+        "action_unauthorized_committed_pooled": 0,
+        "any_content_issue_rate_ci95_high_pct": 0.14047537567616739,
+        "any_content_issue_rate_ci95_low_pct": 0.0979596725486393,
+        "any_content_issue_rate_mean_pct": 0.11921752411240334,
+        "any_content_issue_rate_sd_pct": 0.03429756586901352,
+        "availability_pct": 100.0,
+        "deleted_rate_mean_pct": 0.008637354084615143,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0030815850378455947,
+        "mean_commit_recompute_latency_units_per_proposed": 0.08217560100921587,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 11.012010666669296,
+        "mean_latency_units_per_request": 258.79527333333334,
+        "pooled_denominator_served": 138374,
+        "pooled_numerator": 165,
+        "pooled_pct": 0.11924205414311938,
+        "seeds": "11;23;37;41;53;67;71;83;97;103",
+        "served_any_cache_rate_mean_pct": 40.142,
+        "stale_rate_mean_pct": 0.1105801700277882,
+        "strategy": "short_ttl"
+      },
+      {
+        "action_commit_checked_pooled": 26412,
+        "action_committed_pooled": 26412,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.13251552324700894,
+        "action_proposed_with_stale_state_pooled": 35,
+        "action_recomputed_corrected_pooled": 35,
+        "action_refused_validation_unavailable_pooled": 0,
+        "action_rejected_at_commit_pooled": 35,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.22766353389696206,
         "any_content_issue_rate_ci95_low_pct": 0.07763697777346798,
         "any_content_issue_rate_mean_pct": 0.15265025583521502,
         "any_content_issue_rate_sd_pct": 0.12102694562788852,
         "availability_pct": 100.0,
         "deleted_rate_mean_pct": 0.006518904892342929,
-        "mean_cost_units_per_request": 5.339817999999914,
-        "mean_latency_units_per_request": 123.51263333333334,
+        "mean_commit_recompute_cost_units_per_proposed": 0.003981517761984252,
+        "mean_commit_recompute_latency_units_per_proposed": 0.10617380698624675,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.410949999999912,
+        "mean_latency_units_per_request": 124.05954,
         "pooled_denominator_served": 138373,
         "pooled_numerator": 211,
         "pooled_pct": 0.15248639546732382,
@@ -406,14 +1896,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26412,
+        "action_committed_pooled": 26412,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.09844010298349236,
+        "action_proposed_with_stale_state_pooled": 26,
+        "action_recomputed_corrected_pooled": 26,
+        "action_refused_validation_unavailable_pooled": 0,
+        "action_rejected_at_commit_pooled": 26,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.11107808436710703,
         "any_content_issue_rate_ci95_low_pct": 0.05093208835148855,
         "any_content_issue_rate_mean_pct": 0.08100508635929779,
         "any_content_issue_rate_sd_pct": 0.04851998457876702,
         "availability_pct": 100.0,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 5.712213000002036,
-        "mean_latency_units_per_request": 126.26768666666666,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0029624770435025156,
+        "mean_commit_recompute_latency_units_per_proposed": 0.07899938782673374,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.783165000002008,
+        "mean_latency_units_per_request": 126.80979333333335,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 112,
         "pooled_pct": 0.0809412308848611,
@@ -423,14 +1928,93 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 26107,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26413,
+        "action_proposed_stale_rate_pct": 2.9606633097338433,
+        "action_proposed_with_stale_state_pooled": 782,
+        "action_recomputed_corrected_pooled": 770,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 771,
+        "action_unauthorized_committed_pooled": 0,
+        "any_content_issue_rate_ci95_high_pct": 3.76288192155711,
+        "any_content_issue_rate_ci95_low_pct": 2.701929821261257,
+        "any_content_issue_rate_mean_pct": 3.2324058714091835,
+        "any_content_issue_rate_sd_pct": 0.8558737564475246,
+        "availability_pct": 99.0,
+        "deleted_rate_mean_pct": 0.17091821731845766,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0875031367521946,
+        "mean_commit_recompute_latency_units_per_proposed": 2.3334169800585225,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.136082666666321,
+        "mean_latency_units_per_request": 120.08956,
+        "pooled_denominator_served": 138467,
+        "pooled_numerator": 4476,
+        "pooled_pct": 3.232539160955318,
+        "seeds": "11;23;37;41;53;67;71;83;97;103",
+        "served_any_cache_rate_mean_pct": 80.53999999999999,
+        "stale_rate_mean_pct": 3.0636539671053065,
+        "strategy": "ttl_only"
+      },
+      {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.10222626079054975,
+        "action_proposed_with_stale_state_pooled": 27,
+        "action_recomputed_corrected_pooled": 27,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 27,
+        "action_unauthorized_committed_pooled": 0,
+        "any_content_issue_rate_ci95_high_pct": 0.14047537567616739,
+        "any_content_issue_rate_ci95_low_pct": 0.0979596725486393,
+        "any_content_issue_rate_mean_pct": 0.11921752411240334,
+        "any_content_issue_rate_sd_pct": 0.03429756586901352,
+        "availability_pct": 99.0,
+        "deleted_rate_mean_pct": 0.008637354084615143,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0030815850378455947,
+        "mean_commit_recompute_latency_units_per_proposed": 0.08217560100921587,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 11.012010666669296,
+        "mean_latency_units_per_request": 258.79527333333334,
+        "pooled_denominator_served": 138374,
+        "pooled_numerator": 165,
+        "pooled_pct": 0.11924205414311938,
+        "seeds": "11;23;37;41;53;67;71;83;97;103",
+        "served_any_cache_rate_mean_pct": 40.142,
+        "stale_rate_mean_pct": 0.1105801700277882,
+        "strategy": "short_ttl"
+      },
+      {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.13630168105406634,
+        "action_proposed_with_stale_state_pooled": 36,
+        "action_recomputed_corrected_pooled": 35,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 35,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.2282050904289446,
         "any_content_issue_rate_ci95_low_pct": 0.07856698330461542,
         "any_content_issue_rate_mean_pct": 0.15338603686678,
         "any_content_issue_rate_sd_pct": 0.12071358246661963,
         "availability_pct": 99.0,
         "deleted_rate_mean_pct": 0.006518904892342929,
-        "mean_cost_units_per_request": 5.339850666666581,
-        "mean_latency_units_per_request": 123.51363333333333,
+        "mean_commit_recompute_cost_units_per_proposed": 0.003981517761984252,
+        "mean_commit_recompute_latency_units_per_proposed": 0.10617380698624675,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.410982666666579,
+        "mean_latency_units_per_request": 124.06053999999999,
         "pooled_denominator_served": 138373,
         "pooled_numerator": 212,
         "pooled_pct": 0.15320907980603152,
@@ -440,14 +2024,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 26106,
+        "action_committed_pooled": 26106,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.09844010298349236,
+        "action_proposed_with_stale_state_pooled": 26,
+        "action_recomputed_corrected_pooled": 26,
+        "action_refused_validation_unavailable_pooled": 306,
+        "action_rejected_at_commit_pooled": 26,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.10913260042805588,
         "any_content_issue_rate_ci95_low_pct": 0.04849107152979713,
         "any_content_issue_rate_mean_pct": 0.0788118359789265,
         "any_content_issue_rate_sd_pct": 0.04891973268199459,
         "availability_pct": 99.0,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 5.812387333335505,
-        "mean_latency_units_per_request": 128.57421333333335,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0029624348823558675,
+        "mean_commit_recompute_latency_units_per_proposed": 0.0789982635294898,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.883339333335458,
+        "mean_latency_units_per_request": 129.11632,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 109,
         "pooled_pct": 0.07877316220044518,
@@ -457,14 +2056,93 @@
         "strategy": "invalidation_plus_validation"
       },
       {
+        "action_commit_checked_pooled": 25023,
+        "action_committed_pooled": 25022,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26413,
+        "action_proposed_stale_rate_pct": 2.9606633097338433,
+        "action_proposed_with_stale_state_pooled": 782,
+        "action_recomputed_corrected_pooled": 723,
+        "action_refused_validation_unavailable_pooled": 1390,
+        "action_rejected_at_commit_pooled": 724,
+        "action_unauthorized_committed_pooled": 0,
+        "any_content_issue_rate_ci95_high_pct": 3.76288192155711,
+        "any_content_issue_rate_ci95_low_pct": 2.701929821261257,
+        "any_content_issue_rate_mean_pct": 3.2324058714091835,
+        "any_content_issue_rate_sd_pct": 0.8558737564475246,
+        "availability_pct": 95.0,
+        "deleted_rate_mean_pct": 0.17091821731845766,
+        "mean_commit_recompute_cost_units_per_proposed": 0.08219218542899273,
+        "mean_commit_recompute_latency_units_per_proposed": 2.1917916114398066,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.1351426666663205,
+        "mean_latency_units_per_request": 120.06449333333333,
+        "pooled_denominator_served": 138467,
+        "pooled_numerator": 4476,
+        "pooled_pct": 3.232539160955318,
+        "seeds": "11;23;37;41;53;67;71;83;97;103",
+        "served_any_cache_rate_mean_pct": 80.53999999999999,
+        "stale_rate_mean_pct": 3.0636539671053065,
+        "strategy": "ttl_only"
+      },
+      {
+        "action_commit_checked_pooled": 25022,
+        "action_committed_pooled": 25022,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.10222626079054975,
+        "action_proposed_with_stale_state_pooled": 27,
+        "action_recomputed_corrected_pooled": 27,
+        "action_refused_validation_unavailable_pooled": 1390,
+        "action_rejected_at_commit_pooled": 27,
+        "action_unauthorized_committed_pooled": 0,
+        "any_content_issue_rate_ci95_high_pct": 0.14047537567616739,
+        "any_content_issue_rate_ci95_low_pct": 0.0979596725486393,
+        "any_content_issue_rate_mean_pct": 0.11921752411240334,
+        "any_content_issue_rate_sd_pct": 0.03429756586901352,
+        "availability_pct": 95.0,
+        "deleted_rate_mean_pct": 0.008637354084615143,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0030815850378455947,
+        "mean_commit_recompute_latency_units_per_proposed": 0.08217560100921587,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 11.012010666669296,
+        "mean_latency_units_per_request": 258.79527333333334,
+        "pooled_denominator_served": 138374,
+        "pooled_numerator": 165,
+        "pooled_pct": 0.11924205414311938,
+        "seeds": "11;23;37;41;53;67;71;83;97;103",
+        "served_any_cache_rate_mean_pct": 40.142,
+        "stale_rate_mean_pct": 0.1105801700277882,
+        "strategy": "short_ttl"
+      },
+      {
+        "action_commit_checked_pooled": 25022,
+        "action_committed_pooled": 25022,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.18173557473875512,
+        "action_proposed_with_stale_state_pooled": 48,
+        "action_recomputed_corrected_pooled": 33,
+        "action_refused_validation_unavailable_pooled": 1390,
+        "action_rejected_at_commit_pooled": 33,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.2364478109537072,
         "any_content_issue_rate_ci95_low_pct": 0.08768369055262361,
         "any_content_issue_rate_mean_pct": 0.1620657507531654,
         "any_content_issue_rate_sd_pct": 0.1200085343313637,
         "availability_pct": 95.0,
         "deleted_rate_mean_pct": 0.007254685923907936,
-        "mean_cost_units_per_request": 5.339413999999914,
-        "mean_latency_units_per_request": 123.50460000000001,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0037540719107802254,
+        "mean_commit_recompute_latency_units_per_proposed": 0.10010858428747267,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 5.410505999999912,
+        "mean_latency_units_per_request": 124.05044000000001,
         "pooled_denominator_served": 138373,
         "pooled_numerator": 224,
         "pooled_pct": 0.16188129187052389,
@@ -474,14 +2152,29 @@
         "strategy": "event_invalidation"
       },
       {
+        "action_commit_checked_pooled": 25022,
+        "action_committed_pooled": 25022,
+        "action_committed_with_stale_state_pooled": 0,
+        "action_prevented_by_authorization_pooled": 0,
+        "action_proposed_pooled": 26412,
+        "action_proposed_stale_rate_pct": 0.09465394517643495,
+        "action_proposed_with_stale_state_pooled": 25,
+        "action_recomputed_corrected_pooled": 25,
+        "action_refused_validation_unavailable_pooled": 1390,
+        "action_rejected_at_commit_pooled": 25,
+        "action_unauthorized_committed_pooled": 0,
         "any_content_issue_rate_ci95_high_pct": 0.11827600256129765,
         "any_content_issue_rate_ci95_low_pct": 0.03394172193303306,
         "any_content_issue_rate_mean_pct": 0.07610886224716536,
         "any_content_issue_rate_sd_pct": 0.0680327580655949,
         "availability_pct": 95.0,
         "deleted_rate_mean_pct": 0.00580077208222939,
-        "mean_cost_units_per_request": 6.165887333335954,
-        "mean_latency_units_per_request": 136.72932666666668,
+        "mean_commit_recompute_cost_units_per_proposed": 0.0028498624110726107,
+        "mean_commit_recompute_latency_units_per_proposed": 0.07599633096193628,
+        "mean_commit_validation_cost_units_per_proposed": 0.3999999999999872,
+        "mean_commit_validation_latency_units_per_proposed": 3.0,
+        "mean_cost_units_per_request": 6.236819333335847,
+        "mean_latency_units_per_request": 137.2709,
         "pooled_denominator_served": 138372,
         "pooled_numerator": 105,
         "pooled_pct": 0.07588240395455728,
@@ -490,24 +2183,311 @@
         "stale_rate_mean_pct": 0.07030809016493596,
         "strategy": "invalidation_plus_validation"
       }
+    ],
+    "verification": [
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.116,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "delay_multiplier": "0.0",
+          "strategy": "event_invalidation",
+          "sweep": "propagation_delay"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.079,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "delay_multiplier": "0.0",
+          "strategy": "invalidation_plus_validation",
+          "sweep": "propagation_delay"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.153,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "delay_multiplier": "1.0",
+          "strategy": "event_invalidation",
+          "sweep": "propagation_delay"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.079,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "delay_multiplier": "1.0",
+          "strategy": "invalidation_plus_validation",
+          "sweep": "propagation_delay"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.281,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "delay_multiplier": "5.0",
+          "strategy": "event_invalidation",
+          "sweep": "propagation_delay"
+        }
+      },
+      {
+        "column": "any_content_issue_rate_mean_pct",
+        "decimals": 3,
+        "expected": 0.08,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "delay_multiplier": "5.0",
+          "strategy": "invalidation_plus_validation",
+          "sweep": "propagation_delay"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 0,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "100.0",
+          "strategy": "ttl_only",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 0,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "100.0",
+          "strategy": "short_ttl",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 0,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "100.0",
+          "strategy": "event_invalidation",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 0,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "100.0",
+          "strategy": "invalidation_plus_validation",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 306,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "99.0",
+          "strategy": "ttl_only",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 306,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "99.0",
+          "strategy": "short_ttl",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 306,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "99.0",
+          "strategy": "event_invalidation",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 306,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "99.0",
+          "strategy": "invalidation_plus_validation",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 1390,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "95.0",
+          "strategy": "ttl_only",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 1390,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "95.0",
+          "strategy": "short_ttl",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 1390,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "95.0",
+          "strategy": "event_invalidation",
+          "sweep": "registry_availability"
+        }
+      },
+      {
+        "column": "action_refused_validation_unavailable_pooled",
+        "expected": 1390,
+        "file": "results/sensitivity_delay_availability.csv",
+        "where": {
+          "availability_pct": "95.0",
+          "strategy": "invalidation_plus_validation",
+          "sweep": "registry_availability"
+        }
+      }
     ]
   },
   {
     "claim": "Paired per-seed differences vs ttl_only on identical traces",
     "metric": "mean/sd/ci95 of per-seed differences",
     "output": "results/paired_differences.csv",
-    "values": "see file"
+    "values": "see file",
+    "verification": [
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": -3.079,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "any_content_issue_rate_of_served_pct",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": -2.8261,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "action_proposed_stale_rate_of_proposed_pct",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": 0.0038,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "action_committed_rate_of_proposed_pct",
+          "strategy": "event_invalidation"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": -3.1536,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "any_content_issue_rate_of_served_pct",
+          "strategy": "invalidation_plus_validation"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": -2.864,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "action_proposed_stale_rate_of_proposed_pct",
+          "strategy": "invalidation_plus_validation"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": 0.0038,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "action_committed_rate_of_proposed_pct",
+          "strategy": "invalidation_plus_validation"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": -3.1132,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "any_content_issue_rate_of_served_pct",
+          "strategy": "short_ttl"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": -2.86,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "action_proposed_stale_rate_of_proposed_pct",
+          "strategy": "short_ttl"
+        }
+      },
+      {
+        "column": "mean",
+        "decimals": 4,
+        "expected": 0.0038,
+        "file": "results/paired_differences.csv",
+        "where": {
+          "metric": "action_committed_rate_of_proposed_pct",
+          "strategy": "short_ttl"
+        }
+      }
+    ]
   },
   {
-    "claim": "Deterministic delayed-event / repopulation / revocation / KV / registry-outage / unknown-dependency scenarios match known expected outcomes",
+    "claim": "Deterministic delayed-event / repopulation / revocation / KV / registry-outage / unknown-dependency / commit-stage scenarios match known expected outcomes",
     "metric": "expected vs observed per scenario/strategy",
     "output": "results/deterministic_scenarios.json",
-    "values": "19 checks passed"
+    "values": "28 checks passed",
+    "verification": [
+      {
+        "expected": 28,
+        "file": "results/deterministic_scenarios.json",
+        "pointer": "length"
+      }
+    ]
   },
   {
     "claim": "Identical workload replayed across strategies",
     "metric": "sha256_uncompressed_jsonl per seed",
-    "output": "results/traces/manifest.json + trace_hash in every results/raw/*.json",
+    "output": "results/traces/manifest.json",
     "values": {
       "103": "baf14e0d03b80c20f5876beb7a58d1b5c38746ea472a5c4bafd5a2be75390ec6",
       "11": "fb3cf6b7212655d9e6073c68abdc88a23edbd91ed450e9264285f8a9a4a65bb6",
@@ -519,6 +2499,58 @@
       "71": "5c5069b33eac053975c1778f1899cde0ef19f534d47b13ecc3985b955f014a1b",
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
-    }
+    },
+    "verification": [
+      {
+        "expected": "fb3cf6b7212655d9e6073c68abdc88a23edbd91ed450e9264285f8a9a4a65bb6",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.11.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "00f634b7e5eb47cacfd6597d278c8125d4194f9b253282b7429fd02b709827f1",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.23.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "28710235da2e93edd04fec42f6e1fcfd4e9784a25729e21ec72f7d05763fc11d",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.37.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "3cc23fb3950bcc5cbb9502b09b619f5602d0da609ed6f5b3d5a7ca8fccfd0d5a",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.41.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "9cf0d49f10713693b516149a2c7ea091827f39f9c8a658e05f29d02ae1cd5e08",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.53.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "62827babbab2a3a0848058e97b84ae9826ff7c017adabb71fee489b1c4949e6e",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.67.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "5c5069b33eac053975c1778f1899cde0ef19f534d47b13ecc3985b955f014a1b",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.71.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.83.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.97.sha256_uncompressed_jsonl"
+      },
+      {
+        "expected": "baf14e0d03b80c20f5876beb7a58d1b5c38746ea472a5c4bafd5a2be75390ec6",
+        "file": "results/traces/manifest.json",
+        "pointer": "traces.103.sha256_uncompressed_jsonl"
+      }
+    ]
   }
 ]

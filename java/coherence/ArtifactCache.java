@@ -11,9 +11,11 @@ import java.util.Set;
  * update/delete, quarantine on permission revoke), but serving still goes
  * through {@link Validator}, because events can be delayed or lost.
  *
- * <p>Refills are guarded two ways. {@link #putIfCurrent} refuses an artifact
- * whose dependencies are no longer current, whose generation is not newer
- * than the entry it would replace (a slow stale refill finishing after a
+ * <p>Refills are guarded three ways. {@link #putIfCurrent} refuses an
+ * artifact with unknown lineage (it could never be served, so caching it
+ * only stores unverifiable state), an artifact whose dependencies are no
+ * longer current or no longer accessible to its tenant, whose generation
+ * is not newer than the entry it would replace (a slow stale refill finishing after a
  * fresh one), or that depends on a tombstoned source at or before the
  * deletion epoch (resurrection from a backup or lagging replica).
  */
@@ -30,11 +32,17 @@ public final class ArtifactCache {
     }
 
     /**
-     * Stores a refill only if it is still current and newer than what it
-     * replaces. Returns true if stored. Fails closed when the registry is
-     * unavailable: an unverifiable refill is not cached.
+     * Stores a refill only if its lineage is known, it is still current,
+     * and it is newer than what it replaces. Returns true if stored.
+     * Fails closed when the registry is unavailable or lineage is unknown:
+     * an unverifiable refill is not cached. A verified-independent refill
+     * is stored on the strength of its remaining dependencies (possibly
+     * none); the named independent sources are not consulted.
      */
     public synchronized boolean putIfCurrent(CachedArtifact artifact, EpochRegistry registry) {
+        if (artifact.provenance() == Provenance.UNKNOWN) {
+            return false; // unknown lineage can never be served; do not cache it
+        }
         if (!registry.isAvailable()) {
             return false;
         }
@@ -49,8 +57,10 @@ public final class ArtifactCache {
             }
             Optional<SourceState> state = registry.state(dep.sourceId());
             if (state.isEmpty() || state.get().deleted()
-                    || state.get().version() != dep.observedVersion()) {
-                return false; // built from state that is no longer current
+                    || state.get().version() != dep.observedVersion()
+                    || !state.get().tenantId().equals(artifact.tenantId())
+                    || state.get().revokedTenants().contains(artifact.tenantId())) {
+                return false; // built from state no longer current or accessible
             }
         }
         entries.put(artifact.id(), artifact);
@@ -90,8 +100,13 @@ public final class ArtifactCache {
     /**
      * Applies one invalidation event. Duplicate event ids and versions that
      * are not newer than the local epoch (out-of-sequence delivery) are ignored.
-     * Returns the number of entries evicted or quarantined. Entries that do
-     * not depend on the changed source are left untouched and stay reusable.
+     * Returns the number of entries evicted or quarantined. Entries with
+     * known lineage that do not depend on the changed source are left
+     * untouched and stay reusable, including verified-independent entries
+     * whose named scope covers the changed source. Entries with unknown
+     * lineage are evicted by any event for their tenant: with no recorded
+     * dependencies there is no way to prove the change does not affect
+     * them, and no claim support to reassess under quarantine.
      */
     public synchronized int onEvent(InvalidationEvent event) {
         if (!seenEventIds.add(event.eventId())) {
@@ -112,12 +127,16 @@ public final class ArtifactCache {
             boolean dependsOnStale = artifact.dependencies().stream()
                     .anyMatch(d -> d.sourceId().equals(event.sourceId())
                             && d.observedVersion() < event.version());
-            if (!dependsOnStale) {
+            boolean unknownLineage = artifact.provenance() == Provenance.UNKNOWN
+                    && (event.tenantId() == null
+                            || event.tenantId().equals(artifact.tenantId()));
+            if (!dependsOnStale && !unknownLineage) {
                 continue; // unaffected entry remains reusable
             }
             iterator.remove();
             affected++;
-            if (event.type() == InvalidationEvent.Type.PERMISSION_REVOKE) {
+            if (dependsOnStale
+                    && event.type() == InvalidationEvent.Type.PERMISSION_REVOKE) {
                 // Quarantine for claim-level reassessment instead of blind deletion.
                 quarantine.put(artifact.id(), artifact);
             }

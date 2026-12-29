@@ -4,4 +4,4 @@ The request path and change-event path are separate. A request may find candidat
 
 Change events are durable and replayable. Policy, identity, document and deployment owners advance monotonic epochs and publish invalidation events. A dependency index maps sources to dependent artifacts for targeted eviction or quarantine. Read-time validation catches delayed, lost or out-of-order events. Routing filters incompatible or stale replicas before optimizing KV locality, load or cost.
 
-See `docs/figures/figure1-architecture.svg`, `docs/figures/figure2-dependency-graph.svg`, `docs/figures/figure3-sequence-race.svg`, and `docs/java-uml.md`.
+See `docs/figures/figure2-architecture.svg`, `docs/figures/figure1-dependency-graph.svg`, `docs/figures/figure3-sequence.svg`, and `docs/java-uml.md`.

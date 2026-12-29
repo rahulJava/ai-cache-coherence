@@ -3,6 +3,32 @@ title AI cache coherence - Java reference implementation
 skinparam classAttributeIconSize 0
 hide empty members
 
+class CachedArtifact <<record>> {
+  String id
+  CacheKind kind
+  String tenantId
+  String requiredPermission
+  String payload
+  long createdAt / expiresAt / generation
+  String modelVersion / promptVersion / toolVersion
+  List<Dependency> dependencies
+  List<Claim> claims
+  Provenance provenance = UNKNOWN (default)
+  Set<String> verifiedIndependentOf
+  dependsOn(sourceId) boolean
+  builder(id) Builder
+}
+class Dependency <<record>> {
+  String sourceId
+  long observedVersion
+}
+class Claim <<record>> {
+  String id
+  String text
+  List<String> sourceIds
+  boolean essential
+  minimumSupport() int
+}
 enum CacheKind {
   KV_PREFIX
   SEMANTIC_ANSWER
@@ -10,79 +36,159 @@ enum CacheKind {
   AGENT_MEMORY
   TOOL_RESULT
 }
-enum Outcome { SERVE; BYPASS; EVICT; DENY }
-enum Provenance { COMPLETE; UNKNOWN; VERIFIED_INDEPENDENT }
-
-class CachedArtifact {
-  id, tenantId, requiredPermission
-  expiresAt, generation
-  modelVersion, promptVersion, toolVersion
-  verifiedIndependentOf
-}
-class Dependency {
-  sourceId
-  observedVersion
-}
-class Claim {
-  id, sourceIds, essential
-  minimumSupport()
-}
-class SourceState {
-  sourceId, tenantId, version
-  deleted, requiredPermission, revokedTenants
-}
-class EpochRegistry {
-  register(state)
-  advance(state)  ' monotonic only
-  state(sourceId)
-  setAvailable(boolean)  ' outage simulation
-}
-class RequestContext {
-  tenantId, permissions
-  sensitivity, purpose, now
-  failClosed()
-}
-class Validator {
-  validate(artifact, ctx, registry)
-}
-class ValidationResult {
-  outcome, disposition
-  preserved/dropped/quarantinedClaimIds
+enum Provenance {
+  COMPLETE
+  UNKNOWN (default)
+  VERIFIED_INDEPENDENT
 }
 class ArtifactCache {
-  putIfCurrent(artifact, registry)
-  onEvent(event)  ' dedupe + monotonic
-  quarantinedIds()
+  putIfCurrent(artifact, registry) boolean
+  putUncheckedForSimulation(artifact)
+  get(id) / contains(id) / size() / evict(id)
+  onEvent(event) int  (dedupe + monotonic)
+  quarantinedIds() / quarantined(id)
+  localEpoch(sourceId) long
 }
-class InvalidationEvent {
-  eventId, sourceId, version, type
+class InvalidationEvent <<record>> {
+  String eventId
+  String sourceId
+  long version
+  Type type
+  String tenantId
+  long occurredAt
+  of(id, source, version, type)
+}
+class Type <<nested enum>> {
+  UPDATE
+  DELETE
+  PERMISSION_REVOKE
+  POLICY_CHANGE
+  MODEL_CHANGE
 }
 class EventBus {
-  publish / publishDelayed
+  subscribe(consumer)
+  publish(event)
+  publishDelayed(event, deliverAt)
   drop(eventId)
-  tick(now)
+  tick(now) int
+  pendingCount() int
 }
-class Replica {
-  id, kvLocality, queueLoad
-  freshnessEpoch, healthy
+class Replica <<record>> {
+  String id
+  String modelVersion / promptVersion
+  String toolVersion
+  double kvLocality
+  int queueLoad
+  long freshnessEpoch
+  boolean healthy
+  String tenantId
+  of(...) / withVersions(...) / withHealthy(v)
 }
 class Router {
   route(replicas, ctx, requiredEpoch)
+    RoutingDecision
+}
+class Validator {
+  validate(artifact, ctx, registry)
+    ValidationResult
+}
+class ValidationResult <<record>> {
+  Outcome outcome
+  List<String> reasons
+  Disposition disposition
+  List<String> preservedClaimIds
+  List<String> droppedClaimIds
+  List<String> quarantinedClaimIds
+  canServe() boolean
+}
+enum Outcome {
+  SERVE
+  BYPASS
+  EVICT
+  DENY
+}
+class Disposition <<nested enum>> {
+  SERVE_AS_IS
+  REGENERATE
+  DISCARD
+  NONE
+}
+class RequestContext <<record>> {
+  String tenantId
+  String principalId
+  Set<String> permissions
+  Sensitivity sensitivity
+  Purpose purpose
+  long now
+  String modelVersion / promptVersion / toolVersion
+  failClosed() boolean
+  hasPermission(p) boolean
+  builder(tenantId) Builder
+}
+enum Sensitivity {
+  PUBLIC
+  INTERNAL
+  SENSITIVE
+}
+enum Purpose {
+  ANSWER
+  ACCESS_GRANT
+  TOOL_ACTION
+}
+class EpochRegistry {
+  register(state) boolean
+  advance(state) boolean  (monotonic only)
+  state(sourceId) Optional<SourceState>
+  epoch(sourceId) long
+  snapshotEpochs() Map
+  isAvailable() boolean
+  setAvailable(boolean)  (outage simulation)
+}
+class SourceState <<record>> {
+  String sourceId
+  String tenantId
+  long version
+  boolean deleted
+  String requiredPermission
+  Set<String> revokedTenants
+  long updatedAt
+  live(...) / withVersion(v)
+  deletedAt(v) / revoking(t, v)
+  requiring(p, v)
 }
 
-CachedArtifact *-- "*" Dependency
-CachedArtifact *-- "*" Claim
-CachedArtifact --> CacheKind
-CachedArtifact --> Provenance
-EpochRegistry *-- "*" SourceState
-Validator ..> CachedArtifact : validates
-Validator ..> RequestContext
+CachedArtifact "1" *-- "0..* dependencies (COMPLETE: 1..*)" Dependency
+CachedArtifact "1" *-- "0..* claims" Claim
+CachedArtifact --> CacheKind : 1 --> 1 kind
+CachedArtifact --> Provenance : 1 --> 1 provenance
+Claim ..> Dependency : sourceIds subset of dependency sourceIds
+EpochRegistry "1" *-- "0..* states" SourceState
+RequestContext --> Sensitivity : 1 --> 1
+RequestContext --> Purpose : 1 --> 1
+Validator ..> CachedArtifact : validates 1
+Validator ..> RequestContext : against 1
 Validator ..> EpochRegistry : current epochs
-Validator ..> ValidationResult : produces
-ValidationResult --> Outcome
-ArtifactCache *-- "*" CachedArtifact
-ArtifactCache ..> InvalidationEvent : applies
-EventBus ..> InvalidationEvent : delay / loss / duplicate
-Router ..> Replica : filter, then score locality
-Router ..> RequestContext : compatibility
+Validator ..> ValidationResult : produces 1
+ValidationResult --> Outcome : 1 --> 1
+ValidationResult --> Disposition : 1 --> 1
+ArtifactCache "1" *-- "0..* entries + 0..* quarantined" CachedArtifact
+ArtifactCache ..> InvalidationEvent : applies 0..*
+ArtifactCache ..> EpochRegistry : putIfCurrent checks
+InvalidationEvent --> Type : 1 --> 1
+EventBus ..> InvalidationEvent : delivers 0..* (delay/loss/dup)
+EventBus ..> ArtifactCache : subscribers 0..*
+Router ..> Replica : filters 0..*, then scores locality
+Router ..> RequestContext : compatibility 1
+
+note bottom of CachedArtifact
+  Provenance invariants (CachedArtifact canonical constructor):
+  null / unrecorded provenance defaults to UNKNOWN (builder too);
+  COMPLETE requires 1..* dependencies, verifiedIndependentOf empty;
+  UNKNOWN requires verifiedIndependentOf empty, never served;
+  VERIFIED_INDEPENDENT requires a named, non-empty scope disjoint
+  from dependencies; remaining dependencies still validated, and
+  tenant / permission / expiry / compatibility checks still apply.
+  Claim sourceIds are non-empty, distinct, and a subset of the
+  artifact's dependency sourceIds; dependency and claim ids distinct.
+end note
 @enduml

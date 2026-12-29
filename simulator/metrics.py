@@ -5,6 +5,16 @@ Unit of observation is one request unless a metric name says otherwise
 numerator and denominator in the aggregate tables; pooled rates
 (total numerator / total denominator across seeds) and per-seed mean rates
 are both reported and are not interchangeable.
+
+Action metrics are two-stage. Proposal-stage rates (action_proposed_*)
+measure what each cache strategy assembled before commit; commit-stage
+rates measure the mandatory authoritative commit-time validation shared by
+all strategies. Denominators: proposed-stale and refused-unavailable and
+committed rates use proposed actions; rejected-at-commit, corrected, and
+prevented-by-authorization rates use proposals that reached a validation
+decision (proposed minus refused-unavailable), except corrected-of-rejected
+which uses rejected proposals; committed-stale and unauthorized-committed
+rates use committed actions.
 """
 import math
 import statistics
@@ -26,8 +36,25 @@ RATES = {
     "served_full_cache_rate_of_requests": ("served_full_cache", "requests"),
     "served_any_cache_rate_of_requests": (None, "requests"),  # full+partial
     "blocked_or_refused_rate": (None, "requests"),
+    # Deprecated pre-commit alias rate (proposal stage, not execution).
     "action_stale_state_rate_of_executed": (
-        "action_executed_with_stale_state", "action_executed"),
+        "action_proposed_with_stale_state", "action_proposed"),
+    "action_proposed_stale_rate_of_proposed": (
+        "action_proposed_with_stale_state", "action_proposed"),
+    "action_rejected_at_commit_rate_of_checked": (
+        "action_rejected_at_commit", "action_commit_checked"),
+    "action_recomputed_corrected_rate_of_rejected": (
+        "action_recomputed_corrected", "action_rejected_at_commit"),
+    "action_prevented_by_authorization_rate_of_checked": (
+        "action_prevented_by_authorization", "action_commit_checked"),
+    "action_refused_unavailable_rate_of_proposed": (
+        "action_commit_refused_validation_unavailable", "action_proposed"),
+    "action_committed_rate_of_proposed": (
+        "action_committed", "action_proposed"),
+    "action_committed_stale_rate_of_committed": (
+        "action_committed_with_stale_state", "action_committed"),
+    "action_unauthorized_committed_rate_of_committed": (
+        "action_unauthorized_committed", "action_committed"),
 }
 
 
@@ -39,6 +66,10 @@ def flatten(run):
     flat["blocked_or_refused"] = (run["blocked_entitlement_primary"]
                                   + run["refusal_role"]
                                   + run["refusal_deleted_primary"])
+    # Proposals that reached a commit-validation decision.
+    flat["action_commit_checked"] = (
+        run["action_proposed"]
+        - run["action_commit_refused_validation_unavailable"])
     for name, (num, den) in RATES.items():
         if name == "served_any_cache_rate_of_requests":
             numerator = flat["served_any_cache"]
@@ -46,12 +77,30 @@ def flatten(run):
             numerator = flat["blocked_or_refused"]
         else:
             numerator = run[num]
-        flat[name + "_pct"] = (100.0 * numerator / run[den]) if run[den] else 0.0
+        denominator = flat[den] if den in flat else run[den]
+        flat[name + "_pct"] = (100.0 * numerator / denominator) if denominator else 0.0
     flat["mean_latency_units_per_request"] = run["latency_units"] / run["requests"]
     flat["mean_cost_units_per_request"] = run["cost_units"] / run["requests"]
+    # Overhead = coherence machinery (read validation + events) plus the
+    # mandatory commit-validation stage charged to every strategy.
+    # Commit recompute (correction work) is reported separately below.
     flat["overhead_cost_share_pct"] = (
-        100.0 * (run["validation_cost_units"] + run["event_cost_units"])
+        100.0 * (run["validation_cost_units"] + run["event_cost_units"]
+                 + run["commit_validation_cost_units"])
         / run["cost_units"]) if run["cost_units"] else 0.0
+    flat["commit_cost_share_pct"] = (
+        100.0 * (run["commit_validation_cost_units"]
+                 + run["commit_recompute_cost_units"])
+        / run["cost_units"]) if run["cost_units"] else 0.0
+    proposed = run["action_proposed"]
+    flat["mean_commit_validation_latency_units_per_proposed"] = (
+        run["commit_validation_latency_units"] / proposed) if proposed else 0.0
+    flat["mean_commit_validation_cost_units_per_proposed"] = (
+        run["commit_validation_cost_units"] / proposed) if proposed else 0.0
+    flat["mean_commit_recompute_latency_units_per_proposed"] = (
+        run["commit_recompute_latency_units"] / proposed) if proposed else 0.0
+    flat["mean_commit_recompute_cost_units_per_proposed"] = (
+        run["commit_recompute_cost_units"] / proposed) if proposed else 0.0
     for layer, st in run["layer_stats"].items():
         for k, v in st.items():
             flat["layer_%s_%s" % (layer, k)] = v
@@ -61,6 +110,8 @@ def flatten(run):
             100.0 * st["served_hits"] / st["lookups"]) if st["lookups"] else 0.0
     for outcome, count in run["outcomes"].items():
         flat["outcome_" + outcome] = count
+    for outcome, count in run.get("action_commit_outcomes", {}).items():
+        flat["action_commit_outcome_" + outcome] = count
     return flat
 
 
@@ -80,8 +131,20 @@ AGGREGATE_KEYS = [
     "flag_kv_deployment_mismatch", "served_any_content_issue",
     "served_any_issue", "prevented_disclosure_candidates",
     "blocked_entitlement_primary", "refusal_role", "refusal_deleted_primary",
-    "partial_regeneration_entitlement", "action_executed",
-    "action_executed_with_stale_state", "repopulation_events",
+    "partial_regeneration_entitlement", "action_requests", "action_blocked",
+    "action_proposed", "action_proposed_with_stale_state",
+    "action_executed", "action_executed_with_stale_state",
+    "action_commit_validation_checks", "action_commit_checked",
+    "action_commit_validation_unavailable",
+    "action_commit_refused_validation_unavailable",
+    "action_rejected_at_commit", "action_recomputed_corrected",
+    "action_commit_rejected_uncorrectable",
+    "action_prevented_by_authorization", "action_commit_clean_passed",
+    "action_committed", "action_committed_with_stale_state",
+    "action_unauthorized_committed",
+    "commit_validation_cost_units", "commit_validation_latency_units",
+    "commit_recompute_cost_units", "commit_recompute_latency_units",
+    "repopulation_events",
     "repopulation_from_memory", "validation_checks", "validation_rejected",
     "validation_unavailable_bypass", "events_delivered", "event_evictions",
     "regenerations", "served_full_cache", "served_partial_cache",
@@ -95,8 +158,20 @@ AGGREGATE_KEYS = [
     "candidate_request_rate_pct", "served_full_cache_rate_of_requests_pct",
     "served_any_cache_rate_of_requests_pct", "blocked_or_refused_rate_pct",
     "action_stale_state_rate_of_executed_pct",
+    "action_proposed_stale_rate_of_proposed_pct",
+    "action_rejected_at_commit_rate_of_checked_pct",
+    "action_recomputed_corrected_rate_of_rejected_pct",
+    "action_prevented_by_authorization_rate_of_checked_pct",
+    "action_refused_unavailable_rate_of_proposed_pct",
+    "action_committed_rate_of_proposed_pct",
+    "action_committed_stale_rate_of_committed_pct",
+    "action_unauthorized_committed_rate_of_committed_pct",
     "mean_latency_units_per_request", "mean_cost_units_per_request",
-    "overhead_cost_share_pct",
+    "overhead_cost_share_pct", "commit_cost_share_pct",
+    "mean_commit_validation_latency_units_per_proposed",
+    "mean_commit_validation_cost_units_per_proposed",
+    "mean_commit_recompute_latency_units_per_proposed",
+    "mean_commit_recompute_cost_units_per_proposed",
 ]
 
 
@@ -115,7 +190,7 @@ def aggregate(flat_runs):
             numerator = sum(r["blocked_or_refused"] for r in flat_runs)
         else:
             numerator = sum(r[num] for r in flat_runs)
-        denominator = sum(r[den] for r in flat_runs)
+        denominator = sum(r[den] for r in flat_runs)  # flat carries synthetics
         pooled[name] = {"numerator": numerator, "denominator": denominator,
                         "pct": 100.0 * numerator / denominator if denominator else 0.0}
     out["_pooled_rates"] = pooled
@@ -131,6 +206,11 @@ PAIRED_KEYS = [
     "served_any_cache_rate_of_requests_pct",
     "mean_latency_units_per_request", "mean_cost_units_per_request",
     "repopulation_events", "action_stale_state_rate_of_executed_pct",
+    "action_proposed_stale_rate_of_proposed_pct",
+    "action_rejected_at_commit", "action_recomputed_corrected",
+    "action_refused_unavailable_rate_of_proposed_pct",
+    "action_committed_rate_of_proposed_pct",
+    "commit_validation_cost_units", "commit_recompute_cost_units",
 ]
 
 

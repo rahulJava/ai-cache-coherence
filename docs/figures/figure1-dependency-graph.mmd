@@ -1,0 +1,36 @@
+%% Figure 1 - What one policy change invalidates
+%% Arrows point from evidence to dependents: A --> B means B depends on A.
+%% Policy v18 commits: contractor access 30 days -> 14 days after project end.
+flowchart LR
+    subgraph SRC["Sources (evidence)"]
+        V17["Policy v17<br/>30 days after project end<br/>SUPERSEDED"]
+        DONE["Project record<br/>completion date, ended 21 days ago<br/>UNCHANGED"]
+        ASG["Assignment record<br/>preferred language<br/>UNCHANGED"]
+        V18["Policy v18<br/>14 days after project end<br/>CURRENT"]
+    end
+    subgraph DER["Derived entries - candidates, not answers"]
+        CH["Retrieved chunks<br/>quoting v17<br/>INVALID - QUARANTINED"]
+        SEM["Semantic answers<br/>Yes - 30 days<br/>QUARANTINED"]
+        MEM["Memory claim<br/>contractor can access<br/>REASSESSED"]
+        CON["Derived access conclusion<br/>access = true<br/>REGENERATED UNDER v18"]
+        GR["Pending access grant<br/>BLOCKED - PENDING REASSESSMENT"]
+        IND["Independent claims<br/>completion date, preferred language<br/>UNAFFECTED"]
+    end
+    V17 --> CH
+    V17 --> SEM
+    V17 --> MEM
+    DONE --> MEM
+    DONE --> CON
+    DONE --> IND
+    ASG --> IND
+    V18 -. "regenerate under v18" .-> MEM
+    V18 -. "regenerate under v18" .-> CON
+    CH --> SEM
+    MEM --> CON
+    CON --> GR
+    CH --> Q["Quarantined / invalid<br/>must not be served"]
+    SEM --> Q
+    MEM --> RG["Reassessed and regenerated under v18<br/>access = false, day 21 > 14"]
+    CON --> RG
+    GR --> BL["Blocked pending reassessment<br/>and final authorization"]
+    IND --> UN["Independent and unaffected<br/>preserved as-is"]

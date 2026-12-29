@@ -19,6 +19,28 @@ Mandatory access controls are identical in every strategy and are not part of
 what is being compared: authenticated identity, tenant-scoped cache keys,
 a fresh entitlement check against current entitlements before any candidate
 is served or any answer regenerated, and a role gate for action requests.
+
+Consequential (action) requests have a second, mandatory stage that is also
+identical in every strategy: authoritative commit-time validation. The cache
+strategies only determine the quality of the *proposed* action assembled from
+cached/regenerated components. Before anything commits, the commit stage
+independently re-verifies, against current truth rather than captured
+dependency metadata, (1) final authorization (operator/admin role plus fresh
+entitlement to the primary source and to every source used in the proposal),
+(2) current state (every proposed dependency version is current and not
+deleted), and (3) current policy (the proposed tool-schema version is the
+current one). A stale/deleted/tool-mismatched proposal is rejected at commit
+and recomputed from current state (corrected) unless the primary source is
+deleted, in which case it is rejected as uncorrectable; a proposal failing
+final authorization is prevented by authorization and never corrected into a
+commit; if the authoritative validation service is unavailable the commit is
+refused (fail-closed), never committed unvalidated. The corrected plan is
+committed but is not written back to any cache, so the proposal-stage
+comparison is not contaminated by the commit stage. Proposal-stage metrics
+(served requests, flags, proposed stale actions) are therefore unchanged by
+this stage; committed-action metrics are reported separately, and a committed
+stale/unauthorized count of zero is a property of the mandatory commit stage
+shared by all strategies, not a coherence benefit of any one strategy.
 No strategy is an "unsafe baseline" with respect to authorization; the TTL
 baselines are unsafe only with respect to stale/deleted content. A candidate
 that would have been served but is stopped by the entitlement gate is counted
@@ -51,6 +73,11 @@ SEM, RET, MEM, TOOL, KV = range(5)
 COSTS = {
     "auth": (1.0, 0.1),
     "validation_per_candidate": (2.0, 0.3),
+    # Authoritative commit-time validation for action proposals, charged to
+    # every strategy: current-state + policy check and final authorization.
+    "commit_validation": (3.0, 0.4),
+    # Recomputing a rejected proposal from current state before commit.
+    "commit_recompute": (80.0, 3.0),
     "event_delivery_base": (0.0, 2.0),
     "event_per_eviction": (0.0, 0.2),
     "event_per_scanned": (0.0, 0.05),
@@ -86,6 +113,45 @@ class Artifact:
         self.created = created
         self.expiry = expiry
         self.topic = topic
+
+
+
+def evaluate_commit(proposed_deps, proposed_tool_ver, *, primary, topic_deps,
+                    role, entitlement_mask, src_version, src_deleted,
+                    src_group, current_tool_ver, validation_available):
+    """Authoritative commit-time validation of one proposed action.
+
+    proposed_deps: {source: version} actually used by the proposal (oldest
+    version per source across components). Checks are against current truth,
+    independent of dependency-capture coverage and of cache strategy.
+    Returns (outcome, final_deps) where outcome is one of
+    refused_validation_unavailable, prevented_by_authorization,
+    rejected_uncorrectable, recomputed_corrected, committed_clean.
+    final_deps is the dependency snapshot that would commit (empty when
+    nothing commits); for a corrected commit it is rebuilt from current
+    state, excluding deleted or unentitled secondary sources.
+    """
+    if not validation_available:
+        return "refused_validation_unavailable", ()
+    authorized = (
+        role in ("operator", "admin")
+        and (entitlement_mask >> src_group[primary]) & 1
+        and all((entitlement_mask >> src_group[src]) & 1
+                for src in proposed_deps))
+    if not authorized:
+        return "prevented_by_authorization", ()
+    stale = (
+        proposed_tool_ver != current_tool_ver
+        or any(src_deleted[src] or src_version[src] != ver
+               for src, ver in proposed_deps.items()))
+    if not stale:
+        return "committed_clean", tuple(sorted(proposed_deps.items()))
+    if src_deleted[primary]:
+        return "rejected_uncorrectable", ()
+    final = tuple((src, src_version[src]) for src in topic_deps
+                  if not src_deleted[src]
+                  and (entitlement_mask >> src_group[src]) & 1)
+    return "recomputed_corrected", final
 
 
 def replay(trace, strategy, cfg):
@@ -143,8 +209,26 @@ def replay(trace, strategy, cfg):
         "flag_model_prompt_mismatch": 0, "flag_tool_mismatch": 0,
         "flag_kv_deployment_mismatch": 0,
         "served_any_content_issue": 0, "served_any_issue": 0,
-        "action_requests": 0, "action_executed": 0,
-        "action_executed_with_stale_state": 0, "action_blocked": 0,
+        "action_requests": 0, "action_blocked": 0,
+        # Proposal stage (pre-commit). action_executed /
+        # action_executed_with_stale_state are deprecated aliases of the
+        # proposed counts, retained so the pre-commit comparison remains
+        # readable in older result files; nothing has executed yet at
+        # proposal time.
+        "action_proposed": 0, "action_proposed_with_stale_state": 0,
+        "action_executed": 0, "action_executed_with_stale_state": 0,
+        # Commit stage (mandatory, identical in every strategy).
+        "action_commit_validation_checks": 0,
+        "action_commit_validation_unavailable": 0,
+        "action_commit_refused_validation_unavailable": 0,
+        "action_rejected_at_commit": 0,
+        "action_recomputed_corrected": 0,
+        "action_commit_rejected_uncorrectable": 0,
+        "action_prevented_by_authorization": 0,
+        "action_commit_clean_passed": 0,
+        "action_committed": 0,
+        "action_committed_with_stale_state": 0,
+        "action_unauthorized_committed": 0,
         "repopulation_events": 0, "repopulation_from_memory": 0,
         "repopulation_from_retrieval": 0,
         "validation_checks": 0, "validation_rejected": 0,
@@ -153,10 +237,15 @@ def replay(trace, strategy, cfg):
         "regenerations": 0,
         "latency_units": 0.0, "cost_units": 0.0,
         "auth_cost_units": 0.0, "validation_cost_units": 0.0,
+        "commit_validation_cost_units": 0.0,
+        "commit_validation_latency_units": 0.0,
+        "commit_recompute_cost_units": 0.0,
+        "commit_recompute_latency_units": 0.0,
         "event_cost_units": 0.0, "regeneration_cost_units": 0.0,
         "hit_cost_units": 0.0,
     }
     outcomes = {}
+    action_commit_outcomes = {}
     overlaps = {}
     layer_stats = {name: {"lookups": 0, "candidates": 0, "served_hits": 0,
                           "expired": 0, "validation_rejected": 0,
@@ -470,6 +559,7 @@ def replay(trace, strategy, cfg):
         refused_deleted = False
         inherit = {}
         inherit_source = None
+        proposed_components = []  # (layer, artifact) used by the proposal
 
         if shortcut_usable:
             # Entitlement gate for secondary sources in the candidate.
@@ -503,6 +593,7 @@ def replay(trace, strategy, cfg):
                         usable = False
                 if usable:
                     flags |= artifact_flags(layer, art, mask)
+                    proposed_components.append((layer, art))
                     served_hits += 1
                     layer_stats[LAYERS[layer]]["served_hits"] += 1
                     m["hit_cost_units"] += add_cost("hit", layer)
@@ -521,6 +612,7 @@ def replay(trace, strategy, cfg):
                         refused_deleted = True
                         break
                     _art, rflags, ex_ent, ex_del = got
+                    proposed_components.append((layer, _art))
                     flags |= rflags
                     ex_ent_any = ex_ent_any or ex_ent
                     ex_del_any = ex_del_any or ex_del
@@ -574,9 +666,61 @@ def replay(trace, strategy, cfg):
         combo = "+".join(sorted(flags)) if flags else "fresh"
         overlaps[combo] = overlaps.get(combo, 0) + 1
         if is_action:
-            m["action_executed"] += 1
+            # Proposal stage: what the cache strategy assembled. This is the
+            # pre-commit comparison; it is not yet an executed action.
+            m["action_proposed"] += 1
+            m["action_executed"] += 1  # deprecated alias of action_proposed
             if flags & {"stale", "deleted", "tool_mismatch", "unauthorized"}:
-                m["action_executed_with_stale_state"] += 1
+                m["action_proposed_with_stale_state"] += 1
+                m["action_executed_with_stale_state"] += 1  # deprecated alias
+            # Mandatory authoritative commit-time validation, identical in
+            # every strategy (see module docstring and evaluate_commit).
+            proposed_deps = {}
+            proposed_tool_ver = tool_ver
+            for layer, art in proposed_components:
+                if layer == TOOL:
+                    proposed_tool_ver = art.tool_ver
+                for src, ver in art.deps:
+                    if src not in proposed_deps or ver < proposed_deps[src]:
+                        proposed_deps[src] = ver
+            m["action_commit_validation_checks"] += 1
+            commit_cost = add_cost("commit_validation")
+            m["commit_validation_cost_units"] += commit_cost
+            m["commit_validation_latency_units"] += COSTS["commit_validation"][0]
+            outcome, final_deps = evaluate_commit(
+                proposed_deps, proposed_tool_ver, primary=primary,
+                topic_deps=topic_deps, role=role, entitlement_mask=mask,
+                src_version=src_version, src_deleted=src_deleted,
+                src_group=src_group, current_tool_ver=tool_ver,
+                validation_available=registry_available(tick))
+            action_commit_outcomes[outcome] = (
+                action_commit_outcomes.get(outcome, 0) + 1)
+            if outcome == "refused_validation_unavailable":
+                m["action_commit_validation_unavailable"] += 1
+                m["action_commit_refused_validation_unavailable"] += 1
+            elif outcome == "prevented_by_authorization":
+                m["action_prevented_by_authorization"] += 1
+            elif outcome == "committed_clean":
+                m["action_commit_clean_passed"] += 1
+            else:  # rejected at commit for stale/deleted/tool state
+                m["action_rejected_at_commit"] += 1
+                if outcome == "recomputed_corrected":
+                    m["action_recomputed_corrected"] += 1
+                    m["commit_recompute_cost_units"] += add_cost(
+                        "commit_recompute")
+                    m["commit_recompute_latency_units"] += (
+                        COSTS["commit_recompute"][0])
+                else:
+                    m["action_commit_rejected_uncorrectable"] += 1
+            if outcome in ("committed_clean", "recomputed_corrected"):
+                m["action_committed"] += 1
+                # Computed from the final committed snapshot, not assumed.
+                if any(src_deleted[src] or src_version[src] != ver
+                       for src, ver in final_deps):
+                    m["action_committed_with_stale_state"] += 1
+                if any(not (mask >> src_group[src]) & 1
+                       for src, _ver in final_deps):
+                    m["action_unauthorized_committed"] += 1
         # Mutually exclusive primary outcome (hierarchy documented in
         # docs/metrics-and-claims.md); flag counts above retain overlaps.
         if "deleted" in flags:
@@ -595,6 +739,7 @@ def replay(trace, strategy, cfg):
             finish("served_fresh")
 
     m["outcomes"] = outcomes
+    m["action_commit_outcomes"] = action_commit_outcomes
     m["flag_overlaps_served"] = overlaps
     m["layer_stats"] = layer_stats
     return m

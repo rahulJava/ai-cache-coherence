@@ -8,6 +8,7 @@ import coherence.examples.ContractorAccessExample.AccessPolicy;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Dependency-free test harness: plain assertions, one line per check,
@@ -46,6 +47,13 @@ public final class CoherenceTests {
         routerWithNoCompatibleReplicaReturnsEmpty();
         contractorAccessScenario();
         contractorAccessFinalCheckAndOutage();
+        provenanceDefaultsToUnknown();
+        unknownLineageReuseRules();
+        provenanceInvariantsRejectInconsistentCombinations();
+        validCompleteAndVerifiedIndependentServe();
+        verifiedIndependenceWaivesNoOtherCheck();
+        registryBehindAndMultiSourcePartialLoss();
+        cacheProvenanceRules();
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -66,6 +74,15 @@ public final class CoherenceTests {
         }
     }
 
+    private static void expectThrows(String name, Runnable action) {
+        try {
+            action.run();
+            check(name, false);
+        } catch (IllegalArgumentException expected) {
+            check(name, true);
+        }
+    }
+
     private static EpochRegistry registryWith(String sourceId, long version) {
         EpochRegistry registry = new EpochRegistry();
         registry.register(SourceState.live(sourceId, "tenant-a", version));
@@ -74,6 +91,7 @@ public final class CoherenceTests {
 
     private static CachedArtifact artifactOn(String sourceId, long observedVersion) {
         return CachedArtifact.builder("artifact-" + sourceId)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency(sourceId, observedVersion))
                 .build();
     }
@@ -96,6 +114,7 @@ public final class CoherenceTests {
         for (CacheKind kind : CacheKind.values()) {
             var registry = registryWith("doc-1", 1);
             var artifact = CachedArtifact.builder("a-" + kind).kind(kind)
+                    .provenance(Provenance.COMPLETE)
                     .dependencies(new Dependency("doc-1", 1)).build();
             check(kind + " fresh entry serves",
                     VALIDATOR.validate(artifact, ctx(), registry).outcome() == Outcome.SERVE);
@@ -150,6 +169,7 @@ public final class CoherenceTests {
     private static void missingPermissionDenies() {
         var registry = registryWith("doc-1", 1);
         var artifact = CachedArtifact.builder("a").requiredPermission("records:read")
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 1)).build();
         check("missing artifact permission denied",
                 VALIDATOR.validate(artifact, ctx(), registry).outcome() == Outcome.DENY);
@@ -161,6 +181,7 @@ public final class CoherenceTests {
     private static void expiredEvicts() {
         var registry = registryWith("doc-1", 1);
         var artifact = CachedArtifact.builder("a").expiresAt(50)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 1)).build();
         check("expired artifact evicted even though dependencies are current",
                 VALIDATOR.validate(artifact, ctx(), registry).outcome() == Outcome.EVICT);
@@ -200,6 +221,7 @@ public final class CoherenceTests {
     private static void incompatibleDeploymentBypasses() {
         var registry = registryWith("doc-1", 1);
         var artifact = CachedArtifact.builder("a").versions("model-2", "prompt-1", "tool-1")
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 1)).build();
         check("artifact built by another model version bypassed",
                 VALIDATOR.validate(artifact, ctx(), registry).outcome() == Outcome.BYPASS);
@@ -325,6 +347,7 @@ public final class CoherenceTests {
     private static CachedArtifact memoryArtifact(Claim... claims) {
         return CachedArtifact.builder("memory-1")
                 .kind(CacheKind.AGENT_MEMORY)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("s1", 1), new Dependency("s2", 1),
                         new Dependency("s3", 1), new Dependency("s4", 1))
                 .claims(claims)
@@ -386,8 +409,10 @@ public final class CoherenceTests {
         var registry = registryWith("doc-1", 2);
         var cache = new ArtifactCache();
         var freshRefill = CachedArtifact.builder("a").generation(2)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 2)).build();
         var slowStaleRefill = CachedArtifact.builder("a").generation(1)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 1)).build();
         check("fresh refill stored", cache.putIfCurrent(freshRefill, registry));
         check("slow stale refill finishing later is rejected",
@@ -396,6 +421,7 @@ public final class CoherenceTests {
                 cache.get("a").orElseThrow().generation() == 2);
         check("equal-generation refill also rejected",
                 !cache.putIfCurrent(CachedArtifact.builder("a").generation(2)
+                        .provenance(Provenance.COMPLETE)
                         .dependencies(new Dependency("doc-1", 2)).build(), registry));
     }
 
@@ -403,11 +429,13 @@ public final class CoherenceTests {
         var registry = registryWith("doc-1", 2);
         var cache = new ArtifactCache();
         var stale = CachedArtifact.builder("a").generation(9)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 1)).build();
         check("refill built from a superseded version rejected even with newer generation",
                 !cache.putIfCurrent(stale, registry) && !cache.contains("a"));
         registry.setAvailable(false);
         var current = CachedArtifact.builder("b").generation(1)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 2)).build();
         check("refill during registry outage rejected (fail closed)",
                 !cache.putIfCurrent(current, registry));
@@ -425,6 +453,7 @@ public final class CoherenceTests {
 
         // A backup restore or lagging replica tries to put the old copy back.
         var restored = CachedArtifact.builder(artifact.id()).generation(99)
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency("doc-1", 1)).build();
         check("resurrected copy rejected by tombstone/current-state check",
                 !cache.putIfCurrent(restored, registry) && !cache.contains(artifact.id()));
@@ -470,6 +499,7 @@ public final class CoherenceTests {
         var registry = new EpochRegistry();
         registry.register(SourceState.live(ContractorAccessExample.POLICY_SOURCE, "tenant-a", 17));
         var cachedAnswer = CachedArtifact.builder("answer")
+                .provenance(Provenance.COMPLETE)
                 .payload("Access allowed: the contractor may open the project document")
                 .dependencies(new Dependency(ContractorAccessExample.POLICY_SOURCE, 17))
                 .build();
@@ -517,11 +547,377 @@ public final class CoherenceTests {
         var accessCtx = RequestContext.builder("tenant-a")
                 .sensitivity(Sensitivity.SENSITIVE).purpose(Purpose.ACCESS_GRANT).build();
         var cachedAnswer = CachedArtifact.builder("answer")
+                .provenance(Provenance.COMPLETE)
                 .dependencies(new Dependency(ContractorAccessExample.POLICY_SOURCE, 18))
                 .build();
         check("contractor access: outage denies access grant request against "
                         + "cache (fail closed)",
                 VALIDATOR.validate(cachedAnswer, accessCtx, registry).outcome() == Outcome.DENY);
+    }
+
+
+    // ---------- provenance defaults and invariants ----------
+
+    private static CachedArtifact canonical(Provenance provenance,
+                                            List<Dependency> dependencies,
+                                            Set<String> verifiedIndependentOf) {
+        return new CachedArtifact("canonical", CacheKind.SEMANTIC_ANSWER, "tenant-a",
+                null, "", 0L, Long.MAX_VALUE, 1L, "model-1", "prompt-1", "tool-1",
+                dependencies, List.of(), provenance, verifiedIndependentOf);
+    }
+
+    private static void provenanceDefaultsToUnknown() {
+        var registry = registryWith("doc-1", 1);
+
+        var defaultBuilder = CachedArtifact.builder("default").build();
+        check("default builder provenance is UNKNOWN, not COMPLETE",
+                defaultBuilder.provenance() == Provenance.UNKNOWN);
+        check("default builder artifact never serves",
+                VALIDATOR.validate(defaultBuilder, ctx(), registry).outcome()
+                        == Outcome.BYPASS);
+
+        var depsNoProvenance = CachedArtifact.builder("deps-only")
+                .dependencies(new Dependency("doc-1", 1)).build();
+        check("builder with dependencies but no stated provenance is UNKNOWN",
+                depsNoProvenance.provenance() == Provenance.UNKNOWN);
+        check("fresh dependencies do not rescue unrecorded lineage",
+                VALIDATOR.validate(depsNoProvenance, ctx(), registry).outcome()
+                        == Outcome.BYPASS);
+
+        var nullProvenance = CachedArtifact.builder("null-provenance")
+                .provenance(null)
+                .dependencies(new Dependency("doc-1", 1)).build();
+        check("builder provenance(null) defaults to UNKNOWN",
+                nullProvenance.provenance() == Provenance.UNKNOWN
+                        && VALIDATOR.validate(nullProvenance, ctx(), registry).outcome()
+                                == Outcome.BYPASS);
+
+        var canonicalNull = canonical(null, List.of(new Dependency("doc-1", 1)), Set.of());
+        check("canonical constructor null provenance defaults to UNKNOWN",
+                canonicalNull.provenance() == Provenance.UNKNOWN
+                        && VALIDATOR.validate(canonicalNull, ctx(), registry).outcome()
+                                == Outcome.BYPASS);
+
+        var canonicalMissing = canonical(null, null, null);
+        check("canonical constructor missing lineage and dependencies is UNKNOWN",
+                canonicalMissing.provenance() == Provenance.UNKNOWN
+                        && canonicalMissing.dependencies().isEmpty()
+                        && VALIDATOR.validate(canonicalMissing, ctx(), registry).outcome()
+                                == Outcome.BYPASS);
+
+        var explicitUnknown = CachedArtifact.builder("explicit-unknown")
+                .provenance(Provenance.UNKNOWN)
+                .dependencies(new Dependency("doc-1", 1)).build();
+        check("explicit UNKNOWN with partial fresh dependencies still never serves",
+                VALIDATOR.validate(explicitUnknown, ctx(), registry).outcome()
+                        == Outcome.BYPASS);
+    }
+
+    private static void unknownLineageReuseRules() {
+        var registry = registryWith("doc-1", 1);
+        var unknown = CachedArtifact.builder("unknown")
+                .provenance(Provenance.UNKNOWN)
+                .dependencies(new Dependency("doc-1", 1)).build();
+
+        var publicCtx = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.PUBLIC).build();
+        var publicResult = VALIDATOR.validate(unknown, publicCtx, registry);
+        check("public unknown lineage bypasses and recomputes, preserving nothing",
+                publicResult.outcome() == Outcome.BYPASS
+                        && publicResult.disposition()
+                                == ValidationResult.Disposition.REGENERATE
+                        && publicResult.preservedClaimIds().isEmpty());
+        check("internal unknown lineage bypasses and recomputes",
+                VALIDATOR.validate(unknown, ctx(), registry).outcome() == Outcome.BYPASS);
+
+        var sensitive = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.SENSITIVE).build();
+        check("sensitive unknown lineage denies (no reuse)",
+                VALIDATOR.validate(unknown, sensitive, registry).outcome() == Outcome.DENY);
+        var accessGrant = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.PUBLIC).purpose(Purpose.ACCESS_GRANT).build();
+        check("consequential access grant with unknown lineage denies even if public",
+                VALIDATOR.validate(unknown, accessGrant, registry).outcome() == Outcome.DENY);
+        var toolAction = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.PUBLIC).purpose(Purpose.TOOL_ACTION).build();
+        check("consequential tool action with unknown lineage denies even if public",
+                VALIDATOR.validate(unknown, toolAction, registry).outcome() == Outcome.DENY);
+
+        var expiredUnknown = CachedArtifact.builder("expired-unknown")
+                .provenance(Provenance.UNKNOWN).expiresAt(50).build();
+        check("expired unknown lineage evicts",
+                VALIDATOR.validate(expiredUnknown, publicCtx, registry).outcome()
+                        == Outcome.EVICT);
+        check("cross-tenant unknown lineage denies",
+                VALIDATOR.validate(unknown, RequestContext.builder("tenant-b").build(),
+                        registry).outcome() == Outcome.DENY);
+        var guardedUnknown = CachedArtifact.builder("guarded-unknown")
+                .provenance(Provenance.UNKNOWN).requiredPermission("records:read").build();
+        check("unknown lineage without the required permission denies",
+                VALIDATOR.validate(guardedUnknown, publicCtx, registry).outcome()
+                        == Outcome.DENY);
+        var incompatibleUnknown = CachedArtifact.builder("incompatible-unknown")
+                .provenance(Provenance.UNKNOWN)
+                .versions("model-2", "prompt-1", "tool-1").build();
+        check("sensitive unknown lineage denies even on an incompatible deployment",
+                VALIDATOR.validate(incompatibleUnknown, sensitive, registry).outcome()
+                        == Outcome.DENY);
+
+        registry.setAvailable(false);
+        check("registry unavailable: sensitive unknown lineage denies",
+                VALIDATOR.validate(unknown, sensitive, registry).outcome() == Outcome.DENY);
+        check("registry unavailable: public unknown lineage bypasses, never serves",
+                VALIDATOR.validate(unknown, publicCtx, registry).outcome() == Outcome.BYPASS);
+        registry.setAvailable(true);
+    }
+
+    private static void provenanceInvariantsRejectInconsistentCombinations() {
+        expectThrows("COMPLETE with empty dependencies is rejected",
+                () -> CachedArtifact.builder("a").provenance(Provenance.COMPLETE).build());
+        expectThrows("COMPLETE with null dependencies is rejected",
+                () -> CachedArtifact.builder("a").provenance(Provenance.COMPLETE)
+                        .dependencies((List<Dependency>) null).build());
+        expectThrows("COMPLETE naming verified-independent sources is rejected",
+                () -> CachedArtifact.builder("a").provenance(Provenance.COMPLETE)
+                        .dependencies(new Dependency("doc-1", 1))
+                        .verifiedIndependentOf("doc-2").build());
+        expectThrows("VERIFIED_INDEPENDENT with empty scope is rejected",
+                () -> CachedArtifact.builder("a")
+                        .provenance(Provenance.VERIFIED_INDEPENDENT)
+                        .dependencies(new Dependency("doc-1", 1)).build());
+        expectThrows("VERIFIED_INDEPENDENT with no dependencies and no scope is rejected",
+                () -> CachedArtifact.builder("a")
+                        .provenance(Provenance.VERIFIED_INDEPENDENT).build());
+        expectThrows("VERIFIED_INDEPENDENT overlapping a dependency is rejected",
+                () -> CachedArtifact.builder("a")
+                        .provenance(Provenance.VERIFIED_INDEPENDENT)
+                        .verifiedIndependentOf("doc-1")
+                        .dependencies(new Dependency("doc-1", 1)).build());
+        expectThrows("VERIFIED_INDEPENDENT with a blank scope entry is rejected",
+                () -> CachedArtifact.builder("a")
+                        .provenance(Provenance.VERIFIED_INDEPENDENT)
+                        .verifiedIndependentOf(" ").build());
+        expectThrows("UNKNOWN claiming verified independence is rejected",
+                () -> CachedArtifact.builder("a").provenance(Provenance.UNKNOWN)
+                        .verifiedIndependentOf("doc-1").build());
+        expectThrows("duplicate dependencies on one source are rejected",
+                () -> CachedArtifact.builder("a").provenance(Provenance.COMPLETE)
+                        .dependencies(new Dependency("doc-1", 1),
+                                new Dependency("doc-1", 2)).build());
+        expectThrows("claim citing a source outside dependencies is rejected",
+                () -> CachedArtifact.builder("a").provenance(Provenance.COMPLETE)
+                        .dependencies(new Dependency("doc-1", 1))
+                        .claims(new Claim("c1", "text", List.of("doc-2"), false)).build());
+        expectThrows("duplicate claim ids are rejected",
+                () -> CachedArtifact.builder("a").provenance(Provenance.COMPLETE)
+                        .dependencies(new Dependency("doc-1", 1))
+                        .claims(new Claim("c1", "one", List.of("doc-1"), false),
+                                new Claim("c1", "two", List.of("doc-1"), false)).build());
+        expectThrows("claim with no supporting source is rejected",
+                () -> new Claim("c1", "text", List.of(), false));
+        expectThrows("claim citing one source twice is rejected",
+                () -> new Claim("c1", "text", List.of("doc-1", "doc-1"), false));
+        expectThrows("claim citing a blank source is rejected",
+                () -> new Claim("c1", "text", List.of(" "), false));
+    }
+
+    private static void validCompleteAndVerifiedIndependentServe() {
+        var registry = registryWith("doc-1", 2);
+        registry.register(SourceState.live("doc-2", "tenant-a", 1));
+
+        var complete = CachedArtifact.builder("complete")
+                .provenance(Provenance.COMPLETE)
+                .dependencies(new Dependency("doc-1", 2), new Dependency("doc-2", 1))
+                .build();
+        var completeResult = VALIDATOR.validate(complete, ctx(), registry);
+        check("valid COMPLETE lineage with all dependencies current serves as-is",
+                completeResult.outcome() == Outcome.SERVE
+                        && completeResult.disposition()
+                                == ValidationResult.Disposition.SERVE_AS_IS);
+
+        var independentNoDeps = CachedArtifact.builder("independent")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1").build();
+        registry.advance(SourceState.live("doc-1", "tenant-a", 2).deletedAt(3));
+        check("scoped verified independence with no remaining dependencies serves "
+                        + "after the named source is deleted",
+                VALIDATOR.validate(independentNoDeps, ctx(), registry).outcome()
+                        == Outcome.SERVE);
+
+        var independentWithDeps = CachedArtifact.builder("independent-deps")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1")
+                .dependencies(new Dependency("doc-2", 1)).build();
+        check("scoped verified independence serves on its remaining current dependency",
+                VALIDATOR.validate(independentWithDeps, ctx(), registry).outcome()
+                        == Outcome.SERVE);
+    }
+
+    private static void verifiedIndependenceWaivesNoOtherCheck() {
+        var registry = registryWith("doc-1", 1);
+        registry.register(SourceState.live("doc-2", "tenant-a", 1));
+        var independent = CachedArtifact.builder("independent")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1")
+                .dependencies(new Dependency("doc-2", 1)).build();
+
+        check("verified independence still denies cross-tenant requests",
+                VALIDATOR.validate(independent, RequestContext.builder("tenant-b").build(),
+                        registry).outcome() == Outcome.DENY);
+        var guarded = CachedArtifact.builder("guarded-independent")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1").requiredPermission("records:read").build();
+        check("verified independence still denies missing permission",
+                VALIDATOR.validate(guarded, ctx(), registry).outcome() == Outcome.DENY);
+        var expired = CachedArtifact.builder("expired-independent")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1").expiresAt(50).build();
+        check("verified independence still evicts when expired",
+                VALIDATOR.validate(expired, ctx(), registry).outcome() == Outcome.EVICT);
+        var incompatible = CachedArtifact.builder("incompatible-independent")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1")
+                .versions("model-2", "prompt-1", "tool-1").build();
+        check("verified independence still bypasses on an incompatible deployment",
+                VALIDATOR.validate(incompatible, ctx(), registry).outcome()
+                        == Outcome.BYPASS);
+
+        registry.setAvailable(false);
+        var sensitive = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.SENSITIVE).build();
+        var publicCtx = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.PUBLIC).build();
+        check("registry unavailable: verified independence denies sensitive requests",
+                VALIDATOR.validate(independent, sensitive, registry).outcome()
+                        == Outcome.DENY);
+        check("registry unavailable: verified independence bypasses public requests",
+                VALIDATOR.validate(independent, publicCtx, registry).outcome()
+                        == Outcome.BYPASS);
+        registry.setAvailable(true);
+
+        registry.advance(SourceState.live("doc-2", "tenant-a", 2));
+        check("remaining dependency going stale evicts a verified-independent artifact",
+                VALIDATOR.validate(independent, ctx(), registry).outcome() == Outcome.EVICT);
+        registry.advance(SourceState.live("doc-2", "tenant-a", 2).deletedAt(3));
+        check("remaining dependency being deleted evicts a verified-independent artifact",
+                VALIDATOR.validate(independent, ctx(), registry).outcome() == Outcome.EVICT);
+
+        var registry2 = registryWith("doc-2", 1);
+        registry2.advance(SourceState.live("doc-2", "tenant-a", 1).revoking("tenant-a", 2));
+        check("remaining dependency being revoked denies a verified-independent artifact",
+                VALIDATOR.validate(independent, ctx(), registry2).outcome() == Outcome.DENY);
+        check("remaining dependency with no registry state bypasses, never serves",
+                VALIDATOR.validate(independent, ctx(), new EpochRegistry()).outcome()
+                        == Outcome.BYPASS);
+    }
+
+    private static void registryBehindAndMultiSourcePartialLoss() {
+        var behindRegistry = registryWith("doc-1", 3);
+        var fromNewer = CachedArtifact.builder("from-newer")
+                .provenance(Provenance.COMPLETE)
+                .dependencies(new Dependency("doc-1", 5)).build();
+        var behindResult = VALIDATOR.validate(fromNewer, ctx(), behindRegistry);
+        check("registry behind the artifact version bypasses (unverifiable)",
+                behindResult.outcome() == Outcome.BYPASS
+                        && behindResult.disposition() == ValidationResult.Disposition.NONE);
+        var sensitive = RequestContext.builder("tenant-a")
+                .sensitivity(Sensitivity.SENSITIVE).build();
+        check("registry behind the artifact version denies sensitive requests",
+                VALIDATOR.validate(fromNewer, sensitive, behindRegistry).outcome()
+                        == Outcome.DENY);
+
+        // Multi-source partial loss: one source deleted, one still current.
+        var registry = claimRegistry();
+        var artifact = memoryArtifact(
+                new Claim("claim-shared", "Supported by s1 and s2",
+                        List.of("s1", "s2"), false),
+                new Claim("claim-sole", "Supported by s1 only", List.of("s1"), false),
+                new Claim("claim-unrelated", "Supported elsewhere", List.of("s4"), false));
+        registry.advance(SourceState.live("s1", "tenant-a", 1).deletedAt(2));
+        var partial = VALIDATOR.validate(artifact, ctx(), registry);
+        check("multi-source partial loss evicts the original artifact",
+                partial.outcome() == Outcome.EVICT
+                        && partial.disposition() == ValidationResult.Disposition.REGENERATE);
+        check("claim with a surviving source is quarantined then preserved",
+                partial.quarantinedClaimIds().contains("claim-shared")
+                        && partial.preservedClaimIds().contains("claim-shared"));
+        check("claim losing its only source is dropped, unrelated claim preserved",
+                partial.droppedClaimIds().contains("claim-sole")
+                        && partial.preservedClaimIds().contains("claim-unrelated"));
+
+        // Revocation outranks deletion when both happen across sources.
+        var registry2 = claimRegistry();
+        registry2.advance(SourceState.live("s1", "tenant-a", 1).revoking("tenant-a", 2));
+        registry2.advance(SourceState.live("s2", "tenant-a", 1).deletedAt(2));
+        check("multi-source loss with a revocation denies rather than evicts",
+                VALIDATOR.validate(artifact, ctx(), registry2).outcome() == Outcome.DENY);
+
+        // One unverifiable source alongside a current one: never serve.
+        var registry3 = registryWith("s2", 1);
+        var twoSources = CachedArtifact.builder("two-sources")
+                .provenance(Provenance.COMPLETE)
+                .dependencies(new Dependency("s1", 1), new Dependency("s2", 1)).build();
+        check("one source missing from the registry bypasses despite the other being current",
+                VALIDATOR.validate(twoSources, ctx(), registry3).outcome() == Outcome.BYPASS);
+        check("one source missing from the registry denies sensitive requests",
+                VALIDATOR.validate(twoSources, sensitive, registry3).outcome()
+                        == Outcome.DENY);
+
+        // A dependency owned by another tenant is an authorization failure.
+        var registry4 = new EpochRegistry();
+        registry4.register(SourceState.live("doc-1", "tenant-b", 1));
+        check("dependency owned by another tenant denies",
+                VALIDATOR.validate(artifactOn("doc-1", 1), ctx(), registry4).outcome()
+                        == Outcome.DENY);
+    }
+
+    private static void cacheProvenanceRules() {
+        var registry = registryWith("doc-1", 1);
+        registry.register(SourceState.live("doc-2", "tenant-a", 1));
+        var cache = new ArtifactCache();
+
+        var unknownFresh = CachedArtifact.builder("unknown-fresh")
+                .provenance(Provenance.UNKNOWN)
+                .dependencies(new Dependency("doc-1", 1)).build();
+        check("refill with unknown lineage is not cached even if dependencies are fresh",
+                !cache.putIfCurrent(unknownFresh, registry)
+                        && !cache.contains("unknown-fresh"));
+        check("default-builder refill is not cached (lineage defaults to UNKNOWN)",
+                !cache.putIfCurrent(CachedArtifact.builder("default-refill")
+                        .dependencies(new Dependency("doc-1", 1)).build(), registry));
+
+        var independent = CachedArtifact.builder("independent-refill")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1").build();
+        check("scoped verified-independent refill with no dependencies is cached",
+                cache.putIfCurrent(independent, registry)
+                        && VALIDATOR.validate(cache.get("independent-refill").orElseThrow(),
+                                ctx(), registry).outcome() == Outcome.SERVE);
+
+        var registry2 = registryWith("doc-1", 1);
+        registry2.advance(SourceState.live("doc-1", "tenant-a", 1).revoking("tenant-a", 2));
+        check("refill from a source revoked for the artifact tenant is not cached",
+                !new ArtifactCache().putIfCurrent(artifactOn("doc-1", 2), registry2));
+        var registry3 = new EpochRegistry();
+        registry3.register(SourceState.live("doc-1", "tenant-b", 1));
+        check("refill from another tenant's source is not cached",
+                !new ArtifactCache().putIfCurrent(artifactOn("doc-1", 1), registry3));
+
+        var eventCache = new ArtifactCache();
+        eventCache.putUncheckedForSimulation(CachedArtifact.builder("unknown-entry")
+                .provenance(Provenance.UNKNOWN).build());
+        eventCache.putUncheckedForSimulation(CachedArtifact.builder("independent-entry")
+                .provenance(Provenance.VERIFIED_INDEPENDENT)
+                .verifiedIndependentOf("doc-1")
+                .dependencies(new Dependency("doc-2", 1)).build());
+        eventCache.putUncheckedForSimulation(artifactOn("doc-2", 1));
+        int affected = eventCache.onEvent(InvalidationEvent.of("e-prov", "doc-1", 2,
+                InvalidationEvent.Type.UPDATE));
+        check("event evicts the unknown-lineage entry it cannot prove unaffected",
+                affected == 1 && !eventCache.contains("unknown-entry"));
+        check("verified-independent and unaffected entries survive that event",
+                eventCache.contains("independent-entry")
+                        && eventCache.contains("artifact-doc-2"));
     }
 
     private CoherenceTests() {

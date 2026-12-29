@@ -1,167 +1,203 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="Inter, 'Noto Sans', 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="Inter, 'Noto Sans', 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif" role="img">
+<title>Figure 4 - Four strategies on identical traces</title><desc>Benchmark panels: served issue breakdown on a log scale, share served from cache, and synthetic cost per request, for TTL only, short TTL, event invalidation and invalidation plus validation. Whiskers are 95% confidence intervals across seeds; zero means none observed.</desc>
 <defs>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#17222E" flood-opacity="0.07"/></filter>
-<marker id="ar-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#17222E"/></marker>
-<marker id="ar-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#0E7C7B"/></marker>
-<marker id="ar-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#C26A0A"/></marker>
-<marker id="ar-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#B3402E"/></marker>
-<marker id="ar-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#1E7A4C"/></marker>
-<marker id="ar-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#3E6D9C"/></marker>
-<marker id="ar-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#5F6B78"/></marker>
+<marker id="ar-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#17222E"/></marker>
+<marker id="ar-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#0B7372"/></marker>
+<marker id="ar-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#B25E05"/></marker>
+<marker id="ar-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#AE3A28"/></marker>
+<marker id="ar-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#1C7348"/></marker>
+<marker id="ar-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#38648F"/></marker>
+<marker id="ar-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L9,5 L0.5,9 z" fill="#52606E"/></marker>
 </defs>
 <rect width="1600" height="960" fill="#FAFAF8"/>
-<text x="64" y="62" font-size="23" fill="#17222E" font-weight="650" text-anchor="start">Figure 4 · Four strategies, identical traces</text>
-<text x="64" y="90" font-size="14.5" fill="#5F6B78" font-weight="400" text-anchor="start">10 seeds × 15,000 requests per strategy · 98% dependency coverage · simulation, synthetic units</text>
-<rect x="760" y="51" width="14" height="14" rx="3" fill="#B3402E" stroke="none" stroke-width="1.2"/>
-<text x="781" y="63" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">TTL only</text>
-<rect x="863.0" y="51" width="14" height="14" rx="3" fill="#C26A0A" stroke="none" stroke-width="1.2"/>
-<text x="884.0" y="63" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Short TTL</text>
-<rect x="973.0" y="51" width="14" height="14" rx="3" fill="#3E6D9C" stroke="none" stroke-width="1.2"/>
-<text x="994.0" y="63" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Event invalidation</text>
-<rect x="1146.0" y="51" width="14" height="14" rx="3" fill="#0E7C7B" stroke="none" stroke-width="1.2"/>
-<text x="1167.0" y="63" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Invalidation + validation</text>
-<rect x="64" y="128" width="640" height="620" rx="14" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
-<text x="88" y="166" font-size="15.5" fill="#17222E" font-weight="650" text-anchor="start">A · Served issue breakdown</text>
-<text x="88" y="188" font-size="12" fill="#5F6B78" font-weight="400" text-anchor="start">% of served requests, pooled · log scale · unauthorized served = 0 in all</text>
-<line x1="128" y1="254.45783132530124" x2="648" y2="254.45783132530124" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="118" y="258.45783132530124" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">10</text>
-<line x1="128" y1="350.84337349397595" x2="648" y2="350.84337349397595" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="118" y="354.84337349397595" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">1</text>
-<line x1="128" y1="447.2289156626506" x2="648" y2="447.2289156626506" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="118" y="451.2289156626506" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">0.1</text>
-<line x1="128" y1="543.6144578313254" x2="648" y2="543.6144578313254" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="118" y="547.6144578313254" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">0.01</text>
-<line x1="128" y1="640.0" x2="648" y2="640.0" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="118" y="644.0" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">0.001</text>
-<text x="118" y="226" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end">%</text>
-<rect x="142.0" y="304.02685045960675" width="24" height="335.97314954039325" rx="3" fill="#B3402E" stroke="none" stroke-width="1.2"/>
-<text x="156.0" y="297.02685045960675" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 156.0 297.02685045960675)">3.06%</text>
-<rect x="172.0" y="442.8604357795993" width="24" height="197.1395642204007" rx="3" fill="#C26A0A" stroke="none" stroke-width="1.2"/>
-<text x="186.0" y="435.8604357795993" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 186.0 435.8604357795993)">0.111%</text>
-<rect x="202.0" y="431.10194363873006" width="24" height="208.89805636126994" rx="3" fill="#3E6D9C" stroke="none" stroke-width="1.2"/>
-<text x="216.0" y="424.10194363873006" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 216.0 424.10194363873006)">0.147%</text>
-<rect x="232.0" y="460.4026158920043" width="24" height="179.5973841079957" rx="3" fill="#0E7C7B" stroke="none" stroke-width="1.2"/>
-<text x="246.0" y="453.4026158920043" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 246.0 453.4026158920043)">0.073%</text>
-<text x="193.0" y="666" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="middle">stale</text>
-<rect x="272.0" y="425.01697143341937" width="24" height="214.98302856658063" rx="3" fill="#B3402E" stroke="none" stroke-width="1.2"/>
-<text x="286.0" y="418.01697143341937" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 286.0 418.01697143341937)">0.170%</text>
-<rect x="302.0" y="549.5885207251846" width="24" height="90.4114792748154" rx="3" fill="#C26A0A" stroke="none" stroke-width="1.2"/>
-<text x="316.0" y="542.5885207251846" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 316.0 542.5885207251846)">0.00867%</text>
-<rect x="332.0" y="561.6469053838211" width="24" height="78.35309461617885" rx="3" fill="#3E6D9C" stroke="none" stroke-width="1.2"/>
-<text x="346.0" y="554.6469053838211" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 346.0 554.6469053838211)">0.0065%</text>
-<rect x="362.0" y="566.561172200431" width="24" height="73.43882779956903" rx="3" fill="#0E7C7B" stroke="none" stroke-width="1.2"/>
-<text x="376.0" y="559.561172200431" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 376.0 559.561172200431)">0.00578%</text>
-<text x="323.0" y="666" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="middle">deleted</text>
-<rect x="402.0" y="272.42592881270446" width="24" height="367.57407118729554" rx="3" fill="#B3402E" stroke="none" stroke-width="1.2"/>
-<text x="416.0" y="265.42592881270446" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 416.0 265.42592881270446)">6.51%</text>
-<rect x="432.0" y="403.6832351301889" width="24" height="236.3167648698111" rx="3" fill="#C26A0A" stroke="none" stroke-width="1.2"/>
-<text x="446.0" y="396.6832351301889" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 446.0 396.6832351301889)">0.283%</text>
-<rect x="462.0" y="440.3005294162771" width="24" height="199.69947058372293" rx="3" fill="#3E6D9C" stroke="none" stroke-width="1.2"/>
-<text x="476.0" y="433.3005294162771" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 476.0 433.3005294162771)">0.118%</text>
-<rect x="492.0" y="640" width="24" height="0" rx="3" fill="#0E7C7B" stroke="none" stroke-width="1.2"/>
-<text x="506.0" y="633" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 506.0 633)">0</text>
-<text x="453.0" y="666" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="middle">model / prompt</text>
-<text x="453.0" y="683" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="middle">mismatch</text>
-<rect x="532.0" y="395.512439270214" width="24" height="244.48756072978603" rx="3" fill="#B3402E" stroke="none" stroke-width="1.2"/>
-<text x="546.0" y="388.512439270214" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 546.0 388.512439270214)">0.344%</text>
-<rect x="562.0" y="546.2490995406158" width="24" height="93.75090045938418" rx="3" fill="#C26A0A" stroke="none" stroke-width="1.2"/>
-<text x="576.0" y="539.2490995406158" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 576.0 539.2490995406158)">0.00939%</text>
-<rect x="592.0" y="482.1696646253002" width="24" height="157.8303353746998" rx="3" fill="#3E6D9C" stroke="none" stroke-width="1.2"/>
-<text x="606.0" y="475.1696646253002" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 606.0 475.1696646253002)">0.0434%</text>
-<rect x="622.0" y="640" width="24" height="0" rx="3" fill="#0E7C7B" stroke="none" stroke-width="1.2"/>
-<text x="636.0" y="633" font-size="10.5" fill="#5F6B78" text-anchor="start" transform="rotate(-52 636.0 633)">0</text>
-<text x="583.0" y="666" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="middle">KV deployment</text>
-<text x="583.0" y="683" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="middle">mismatch</text>
-<line x1="128" y1="640" x2="648" y2="640" stroke="#C9D2DD" stroke-width="1.2" stroke-linecap="round"/>
-<rect x="736" y="128" width="400" height="620" rx="14" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
-<text x="760" y="166" font-size="15.5" fill="#17222E" font-weight="650" text-anchor="start">B · Served from cache</text>
-<text x="760" y="188" font-size="12" fill="#5F6B78" font-weight="400" text-anchor="start">% of all requests · mean of 10 seeds, 95% CI</text>
-<line x1="800" y1="640.0" x2="1088" y2="640.0" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="790" y="644.0" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">0</text>
-<line x1="800" y1="506.6666666666667" x2="1088" y2="506.6666666666667" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="790" y="510.6666666666667" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">30</text>
-<line x1="800" y1="373.33333333333337" x2="1088" y2="373.33333333333337" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="790" y="377.33333333333337" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">60</text>
-<line x1="800" y1="240.0" x2="1088" y2="240.0" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="790" y="244.0" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">90</text>
-<rect x="806" y="282.0444444444444" width="26" height="357.9555555555556" rx="3" fill="#B3402E" stroke="none" stroke-width="1.2" opacity="1.0"/>
-<line x1="819" y1="279.8222222222222" x2="819" y2="284.26666666666665" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="814" y1="279.8222222222222" x2="824" y2="279.8222222222222" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="814" y1="284.26666666666665" x2="824" y2="284.26666666666665" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<rect x="836" y="415.64444444444445" width="26" height="224.35555555555555" rx="3" fill="#B3402E" stroke="none" stroke-width="1.2" opacity="0.38"/>
-<line x1="849" y1="413.73333333333335" x2="849" y2="417.51111111111106" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="844" y1="413.73333333333335" x2="854" y2="413.73333333333335" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="844" y1="417.51111111111106" x2="854" y2="417.51111111111106" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="836" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">TTL only</text>
-<rect x="878" y="461.6" width="26" height="178.39999999999998" rx="3" fill="#C26A0A" stroke="none" stroke-width="1.2" opacity="1.0"/>
-<line x1="891" y1="459.4222222222222" x2="891" y2="463.7777777777778" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="886" y1="459.4222222222222" x2="896" y2="459.4222222222222" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="886" y1="463.7777777777778" x2="896" y2="463.7777777777778" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<rect x="908" y="545.0666666666666" width="26" height="94.9333333333334" rx="3" fill="#C26A0A" stroke="none" stroke-width="1.2" opacity="0.38"/>
-<line x1="921" y1="543.1555555555556" x2="921" y2="546.9333333333333" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="916" y1="543.1555555555556" x2="926" y2="543.1555555555556" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="916" y1="546.9333333333333" x2="926" y2="546.9333333333333" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="908" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">Short TTL</text>
-<rect x="950" y="286.0888888888889" width="26" height="353.9111111111111" rx="3" fill="#3E6D9C" stroke="none" stroke-width="1.2" opacity="1.0"/>
-<line x1="963" y1="283.73333333333335" x2="963" y2="288.44444444444446" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="958" y1="283.73333333333335" x2="968" y2="283.73333333333335" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="958" y1="288.44444444444446" x2="968" y2="288.44444444444446" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<rect x="980" y="421.4666666666667" width="26" height="218.5333333333333" rx="3" fill="#3E6D9C" stroke="none" stroke-width="1.2" opacity="0.38"/>
-<line x1="993" y1="419.73333333333335" x2="993" y2="423.2444444444444" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="988" y1="419.73333333333335" x2="998" y2="419.73333333333335" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="988" y1="423.2444444444444" x2="998" y2="423.2444444444444" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="980" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">Event</text>
-<text x="980" y="683" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">invalidation</text>
-<rect x="1022" y="289.91111111111115" width="26" height="350.08888888888885" rx="3" fill="#0E7C7B" stroke="none" stroke-width="1.2" opacity="1.0"/>
-<line x1="1035" y1="286.75555555555553" x2="1035" y2="293.06666666666666" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1030" y1="286.75555555555553" x2="1040" y2="286.75555555555553" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1030" y1="293.06666666666666" x2="1040" y2="293.06666666666666" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<rect x="1052" y="423.6" width="26" height="216.39999999999998" rx="3" fill="#0E7C7B" stroke="none" stroke-width="1.2" opacity="0.38"/>
-<line x1="1065" y1="421.37777777777774" x2="1065" y2="425.82222222222225" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1060" y1="421.37777777777774" x2="1070" y2="421.37777777777774" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<line x1="1060" y1="425.82222222222225" x2="1070" y2="425.82222222222225" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="1052" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">Invalidation</text>
-<text x="1052" y="683" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">+ validation</text>
-<line x1="800" y1="640" x2="1088" y2="640" stroke="#C9D2DD" stroke-width="1.2" stroke-linecap="round"/>
-<rect x="800" y="700" width="14" height="14" rx="3" fill="#17222E" stroke="none" stroke-width="1.2"/>
-<text x="822" y="712" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">any layer served</text>
-<rect x="800" y="726" width="14" height="14" rx="3" fill="#17222E" stroke="none" stroke-width="1.2" opacity="0.38"/>
-<text x="822" y="738" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">fully from cache</text>
-<rect x="1168" y="128" width="368" height="620" rx="14" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.2" filter="url(#sh)"/>
-<text x="1192" y="166" font-size="15.5" fill="#17222E" font-weight="650" text-anchor="start">C · Cost per request</text>
-<text x="1192" y="188" font-size="12" fill="#5F6B78" font-weight="400" text-anchor="start">mean synthetic cost units · latency annotated</text>
-<line x1="1232" y1="640.0" x2="1488" y2="640.0" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="1222" y="644.0" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">0</text>
-<line x1="1232" y1="506.6666666666667" x2="1488" y2="506.6666666666667" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="1222" y="510.6666666666667" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">4</text>
-<line x1="1232" y1="373.33333333333337" x2="1488" y2="373.33333333333337" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="1222" y="377.33333333333337" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">8</text>
-<line x1="1232" y1="240.0" x2="1488" y2="240.0" stroke="#E7EBF0" stroke-width="1" stroke-linecap="round"/>
-<text x="1222" y="244.0" font-size="11.5" fill="#8A95A3" font-weight="400" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">12</text>
-<rect x="1242" y="471.66666666666663" width="42" height="168.33333333333337" rx="4" fill="#B3402E" stroke="none" stroke-width="1.2"/>
-<line x1="1263" y1="470.33333333333337" x2="1263" y2="473.0" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="1263" y="445.66666666666663" font-size="13" fill="#17222E" font-weight="650" text-anchor="middle">5.05</text>
-<text x="1263" y="462.66666666666663" font-size="11" fill="#5F6B78" font-weight="400" text-anchor="middle">lat 119</text>
-<text x="1264" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">TTL only</text>
-<rect x="1306" y="275.33333333333337" width="42" height="364.66666666666663" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.2"/>
-<line x1="1327" y1="272.33333333333337" x2="1327" y2="278.00000000000006" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="1327" y="249.33333333333337" font-size="13" fill="#17222E" font-weight="650" text-anchor="middle">10.94</text>
-<text x="1327" y="266.33333333333337" font-size="11" fill="#5F6B78" font-weight="400" text-anchor="middle">lat 258</text>
-<text x="1328" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">Short TTL</text>
-<rect x="1370" y="462.0" width="42" height="178.0" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.2"/>
-<line x1="1391" y1="460.33333333333337" x2="1391" y2="463.66666666666663" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="1391" y="436.0" font-size="13" fill="#17222E" font-weight="650" text-anchor="middle">5.34</text>
-<text x="1391" y="453.0" font-size="11" fill="#5F6B78" font-weight="400" text-anchor="middle">lat 124</text>
-<text x="1392" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">Event</text>
-<text x="1392" y="683" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">invalid.</text>
-<rect x="1434" y="446.33333333333337" width="42" height="193.66666666666663" rx="4" fill="#0E7C7B" stroke="none" stroke-width="1.2"/>
-<line x1="1455" y1="444.3333333333333" x2="1455" y2="448.3333333333333" stroke="#17222E" stroke-width="1.3" stroke-linecap="round"/>
-<text x="1455" y="420.33333333333337" font-size="13" fill="#17222E" font-weight="650" text-anchor="middle">5.81</text>
-<text x="1455" y="437.33333333333337" font-size="11" fill="#5F6B78" font-weight="400" text-anchor="middle">lat 129</text>
-<text x="1456" y="666" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">Invalidation</text>
-<text x="1456" y="683" font-size="11.5" fill="#5F6B78" font-weight="400" text-anchor="middle">+ validation</text>
-<line x1="1232" y1="640" x2="1488" y2="640" stroke="#C9D2DD" stroke-width="1.2" stroke-linecap="round"/>
-<text x="64" y="806" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Pooled content issues: TTL only 3.233% (4,476 / 138,467) · short TTL 0.119% · event invalidation 0.153% · invalidation + validation 0.079% (109 / 138,372).</text>
-<text x="64" y="834" font-size="12.5" fill="#5F6B78" font-weight="400" text-anchor="start">Short TTL nearly matches validation on issues but serves far less from cache at roughly double the cost. Identical saved traces replayed per strategy.</text>
-<text x="64" y="862" font-size="12.5" fill="#8A95A3" font-weight="400" text-anchor="start">Synthetic mechanism test — not production rates.</text>
+<text x="56" y="58" font-size="27" fill="#17222E" font-weight="650" text-anchor="start">Figure 4 · Four strategies, identical traces</text>
+<text x="56" y="88" font-size="16.5" fill="#52606E" font-weight="400" text-anchor="start">10 seeds <tspan font-family="DejaVu Sans">×</tspan> 15,000 requests per strategy · 98% dependency coverage · simulation, synthetic units</text>
+<rect x="800" y="42" width="20" height="20" rx="5" fill="#B3402E" stroke="none" stroke-width="1.3"/>
+<text x="829" y="58" font-size="15.5" fill="#52606E" font-weight="400" text-anchor="start">TTL only</text>
+<rect x="933.2" y="42" width="20" height="20" rx="5" fill="#C26A0A" stroke="none" stroke-width="1.3"/>
+<text x="962.2" y="58" font-size="15.5" fill="#52606E" font-weight="400" text-anchor="start">Short TTL</text>
+<rect x="1074.8000000000002" y="42" width="20" height="20" rx="5" fill="#3E6D9C" stroke="none" stroke-width="1.3"/>
+<text x="1103.8000000000002" y="58" font-size="15.5" fill="#52606E" font-weight="400" text-anchor="start">Event invalidation</text>
+<rect x="1292.0000000000002" y="42" width="20" height="20" rx="5" fill="#0B7372" stroke="none" stroke-width="1.3"/>
+<text x="1321.0000000000002" y="58" font-size="15.5" fill="#52606E" font-weight="400" text-anchor="start">Invalidation + validation</text>
+<rect x="56" y="122" width="700" height="640" rx="14" fill="#FFFFFF" stroke="#D5DCE5" stroke-width="1.3"/>
+<text x="80" y="162" font-size="19" fill="#17222E" font-weight="650" text-anchor="start">A · Served issue breakdown</text>
+<text x="80" y="190" font-size="14.5" fill="#52606E" font-weight="400" text-anchor="start">% of served requests · log scale (each gridline <tspan font-family="DejaVu Sans">×</tspan>10) · whiskers = 95% CI across seeds</text>
+<line x1="142" y1="666.0" x2="722" y2="666.0" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="130" y="671.0" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">0.001</text>
+<line x1="142" y1="569.7209302325582" x2="722" y2="569.7209302325582" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="130" y="574.7209302325582" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">0.01</text>
+<line x1="142" y1="473.4418604651163" x2="722" y2="473.4418604651163" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="130" y="478.4418604651163" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">0.1</text>
+<line x1="142" y1="377.16279069767444" x2="722" y2="377.16279069767444" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="130" y="382.16279069767444" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">1</text>
+<line x1="142" y1="280.8837209302326" x2="722" y2="280.8837209302326" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="130" y="285.8837209302326" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">10</text>
+<text x="130" y="230" font-size="14" fill="#7C8896" font-weight="650" text-anchor="end">% (log)</text>
+<rect x="160.0" y="330.348083625537" width="20.25" height="335.651916374463" rx="4" fill="#B3402E" stroke="none" stroke-width="1.3"/>
+<line x1="170.125" y1="323.7704085598106" x2="170.125" y2="338.15722490174534" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="164.125" y1="323.7704085598106" x2="176.125" y2="323.7704085598106" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="164.125" y1="338.15722490174534" x2="176.125" y2="338.15722490174534" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="187.25" y="469.236655140336" width="20.25" height="196.76334485966402" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.3"/>
+<line x1="197.375" y1="461.3826189989477" x2="197.375" y2="478.9152711331059" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="191.375" y1="461.3826189989477" x2="203.375" y2="461.3826189989477" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="191.375" y1="478.9152711331059" x2="203.375" y2="478.9152711331059" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="214.5" y="457.3705139041647" width="20.25" height="208.62948609583532" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.3"/>
+<line x1="224.625" y1="440.967157316458" x2="224.625" y2="484.74396510534274" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="218.625" y1="440.967157316458" x2="230.625" y2="440.967157316458" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="218.625" y1="484.74396510534274" x2="230.625" y2="484.74396510534274" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="241.75" y="486.59467157249946" width="20.25" height="179.40532842750054" rx="4" fill="#0B7372" stroke="none" stroke-width="1.3"/>
+<line x1="251.875" y1="473.47028908813786" x2="251.875" y2="505.829408551411" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="245.875" y1="473.47028908813786" x2="257.875" y2="473.47028908813786" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="245.875" y1="505.829408551411" x2="257.875" y2="505.829408551411" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="214.5" y="696" font-size="15" fill="#52606E" font-weight="400" text-anchor="middle">stale</text>
+<rect x="305.0" y="451.0292142444546" width="20.25" height="214.97078575554542" rx="4" fill="#B3402E" stroke="none" stroke-width="1.3"/>
+<line x1="315.125" y1="438.6742355004163" x2="315.125" y2="468.6428288964919" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="309.125" y1="438.6742355004163" x2="321.125" y2="438.6742355004163" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="309.125" y1="468.6428288964919" x2="321.125" y2="468.6428288964919" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="332.25" y="575.846134976104" width="20.25" height="90.15386502389595" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.3"/>
+<line x1="342.375" y1="556.5014951120447" x2="342.375" y2="612.9502357587377" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="336.375" y1="556.5014951120447" x2="348.375" y2="556.5014951120447" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="336.375" y1="612.9502357587377" x2="348.375" y2="612.9502357587377" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="359.5" y="587.6120225568634" width="20.25" height="78.3879774431366" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.3"/>
+<line x1="369.625" y1="555.6799544338377" x2="369.625" y2="666.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="363.625" y1="555.6799544338377" x2="375.625" y2="555.6799544338377" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="363.625" y1="666.0" x2="375.625" y2="666.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="386.75" y="592.4922972060956" width="20.25" height="73.5077027939044" rx="4" fill="#0B7372" stroke="none" stroke-width="1.3"/>
+<line x1="396.875" y1="560.5638202339342" x2="396.875" y2="666.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="390.875" y1="560.5638202339342" x2="402.875" y2="560.5638202339342" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="390.875" y1="666.0" x2="402.875" y2="666.0" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="359.5" y="696" font-size="15" fill="#52606E" font-weight="400" text-anchor="middle">deleted</text>
+<rect x="450.0" y="298.8145436176514" width="20.25" height="367.1854563823486" rx="4" fill="#B3402E" stroke="none" stroke-width="1.3"/>
+<line x1="460.125" y1="297.4360287983436" x2="460.125" y2="300.24005953348393" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="454.125" y1="297.4360287983436" x2="466.125" y2="297.4360287983436" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="454.125" y1="300.24005953348393" x2="466.125" y2="300.24005953348393" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="477.25" y="430.007990368057" width="20.25" height="235.992009631943" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.3"/>
+<line x1="487.375" y1="426.1823030493705" x2="487.375" y2="434.2192821782424" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="481.375" y1="426.1823030493705" x2="493.375" y2="426.1823030493705" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="481.375" y1="434.2192821782424" x2="493.375" y2="434.2192821782424" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="504.5" y="466.49410491685745" width="20.25" height="199.50589508314255" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.3"/>
+<line x1="514.625" y1="444.8146545251052" x2="514.625" y2="514.0690043838122" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="508.625" y1="444.8146545251052" x2="520.625" y2="444.8146545251052" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="508.625" y1="514.0690043838122" x2="520.625" y2="514.0690043838122" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="541.875" y="658" font-size="15" fill="#0B7372" font-weight="700" text-anchor="middle">0</text>
+<line x1="531.75" y1="666" x2="552.0" y2="666" stroke="#0B7372" stroke-width="3" stroke-linecap="round"/>
+<text x="504.5" y="696" font-size="15" fill="#52606E" font-weight="400" text-anchor="middle">model / prompt</text>
+<text x="504.5" y="717" font-size="15" fill="#52606E" font-weight="400" text-anchor="middle">mismatch</text>
+<rect x="595.0" y="421.8169696631917" width="20.25" height="244.18303033680832" rx="4" fill="#B3402E" stroke="none" stroke-width="1.3"/>
+<line x1="605.125" y1="418.47336573228137" x2="605.125" y2="425.4513655539507" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="599.125" y1="418.47336573228137" x2="611.125" y2="418.47336573228137" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="599.125" y1="425.4513655539507" x2="611.125" y2="425.4513655539507" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="622.25" y="572.4735978509129" width="20.25" height="93.52640214908706" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.3"/>
+<line x1="632.375" y1="551.8144378431246" x2="632.375" y2="615.0750215746937" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="626.375" y1="551.8144378431246" x2="638.375" y2="551.8144378431246" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="626.375" y1="615.0750215746937" x2="638.375" y2="615.0750215746937" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="649.5" y="508.35774709034865" width="20.25" height="157.64225290965135" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.3"/>
+<line x1="659.625" y1="492.5260003235412" x2="659.625" y2="534.1442823778079" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="653.625" y1="492.5260003235412" x2="665.625" y2="492.5260003235412" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="653.625" y1="534.1442823778079" x2="665.625" y2="534.1442823778079" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="686.875" y="658" font-size="15" fill="#0B7372" font-weight="700" text-anchor="middle">0</text>
+<line x1="676.75" y1="666" x2="697.0" y2="666" stroke="#0B7372" stroke-width="3" stroke-linecap="round"/>
+<text x="649.5" y="696" font-size="15" fill="#52606E" font-weight="400" text-anchor="middle">KV deployment</text>
+<text x="649.5" y="717" font-size="15" fill="#52606E" font-weight="400" text-anchor="middle">mismatch</text>
+<text x="80" y="744" font-size="14.5" fill="#52606E" font-weight="400" text-anchor="start">0 = none observed in this synthetic run (not a guarantee). Unauthorized served = 0 in all four.</text>
+<rect x="788" y="122" width="400" height="640" rx="14" fill="#FFFFFF" stroke="#D5DCE5" stroke-width="1.3"/>
+<text x="812" y="162" font-size="19" fill="#17222E" font-weight="650" text-anchor="start">B · Served from cache</text>
+<text x="812" y="190" font-size="14.5" fill="#52606E" font-weight="400" text-anchor="start">% of all requests · mean, 95% CI</text>
+<line x1="846" y1="612.0" x2="1154" y2="612.0" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="836" y="617.0" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">0</text>
+<line x1="846" y1="504.0" x2="1154" y2="504.0" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="836" y="509.0" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">30</text>
+<line x1="846" y1="396.0" x2="1154" y2="396.0" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="836" y="401.0" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">60</text>
+<line x1="846" y1="288.0" x2="1154" y2="288.0" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="836" y="293.0" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">90</text>
+<rect x="854.0" y="322.05600000000004" width="25.5" height="289.94399999999996" rx="4" fill="#B3402E" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<line x1="866.75" y1="320.2608077632967" x2="866.75" y2="323.85119223670335" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="860.75" y1="320.2608077632967" x2="872.75" y2="320.2608077632967" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="860.75" y1="323.85119223670335" x2="872.75" y2="323.85119223670335" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="884.5" y="430.2552" width="25.5" height="181.7448" rx="4" fill="#B3402E" stroke="none" stroke-width="1.3" opacity="0.38"/>
+<line x1="897.25" y1="428.73231677882245" x2="897.25" y2="431.7780832211775" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="891.25" y1="428.73231677882245" x2="903.25" y2="428.73231677882245" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="891.25" y1="431.7780832211775" x2="903.25" y2="431.7780832211775" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="884.5" y="640" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">TTL only</text>
+<rect x="931.0" y="467.48879999999997" width="25.5" height="144.51120000000003" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<line x1="943.75" y1="465.71988958651264" x2="943.75" y2="469.25771041348736" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="937.75" y1="465.71988958651264" x2="949.75" y2="465.71988958651264" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="937.75" y1="469.25771041348736" x2="949.75" y2="469.25771041348736" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="961.5" y="535.0944" width="25.5" height="76.90560000000005" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.3" opacity="0.38"/>
+<line x1="974.25" y1="533.5710785177855" x2="974.25" y2="536.6177214822144" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="968.25" y1="533.5710785177855" x2="980.25" y2="533.5710785177855" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="968.25" y1="536.6177214822144" x2="980.25" y2="536.6177214822144" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="961.5" y="640" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">Short TTL</text>
+<rect x="1008.0" y="325.3344" width="25.5" height="286.6656" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<line x1="1020.75" y1="323.42695909602" x2="1020.75" y2="327.24184090398" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1014.75" y1="323.42695909602" x2="1026.75" y2="323.42695909602" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1014.75" y1="327.24184090398" x2="1026.75" y2="327.24184090398" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1038.5" y="434.99760000000003" width="25.5" height="177.00239999999997" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.3" opacity="0.38"/>
+<line x1="1051.25" y1="433.57727499507473" x2="1051.25" y2="436.4179250049253" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1045.25" y1="433.57727499507473" x2="1057.25" y2="433.57727499507473" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1045.25" y1="436.4179250049253" x2="1057.25" y2="436.4179250049253" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1038.5" y="640" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">Event</text>
+<text x="1038.5" y="660" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">invalid.</text>
+<rect x="1085.0" y="328.416" width="25.5" height="283.584" rx="4" fill="#0B7372" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<line x1="1097.75" y1="325.8583040848764" x2="1097.75" y2="330.9736959151235" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1091.75" y1="325.8583040848764" x2="1103.75" y2="325.8583040848764" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1091.75" y1="330.9736959151235" x2="1103.75" y2="330.9736959151235" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1115.5" y="436.72080000000005" width="25.5" height="175.27919999999995" rx="4" fill="#0B7372" stroke="none" stroke-width="1.3" opacity="0.38"/>
+<line x1="1128.25" y1="434.9209156187177" x2="1128.25" y2="438.5206843812823" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1122.25" y1="434.9209156187177" x2="1134.25" y2="434.9209156187177" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1122.25" y1="438.5206843812823" x2="1134.25" y2="438.5206843812823" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1115.5" y="640" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">Invalid.</text>
+<text x="1115.5" y="660" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">+ valid.</text>
+<rect x="858" y="700" width="18" height="18" rx="4" fill="#17222E" stroke="none" stroke-width="1.3"/>
+<text x="885" y="715" font-size="15" fill="#52606E" font-weight="400" text-anchor="start">any layer served</text>
+<rect x="858" y="728" width="18" height="18" rx="4" fill="#17222E" stroke="none" stroke-width="1.3" opacity="0.38"/>
+<text x="885" y="743" font-size="15" fill="#52606E" font-weight="400" text-anchor="start">fully from cache</text>
+<rect x="1220" y="122" width="324" height="640" rx="14" fill="#FFFFFF" stroke="#D5DCE5" stroke-width="1.3"/>
+<text x="1244" y="162" font-size="19" fill="#17222E" font-weight="650" text-anchor="start">C · Cost per request</text>
+<text x="1244" y="190" font-size="14.5" fill="#52606E" font-weight="400" text-anchor="start">mean synthetic cost units, 95% CI</text>
+<line x1="1272" y1="652.0" x2="1514" y2="652.0" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="1262" y="657.0" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">0</text>
+<line x1="1272" y1="477.9051187740692" x2="1514" y2="477.9051187740692" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="1262" y="482.9051187740692" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">6</text>
+<line x1="1272" y1="303.8102375481384" x2="1514" y2="303.8102375481384" stroke="#D5DCE5" stroke-width="1.1" stroke-linecap="round"/>
+<text x="1262" y="308.8102375481384" font-size="14" fill="#7C8896" font-weight="400" text-anchor="end">12</text>
+<rect x="1279.0" y="502.97238303002746" width="46.5" height="149.02761696997254" rx="4" fill="#B3402E" stroke="none" stroke-width="1.3"/>
+<line x1="1302.25" y1="501.74025031912095" x2="1302.25" y2="504.2045157409341" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1296.25" y1="501.74025031912095" x2="1308.25" y2="501.74025031912095" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1296.25" y1="504.2045157409341" x2="1308.25" y2="504.2045157409341" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1302.25" y="467.74025031912095" font-size="16" fill="#17222E" font-weight="700" text-anchor="middle">5.14</text>
+<text x="1302.25" y="488.74025031912095" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">lat 120</text>
+<text x="1302.25" y="680" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">TTL</text>
+<text x="1302.25" y="700" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">only</text>
+<rect x="1339.5" y="332.4775518212543" width="46.5" height="319.5224481787457" rx="4" fill="#C26A0A" stroke="none" stroke-width="1.3"/>
+<line x1="1362.75" y1="329.9661016949152" x2="1362.75" y2="334.98900194759335" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1356.75" y1="329.9661016949152" x2="1368.75" y2="329.9661016949152" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1356.75" y1="334.98900194759335" x2="1368.75" y2="334.98900194759335" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1362.75" y="295.9661016949152" font-size="16" fill="#17222E" font-weight="700" text-anchor="middle">11.01</text>
+<text x="1362.75" y="316.9661016949152" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">lat 259</text>
+<text x="1362.75" y="680" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">Short</text>
+<text x="1362.75" y="700" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">TTL</text>
+<rect x="1400.0" y="494.9959358885186" width="46.5" height="157.0040641114814" rx="4" fill="#3E6D9C" stroke="none" stroke-width="1.3"/>
+<line x1="1423.25" y1="493.59529794028936" x2="1423.25" y2="496.39657383674785" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1417.25" y1="493.59529794028936" x2="1429.25" y2="493.59529794028936" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1417.25" y1="496.39657383674785" x2="1429.25" y2="496.39657383674785" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1423.25" y="459.59529794028936" font-size="16" fill="#17222E" font-weight="700" text-anchor="middle">5.41</text>
+<text x="1423.25" y="480.59529794028936" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">lat 124</text>
+<text x="1423.25" y="680" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">Event</text>
+<text x="1423.25" y="700" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">invalid.</text>
+<rect x="1460.5" y="481.2901229251861" width="46.5" height="170.7098770748139" rx="4" fill="#0B7372" stroke="none" stroke-width="1.3"/>
+<line x1="1483.75" y1="479.6166199371089" x2="1483.75" y2="482.9636259132633" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1477.75" y1="479.6166199371089" x2="1489.75" y2="479.6166199371089" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1477.75" y1="482.9636259132633" x2="1489.75" y2="482.9636259132633" stroke="#17222E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1483.75" y="445.6166199371089" font-size="16" fill="#17222E" font-weight="700" text-anchor="middle">5.88</text>
+<text x="1483.75" y="466.6166199371089" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">lat 129</text>
+<text x="1483.75" y="680" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">Invalid.</text>
+<text x="1483.75" y="700" font-size="13.5" fill="#52606E" font-weight="400" text-anchor="middle">+ valid.</text>
+<text x="1244" y="744" font-size="14.5" fill="#52606E" font-weight="400" text-anchor="start">lat = synthetic latency units</text>
+<text x="56" y="820" font-size="15.5" fill="#52606E" font-weight="400" text-anchor="start">Pooled content issues (stale / deleted / unauthorized served): TTL only 3.233% (4,476 / 138,467) · Short TTL 0.119% (165 / 138,374) ·</text>
+<text x="56" y="850" font-size="15.5" fill="#52606E" font-weight="400" text-anchor="start">Event invalidation 0.153% (212 / 138,373) · Invalidation + validation 0.079% (109 / 138,372).</text>
+<text x="56" y="882" font-size="15.5" fill="#52606E" font-weight="400" text-anchor="start">Synthetic mechanism test on identical saved traces — not production rates, milliseconds, or dollars.</text>
 </svg>

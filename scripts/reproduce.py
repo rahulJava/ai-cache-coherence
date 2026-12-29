@@ -15,9 +15,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main():
-    for script in ["run_benchmark.py", "make_charts.py"]:
-        print("== %s ==" % script, flush=True)
-        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", script)],
+    steps = [["run_benchmark.py"],
+             ["verify_results.py", "consistency"],
+             ["verify_results.py", "claims"],
+             ["run_fixture.py"],
+             ["make_charts.py"]]
+    for step in steps:
+        print("== %s ==" % " ".join(step), flush=True)
+        subprocess.run([sys.executable,
+                        os.path.join(ROOT, "scripts", step[0])] + step[1:],
                        check=True, cwd=ROOT)
     expected = [
         "results/traces/manifest.json", "results/raw_runs.csv",
@@ -26,6 +32,7 @@ def main():
         "results/sensitivity_delay_availability.csv",
         "results/deterministic_scenarios.json",
         "results/claim_to_output_map.json",
+        "configs/regression_fixture.json",
         "docs/figures/figure4-benchmark.png",
         "docs/figures/figure4-benchmark.svg",
         "docs/figures/figure5-sensitivity.png",

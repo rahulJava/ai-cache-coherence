@@ -1,69 +1,237 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="830" height="640" viewBox="0 0 830 640" font-family="Helvetica, Arial, sans-serif">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="30" y="38" font-size="20" font-weight="bold" fill="#1a1a2e">AI cache coherence — Java reference implementation</text>
-<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker></defs>
-<line x1="280" y1="110" x2="330" y2="110" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="305" y="105" font-size="11" fill="#333" text-anchor="middle">*</text>
-<line x1="540" y1="110" x2="590" y2="110" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="565" y="105" font-size="11" fill="#333" text-anchor="middle">*</text>
-<line x1="155" y1="260" x2="155" y2="195" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="155" y="222" font-size="11" fill="#333" text-anchor="middle">validates</text>
-<line x1="280" y1="320" x2="330" y2="320" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="305" y="315" font-size="11" fill="#333" text-anchor="middle">epochs</text>
-<line x1="540" y1="320" x2="590" y2="320" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="565" y="315" font-size="11" fill="#333" text-anchor="middle">*</text>
-<line x1="155" y1="450" x2="155" y2="385" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="155" y="412" font-size="11" fill="#333" text-anchor="middle">holds *</text>
-<line x1="330" y1="500" x2="280" y2="500" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="305" y="495" font-size="11" fill="#333" text-anchor="middle">events</text>
-<line x1="695" y1="450" x2="695" y2="385" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/><text x="695" y="412" font-size="11" fill="#333" text-anchor="middle"></text>
-<rect x="30" y="70" width="250" height="134" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="30" y="70" width="250" height="30" rx="6" fill="#34548c"/>
-<text x="155" y="90" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">CachedArtifact</text>
-<text x="42" y="122" font-size="12" fill="#222">kind: CacheKind (5 caches)</text>
-<text x="42" y="140" font-size="12" fill="#222">tenantId, requiredPermission</text>
-<text x="42" y="158" font-size="12" fill="#222">expiresAt, generation</text>
-<text x="42" y="176" font-size="12" fill="#222">model/prompt/toolVersion</text>
-<text x="42" y="194" font-size="12" fill="#222">provenance, verifiedIndependentOf</text>
-<rect x="330" y="70" width="210" height="80" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="330" y="70" width="210" height="30" rx="6" fill="#34548c"/>
-<text x="435" y="90" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Dependency</text>
-<text x="342" y="122" font-size="12" fill="#222">sourceId</text>
-<text x="342" y="140" font-size="12" fill="#222">observedVersion</text>
-<rect x="590" y="70" width="210" height="80" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="590" y="70" width="210" height="30" rx="6" fill="#34548c"/>
-<text x="695" y="90" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Claim</text>
-<text x="602" y="122" font-size="12" fill="#222">id, sourceIds, essential</text>
-<text x="602" y="140" font-size="12" fill="#222">minimumSupport()</text>
-<rect x="30" y="260" width="250" height="116" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="30" y="260" width="250" height="30" rx="6" fill="#34548c"/>
-<text x="155" y="280" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Validator</text>
-<text x="42" y="312" font-size="12" fill="#222">validate(artifact, ctx, registry)</text>
-<text x="42" y="330" font-size="12" fill="#222">tenant, permission, outage,</text>
-<text x="42" y="348" font-size="12" fill="#222">expiry, compatibility, lineage,</text>
-<text x="42" y="366" font-size="12" fill="#222">dependencies, claim reassessment</text>
-<rect x="330" y="260" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="330" y="260" width="210" height="30" rx="6" fill="#34548c"/>
-<text x="435" y="280" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">EpochRegistry</text>
-<text x="342" y="312" font-size="12" fill="#222">advance(): monotonic only</text>
-<text x="342" y="330" font-size="12" fill="#222">tombstones for deletes</text>
-<text x="342" y="348" font-size="12" fill="#222">setAvailable(): outage</text>
-<rect x="590" y="260" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="590" y="260" width="210" height="30" rx="6" fill="#34548c"/>
-<text x="695" y="280" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SourceState</text>
-<text x="602" y="312" font-size="12" fill="#222">version, deleted</text>
-<text x="602" y="330" font-size="12" fill="#222">requiredPermission</text>
-<text x="602" y="348" font-size="12" fill="#222">revokedTenants</text>
-<rect x="30" y="450" width="250" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="30" y="450" width="250" height="30" rx="6" fill="#34548c"/>
-<text x="155" y="470" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ArtifactCache</text>
-<text x="42" y="502" font-size="12" fill="#222">putIfCurrent(): refill guard</text>
-<text x="42" y="520" font-size="12" fill="#222">onEvent(): dedupe, monotonic</text>
-<text x="42" y="538" font-size="12" fill="#222">quarantine on revoke</text>
-<rect x="330" y="450" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="330" y="450" width="210" height="30" rx="6" fill="#34548c"/>
-<text x="435" y="470" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">EventBus</text>
-<text x="342" y="502" font-size="12" fill="#222">publish / publishDelayed</text>
-<text x="342" y="520" font-size="12" fill="#222">drop(), tick()</text>
-<text x="342" y="538" font-size="12" fill="#222">delay, loss, duplicate</text>
-<rect x="590" y="450" width="210" height="98" rx="6" fill="#f4f6fb" stroke="#34548c" stroke-width="1.5"/>
-<rect x="590" y="450" width="210" height="30" rx="6" fill="#34548c"/>
-<text x="695" y="470" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Router + Replica</text>
-<text x="602" y="502" font-size="12" fill="#222">filter: health, tenant,</text>
-<text x="602" y="520" font-size="12" fill="#222">versions, freshness epoch</text>
-<text x="602" y="538" font-size="12" fill="#222">then score KV locality - load</text>
-<text x="30" y="622" font-size="12" fill="#555">Outcomes: SERVE / BYPASS / EVICT / DENY. Serve-time epoch validation is the correctness mechanism; events only evict early.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1590" height="1517" viewBox="0 0 1590 1517" font-family="DejaVu Sans, sans-serif">
+<rect width="1590" height="1517" fill="#ffffff"/>
+<text x="795.0" y="36" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a2e">AI cache coherence - Java reference implementation</text>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#444"/></marker><marker id="dia" markerWidth="12" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0,4.5 L6,0 L12,4.5 L6,9 Z" fill="#1a1a2e"/></marker></defs>
+<polyline points="210.0,363 210.0,405" fill="none" stroke="#444" stroke-width="1.4" marker-start="url(#dia)"/>
+<polyline points="30,311.34 24,311.34 24,592.5 30,592.5" fill="none" stroke="#444" stroke-width="1.4" marker-start="url(#dia)"/>
+<polyline points="30,334.3 16,334.3 16,769.5 30,769.5" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="30,354.39 8,354.39 8,927.5 30,927.5" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="210.0,525 210.0,483" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="1380.0,249 1380.0,291" fill="none" stroke="#444" stroke-width="1.4" marker-start="url(#dia)"/>
+<polyline points="990.0,957 990.0,999" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="810,934.0 786,934.0 786,1186.5 810,1186.5" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="918.0,76 918.0,56 210,56 210.0,76" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="1170,115.0 1188,115.0 1188,842.0 1170,842.0" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="1170,103.3 1200,136.55" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="990.0,154 990.0,196" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="990.0,369 990.0,411" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="810,343.04999999999995 786,343.04999999999995 786,627.0 810,627.0" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="420,129.9 390,176.45" fill="none" stroke="#444" stroke-width="1.4" marker-start="url(#dia)"/>
+<polyline points="600.0,230 600.0,272" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="690.0,76 690.0,68 1380,68 1380.0,76" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="600.0,445 600.0,487" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="780,710.2 804,710.2 804,358.5 780,358.5" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="780,771.8 795,771.8 795,153.0 780,153.0" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="600.0,1113 600.0,1071" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="780,1152.0 795,1152.0 795,842.0 810,842.0" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<rect x="30" y="76" width="360" height="287" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M30,106 H390" stroke="#1a1a2e" stroke-width="1"/>
+<text x="210.0" y="96" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">CachedArtifact<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="42" y="124" font-size="13" fill="#222">String id</text>
+<text x="42" y="143" font-size="13" fill="#222">CacheKind kind</text>
+<text x="42" y="162" font-size="13" fill="#222">String tenantId</text>
+<text x="42" y="181" font-size="13" fill="#222">String requiredPermission</text>
+<text x="42" y="200" font-size="13" fill="#222">String payload</text>
+<text x="42" y="219" font-size="13" fill="#222">long createdAt / expiresAt / generation</text>
+<text x="42" y="238" font-size="13" fill="#222">String modelVersion / promptVersion / toolVersion</text>
+<text x="42" y="257" font-size="13" fill="#222">List&lt;Dependency&gt; dependencies</text>
+<text x="42" y="276" font-size="13" fill="#222">List&lt;Claim&gt; claims</text>
+<text x="42" y="295" font-size="13" fill="#222">Provenance provenance = UNKNOWN (default)</text>
+<text x="42" y="314" font-size="13" fill="#222">Set&lt;String&gt; verifiedIndependentOf</text>
+<text x="42" y="333" font-size="13" fill="#222">dependsOn(sourceId) boolean</text>
+<text x="42" y="352" font-size="13" fill="#222">builder(id) Builder</text>
+<rect x="30" y="405" width="360" height="78" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M30,435 H390" stroke="#1a1a2e" stroke-width="1"/>
+<text x="210.0" y="425" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Dependency<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="42" y="453" font-size="13" fill="#222">String sourceId</text>
+<text x="42" y="472" font-size="13" fill="#222">long observedVersion</text>
+<rect x="30" y="525" width="360" height="135" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M30,555 H390" stroke="#1a1a2e" stroke-width="1"/>
+<text x="210.0" y="545" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Claim<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="42" y="573" font-size="13" fill="#222">String id</text>
+<text x="42" y="592" font-size="13" fill="#222">String text</text>
+<text x="42" y="611" font-size="13" fill="#222">List&lt;String&gt; sourceIds</text>
+<text x="42" y="630" font-size="13" fill="#222">boolean essential</text>
+<text x="42" y="649" font-size="13" fill="#222">minimumSupport() int</text>
+<rect x="30" y="702" width="360" height="135" rx="6" fill="#eef2f7" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M30,732 H390" stroke="#1a1a2e" stroke-width="1"/>
+<text x="210.0" y="722" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">CacheKind<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;enum&gt;&gt;</tspan></text>
+<text x="42" y="750" font-size="13" fill="#222">KV_PREFIX</text>
+<text x="42" y="769" font-size="13" fill="#222">SEMANTIC_ANSWER</text>
+<text x="42" y="788" font-size="13" fill="#222">RETRIEVAL</text>
+<text x="42" y="807" font-size="13" fill="#222">AGENT_MEMORY</text>
+<text x="42" y="826" font-size="13" fill="#222">TOOL_RESULT</text>
+<rect x="30" y="879" width="360" height="97" rx="6" fill="#eef2f7" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M30,909 H390" stroke="#1a1a2e" stroke-width="1"/>
+<text x="210.0" y="899" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Provenance<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;enum&gt;&gt;</tspan></text>
+<text x="42" y="927" font-size="13" fill="#222">COMPLETE</text>
+<text x="42" y="946" font-size="13" fill="#222">UNKNOWN (default)</text>
+<text x="42" y="965" font-size="13" fill="#222">VERIFIED_INDEPENDENT</text>
+<rect x="420" y="76" width="360" height="154" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M420,106 H780" stroke="#1a1a2e" stroke-width="1"/>
+<text x="600.0" y="96" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">ArtifactCache<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;class&gt;&gt;</tspan></text>
+<text x="432" y="124" font-size="13" fill="#222">putIfCurrent(artifact, registry) boolean</text>
+<text x="432" y="143" font-size="13" fill="#222">putUncheckedForSimulation(artifact)</text>
+<text x="432" y="162" font-size="13" fill="#222">get(id) / contains(id) / size() / evict(id)</text>
+<text x="432" y="181" font-size="13" fill="#222">onEvent(event) int  (dedupe + monotonic)</text>
+<text x="432" y="200" font-size="13" fill="#222">quarantinedIds() / quarantined(id)</text>
+<text x="432" y="219" font-size="13" fill="#222">localEpoch(sourceId) long</text>
+<rect x="420" y="272" width="360" height="173" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M420,302 H780" stroke="#1a1a2e" stroke-width="1"/>
+<text x="600.0" y="292" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">InvalidationEvent<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="432" y="320" font-size="13" fill="#222">String eventId</text>
+<text x="432" y="339" font-size="13" fill="#222">String sourceId</text>
+<text x="432" y="358" font-size="13" fill="#222">long version</text>
+<text x="432" y="377" font-size="13" fill="#222">Type type</text>
+<text x="432" y="396" font-size="13" fill="#222">String tenantId</text>
+<text x="432" y="415" font-size="13" fill="#222">long occurredAt</text>
+<text x="432" y="434" font-size="13" fill="#222">of(id, source, version, type)</text>
+<rect x="420" y="487" width="360" height="135" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M420,517 H780" stroke="#1a1a2e" stroke-width="1"/>
+<text x="600.0" y="507" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Type<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;nested enum&gt;&gt;</tspan></text>
+<text x="432" y="535" font-size="13" fill="#222">UPDATE</text>
+<text x="432" y="554" font-size="13" fill="#222">DELETE</text>
+<text x="432" y="573" font-size="13" fill="#222">PERMISSION_REVOKE</text>
+<text x="432" y="592" font-size="13" fill="#222">POLICY_CHANGE</text>
+<text x="432" y="611" font-size="13" fill="#222">MODEL_CHANGE</text>
+<rect x="420" y="664" width="360" height="154" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M420,694 H780" stroke="#1a1a2e" stroke-width="1"/>
+<text x="600.0" y="684" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">EventBus<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;class&gt;&gt;</tspan></text>
+<text x="432" y="712" font-size="13" fill="#222">subscribe(consumer)</text>
+<text x="432" y="731" font-size="13" fill="#222">publish(event)</text>
+<text x="432" y="750" font-size="13" fill="#222">publishDelayed(event, deliverAt)</text>
+<text x="432" y="769" font-size="13" fill="#222">drop(eventId)</text>
+<text x="432" y="788" font-size="13" fill="#222">tick(now) int</text>
+<text x="432" y="807" font-size="13" fill="#222">pendingCount() int</text>
+<rect x="420" y="860" width="360" height="211" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M420,890 H780" stroke="#1a1a2e" stroke-width="1"/>
+<text x="600.0" y="880" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Replica<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="432" y="908" font-size="13" fill="#222">String id</text>
+<text x="432" y="927" font-size="13" fill="#222">String modelVersion / promptVersion</text>
+<text x="432" y="946" font-size="13" fill="#222">String toolVersion</text>
+<text x="432" y="965" font-size="13" fill="#222">double kvLocality</text>
+<text x="432" y="984" font-size="13" fill="#222">int queueLoad</text>
+<text x="432" y="1003" font-size="13" fill="#222">long freshnessEpoch</text>
+<text x="432" y="1022" font-size="13" fill="#222">boolean healthy</text>
+<text x="432" y="1041" font-size="13" fill="#222">String tenantId</text>
+<text x="432" y="1060" font-size="13" fill="#222">of(...) / withVersions(...) / withHealthy(v)</text>
+<rect x="420" y="1113" width="360" height="78" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M420,1143 H780" stroke="#1a1a2e" stroke-width="1"/>
+<text x="600.0" y="1133" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Router<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;class&gt;&gt;</tspan></text>
+<text x="432" y="1161" font-size="13" fill="#222">route(replicas, ctx, requiredEpoch)</text>
+<text x="432" y="1180" font-size="13" fill="#222">  RoutingDecision</text>
+<rect x="810" y="76" width="360" height="78" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M810,106 H1170" stroke="#1a1a2e" stroke-width="1"/>
+<text x="990.0" y="96" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Validator<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;class&gt;&gt;</tspan></text>
+<text x="822" y="124" font-size="13" fill="#222">validate(artifact, ctx, registry)</text>
+<text x="822" y="143" font-size="13" fill="#222">  ValidationResult</text>
+<rect x="810" y="196" width="360" height="173" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M810,226 H1170" stroke="#1a1a2e" stroke-width="1"/>
+<text x="990.0" y="216" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">ValidationResult<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="822" y="244" font-size="13" fill="#222">Outcome outcome</text>
+<text x="822" y="263" font-size="13" fill="#222">List&lt;String&gt; reasons</text>
+<text x="822" y="282" font-size="13" fill="#222">Disposition disposition</text>
+<text x="822" y="301" font-size="13" fill="#222">List&lt;String&gt; preservedClaimIds</text>
+<text x="822" y="320" font-size="13" fill="#222">List&lt;String&gt; droppedClaimIds</text>
+<text x="822" y="339" font-size="13" fill="#222">List&lt;String&gt; quarantinedClaimIds</text>
+<text x="822" y="358" font-size="13" fill="#222">canServe() boolean</text>
+<rect x="810" y="411" width="360" height="116" rx="6" fill="#eef2f7" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M810,441 H1170" stroke="#1a1a2e" stroke-width="1"/>
+<text x="990.0" y="431" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Outcome<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;enum&gt;&gt;</tspan></text>
+<text x="822" y="459" font-size="13" fill="#222">SERVE</text>
+<text x="822" y="478" font-size="13" fill="#222">BYPASS</text>
+<text x="822" y="497" font-size="13" fill="#222">EVICT</text>
+<text x="822" y="516" font-size="13" fill="#222">DENY</text>
+<rect x="810" y="569" width="360" height="116" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M810,599 H1170" stroke="#1a1a2e" stroke-width="1"/>
+<text x="990.0" y="589" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Disposition<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;nested enum&gt;&gt;</tspan></text>
+<text x="822" y="617" font-size="13" fill="#222">SERVE_AS_IS</text>
+<text x="822" y="636" font-size="13" fill="#222">REGENERATE</text>
+<text x="822" y="655" font-size="13" fill="#222">DISCARD</text>
+<text x="822" y="674" font-size="13" fill="#222">NONE</text>
+<rect x="810" y="727" width="360" height="230" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M810,757 H1170" stroke="#1a1a2e" stroke-width="1"/>
+<text x="990.0" y="747" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">RequestContext<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="822" y="775" font-size="13" fill="#222">String tenantId</text>
+<text x="822" y="794" font-size="13" fill="#222">String principalId</text>
+<text x="822" y="813" font-size="13" fill="#222">Set&lt;String&gt; permissions</text>
+<text x="822" y="832" font-size="13" fill="#222">Sensitivity sensitivity</text>
+<text x="822" y="851" font-size="13" fill="#222">Purpose purpose</text>
+<text x="822" y="870" font-size="13" fill="#222">long now</text>
+<text x="822" y="889" font-size="13" fill="#222">String modelVersion / promptVersion / toolVersion</text>
+<text x="822" y="908" font-size="13" fill="#222">failClosed() boolean</text>
+<text x="822" y="927" font-size="13" fill="#222">hasPermission(p) boolean</text>
+<text x="822" y="946" font-size="13" fill="#222">builder(tenantId) Builder</text>
+<rect x="810" y="999" width="360" height="97" rx="6" fill="#eef2f7" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M810,1029 H1170" stroke="#1a1a2e" stroke-width="1"/>
+<text x="990.0" y="1019" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Sensitivity<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;enum&gt;&gt;</tspan></text>
+<text x="822" y="1047" font-size="13" fill="#222">PUBLIC</text>
+<text x="822" y="1066" font-size="13" fill="#222">INTERNAL</text>
+<text x="822" y="1085" font-size="13" fill="#222">SENSITIVE</text>
+<rect x="810" y="1138" width="360" height="97" rx="6" fill="#eef2f7" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M810,1168 H1170" stroke="#1a1a2e" stroke-width="1"/>
+<text x="990.0" y="1158" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">Purpose<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;enum&gt;&gt;</tspan></text>
+<text x="822" y="1186" font-size="13" fill="#222">ANSWER</text>
+<text x="822" y="1205" font-size="13" fill="#222">ACCESS_GRANT</text>
+<text x="822" y="1224" font-size="13" fill="#222">TOOL_ACTION</text>
+<rect x="1200" y="76" width="360" height="173" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M1200,106 H1560" stroke="#1a1a2e" stroke-width="1"/>
+<text x="1380.0" y="96" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">EpochRegistry<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;class&gt;&gt;</tspan></text>
+<text x="1212" y="124" font-size="13" fill="#222">register(state) boolean</text>
+<text x="1212" y="143" font-size="13" fill="#222">advance(state) boolean  (monotonic only)</text>
+<text x="1212" y="162" font-size="13" fill="#222">state(sourceId) Optional&lt;SourceState&gt;</text>
+<text x="1212" y="181" font-size="13" fill="#222">epoch(sourceId) long</text>
+<text x="1212" y="200" font-size="13" fill="#222">snapshotEpochs() Map</text>
+<text x="1212" y="219" font-size="13" fill="#222">isAvailable() boolean</text>
+<text x="1212" y="238" font-size="13" fill="#222">setAvailable(boolean)  (outage simulation)</text>
+<rect x="1200" y="291" width="360" height="230" rx="6" fill="#ffffff" stroke="#1a1a2e" stroke-width="1.6"/>
+<path d="M1200,321 H1560" stroke="#1a1a2e" stroke-width="1"/>
+<text x="1380.0" y="311" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a2e">SourceState<tspan font-size="11" font-weight="normal" fill="#555">  &lt;&lt;record&gt;&gt;</tspan></text>
+<text x="1212" y="339" font-size="13" fill="#222">String sourceId</text>
+<text x="1212" y="358" font-size="13" fill="#222">String tenantId</text>
+<text x="1212" y="377" font-size="13" fill="#222">long version</text>
+<text x="1212" y="396" font-size="13" fill="#222">boolean deleted</text>
+<text x="1212" y="415" font-size="13" fill="#222">String requiredPermission</text>
+<text x="1212" y="434" font-size="13" fill="#222">Set&lt;String&gt; revokedTenants</text>
+<text x="1212" y="453" font-size="13" fill="#222">long updatedAt</text>
+<text x="1212" y="472" font-size="13" fill="#222">live(...) / withVersion(v)</text>
+<text x="1212" y="491" font-size="13" fill="#222">deletedAt(v) / revoking(t, v)</text>
+<text x="1212" y="510" font-size="13" fill="#222">requiring(p, v)</text>
+<text x="210.0" y="380.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 *-- 0..* dependencies</text>
+<text x="210.0" y="394.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">(COMPLETE: 1..*)</text>
+<text x="105" y="513" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 *-- 0..* claims</text>
+<text x="210" y="690" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 --&gt; 1 kind</text>
+<text x="210" y="867" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 --&gt; 1 provenance</text>
+<text x="210.0" y="500.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">sourceIds subset of</text>
+<text x="210.0" y="514.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">dependency sourceIds</text>
+<text x="1380.0" y="266.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 *-- 0..* states</text>
+<text x="990.0" y="974.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 --&gt; 1</text>
+<text x="786" y="1010.25" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 --&gt; 1</text>
+<text x="520" y="44" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">validates 1</text>
+<text x="1188" y="474.5" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">against 1</text>
+<text x="1185" y="124" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">current epochs</text>
+<text x="990.0" y="171.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">produces 1</text>
+<text x="990.0" y="386.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 --&gt; 1</text>
+<text x="786" y="450.75" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 --&gt; 1</text>
+<text x="405" y="146" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 *-- 0..* entries</text>
+<text x="405" y="160" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">+ 0..* quarantined</text>
+<text x="600.0" y="247.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">applies 0..*</text>
+<text x="980" y="58" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">putIfCurrent checks</text>
+<text x="600.0" y="462.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">1 --&gt; 1</text>
+<text x="804" y="545.75" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">delivers 0..*</text>
+<text x="804" y="559.75" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">(delay/loss/dup)</text>
+<text x="795" y="443.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">subscribers 0..*</text>
+<text x="600.0" y="1088.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">filters 0..*, then</text>
+<text x="600.0" y="1102.0" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">scores locality</text>
+<text x="795" y="1071" font-size="11.5" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">compatibility 1</text>
+<rect x="30" y="1303" width="1530" height="204" rx="6" fill="#fff8e6" stroke="#b58900" stroke-width="1.2"/>
+<text x="46" y="1327" font-size="13.5" fill="#333" font-weight="bold">Provenance invariants (CachedArtifact canonical constructor):</text>
+<text x="46" y="1346" font-size="13.5" fill="#333">null / unrecorded provenance defaults to UNKNOWN (builder too);</text>
+<text x="46" y="1365" font-size="13.5" fill="#333">COMPLETE requires 1..* dependencies, verifiedIndependentOf empty;</text>
+<text x="46" y="1384" font-size="13.5" fill="#333">UNKNOWN requires verifiedIndependentOf empty, never served;</text>
+<text x="46" y="1403" font-size="13.5" fill="#333">VERIFIED_INDEPENDENT requires a named, non-empty scope disjoint</text>
+<text x="46" y="1422" font-size="13.5" fill="#333">from dependencies; remaining dependencies still validated, and</text>
+<text x="46" y="1441" font-size="13.5" fill="#333">tenant / permission / expiry / compatibility checks still apply.</text>
+<text x="46" y="1460" font-size="13.5" fill="#333">Claim sourceIds are non-empty, distinct, and a subset of the</text>
+<text x="46" y="1479" font-size="13.5" fill="#333">artifact&#x27;s dependency sourceIds; dependency and claim ids distinct.</text>
 </svg>

@@ -1,10 +1,50 @@
 {
   "coverage100:event_invalidation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 10,
+        "pct": 0.037861578070573984
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 9,
+        "numerator": 9,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 9,
+        "pct": 0.0344748333716387
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 10,
         "pct": 0.037861578070573984
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138372,
@@ -91,6 +131,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2651.380464936626,
+      "ci95_low": 2568.0195350633735,
+      "max": 2733,
+      "mean": 2609.7,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.24755261965548
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -109,6 +248,105 @@
       "n_seeds": 10,
       "sd": 1.0540925533894598
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.06239911187771781,
+      "ci95_low": 0.013370856898463793,
+      "max": 0.11244377811094453,
+      "mean": 0.0378849843880908,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.03955126414233012
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 1.6533333333333333,
+      "ci95_low": 0.3466666666666667,
+      "max": 3,
+      "mean": 1.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 1.0540925533894598
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 1.5821000252488227,
+      "ci95_low": 0.2178999747511774,
+      "max": 3,
+      "mean": 0.9,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 1.1005049346146119
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 82.66666666666666,
+      "ci95_low": 17.333333333333336,
+      "max": 100.0,
+      "mean": 50.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 52.70462766947299
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 1.5821000252488227,
+      "ci95_low": 0.2178999747511774,
+      "max": 3,
+      "mean": 0.9,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 1.1005049346146119
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.06009263926923462,
+      "ci95_low": 0.008481033910591636,
+      "max": 0.11355034065102196,
+      "mean": 0.034286836589913126,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.04163526189567942
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.06239911187771781,
       "ci95_low": 0.013370856898463793,
@@ -117,6 +355,24 @@
       "min": 0.0,
       "n_seeds": 10,
       "sd": 0.03955126414233012
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.05817440225618112,
@@ -171,6 +427,51 @@
       "min": 11897,
       "n_seeds": 10,
       "sd": 133.0294871238871
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.3181304671563558,
+      "ci95_low": 1.2913258790762283,
+      "max": 1.3328338144875138,
+      "mean": 1.304728173116292,
+      "min": 1.263543336527983,
+      "n_seeds": 10,
+      "sd": 0.0216233546111741
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 4.746300075746468,
+      "ci95_low": 0.6536999242535324,
+      "max": 9.0,
+      "mean": 2.7,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 3.3015148038438356
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 126.5680020199058,
+      "ci95_low": 17.431997980094188,
+      "max": 240.0,
+      "mean": 72.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 88.04039476916896
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.0021261313029737106,
@@ -262,23 +563,59 @@
       "n_seeds": 10,
       "sd": 0.03221904821590484
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.389333876118157,
-      "ci95_low": 5.293469457215008,
-      "max": 5.513663333333363,
-      "mean": 5.341401666666583,
-      "min": 5.223423333333165,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.001787173657211734,
+      "ci95_low": 0.0002509077797517398,
+      "max": 0.003373313343328336,
+      "mean": 0.001019040718481737,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.07733416079144124
+      "sd": 0.0012393110368292635
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.0476579641923129,
+      "ci95_low": 0.00669087412671306,
+      "max": 0.08995502248875563,
+      "mean": 0.02717441915951298,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.03304829431544703
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.460574137133421,
+      "ci95_low": 5.363453196199736,
+      "max": 5.586890000000032,
+      "mean": 5.412013666666579,
+      "min": 5.293983333333174,
+      "n_seeds": 10,
+      "sd": 0.07834780149212374
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 124.67448574233681,
-      "ci95_low": 122.41998092432986,
-      "max": 127.53133333333334,
-      "mean": 123.54723333333334,
-      "min": 120.803,
+      "ci95_high": 125.21265066496193,
+      "ci95_low": 122.94789600170475,
+      "max": 128.08053333333334,
+      "mean": 124.08027333333334,
+      "min": 121.3322,
       "n_seeds": 10,
-      "sd": 1.8187168930421909
+      "sd": 1.8269854789235551
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.19830990186452988,
@@ -290,13 +627,13 @@
       "sd": 0.1294461212328994
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 1.7421214928269173,
-      "ci95_low": 1.700111796669708,
-      "max": 1.7628078571149104,
-      "mean": 1.7211166447483126,
-      "min": 1.665737801176358,
+      "ci95_high": 3.022327070093383,
+      "ci95_low": 2.9778098470721326,
+      "max": 3.061022103708978,
+      "mean": 3.0000684585827577,
+      "min": 2.941772629174254,
       "n_seeds": 10,
-      "sd": 0.03388936828275641
+      "sd": 0.03591219894204913
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 912.1905065014697,
@@ -499,8 +836,48 @@
   },
   "coverage100:invalidation_plus_validation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 0,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
         "numerator": 0,
         "pct": 0.0
       },
@@ -589,6 +966,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -607,7 +1083,124 @@
       "n_seeds": 10,
       "sd": 0.0
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
       "ci95_high": 0.0,
       "ci95_low": 0.0,
       "max": 0.0,
@@ -669,6 +1262,51 @@
       "min": 11933,
       "n_seeds": 10,
       "sd": 127.21028085636615
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.2148288163485663,
+      "ci95_low": 1.180006562789289,
+      "max": 1.2389873642950793,
+      "mean": 1.1974176895689277,
+      "min": 1.159122298134613,
+      "n_seeds": 10,
+      "sd": 0.028091233292658387
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.0,
@@ -760,23 +1398,59 @@
       "n_seeds": 10,
       "sd": 0.0
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.870037140920728,
-      "ci95_low": 5.754917525750279,
-      "max": 5.936706666669095,
-      "mean": 5.8124773333355035,
-      "min": 5.624413333335253,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.09286739471956452
+      "sd": 0.0
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.940685284217737,
+      "ci95_low": 5.825133382453177,
+      "max": 6.006920000002358,
+      "mean": 5.882909333335457,
+      "min": 5.69497333333523,
+      "n_seeds": 10,
+      "sd": 0.09321612182143874
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 129.86065238477443,
-      "ci95_low": 127.29690761522556,
-      "max": 131.2836,
-      "mean": 128.57878,
-      "min": 124.35153333333334,
+      "ci95_high": 130.3904855402094,
+      "ci95_low": 127.8235544597906,
+      "max": 131.8102,
+      "mean": 129.10702,
+      "min": 124.88073333333334,
       "n_seeds": 10,
-      "sd": 2.0681818395708977
+      "sd": 2.0707522476531324
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.0,
@@ -788,13 +1462,13 @@
       "sd": 0.0
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 7.832528400532441,
-      "ci95_low": 7.714561345468747,
-      "max": 7.925134994161853,
-      "mean": 7.773544873000594,
-      "min": 7.612638511246224,
+      "ci95_high": 8.94640319104974,
+      "ci95_low": 8.809331498890689,
+      "max": 9.03676167387071,
+      "mean": 8.877867344970214,
+      "min": 8.711604452335218,
       "n_seeds": 10,
-      "sd": 0.09516443440402385
+      "sd": 0.11057621172348082
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 928.7662744143664,
@@ -997,10 +1671,50 @@
   },
   "coverage90:event_invalidation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 69,
+        "pct": 0.2612448886869605
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 67,
+        "numerator": 67,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 67,
+        "pct": 0.25664598176664366
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 69,
         "pct": 0.2612448886869605
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138382,
@@ -1087,6 +1801,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2645.8635852509187,
+      "ci95_low": 2561.9364147490815,
+      "max": 2729,
+      "mean": 2603.9,
+      "min": 2496,
+      "n_seeds": 10,
+      "sd": 67.70434090793424
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -1105,6 +1918,105 @@
       "n_seeds": 10,
       "sd": 4.653553003411002
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.37206261320385103,
+      "ci95_low": 0.15186959046826334,
+      "max": 0.6424792139077853,
+      "mean": 0.2619661018360572,
+      "min": 0.038314176245210725,
+      "n_seeds": 10,
+      "sd": 0.17763047875553492
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 9.784302033806831,
+      "ci95_low": 4.015697966193169,
+      "max": 17,
+      "mean": 6.9,
+      "min": 1,
+      "n_seeds": 10,
+      "sd": 4.653553003411002
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 9.622525848189085,
+      "ci95_low": 3.777474151810915,
+      "max": 17,
+      "mean": 6.7,
+      "min": 1,
+      "n_seeds": 10,
+      "sd": 4.715223571935199
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 100.0,
+      "ci95_low": 100.0,
+      "max": 100.0,
+      "mean": 100.0,
+      "min": 100.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 9.622525848189085,
+      "ci95_low": 3.777474151810915,
+      "max": 17,
+      "mean": 6.7,
+      "min": 1,
+      "n_seeds": 10,
+      "sd": 4.715223571935199
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.36886009349169185,
+      "ci95_low": 0.14486025075438985,
+      "max": 0.6463878326996197,
+      "mean": 0.25686017212304085,
+      "min": 0.038789759503491075,
+      "n_seeds": 10,
+      "sd": 0.18070145371668378
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.37206261320385103,
       "ci95_low": 0.15186959046826334,
@@ -1113,6 +2025,24 @@
       "min": 0.038314176245210725,
       "n_seeds": 10,
       "sd": 0.17763047875553492
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.5461981140603113,
@@ -1167,6 +2097,51 @@
       "min": 11903,
       "n_seeds": 10,
       "sd": 133.22428874312337
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.3460756090053498,
+      "ci95_low": 1.3084473319270409,
+      "max": 1.3977291625720027,
+      "mean": 1.3272614704661954,
+      "min": 1.290651834648618,
+      "n_seeds": 10,
+      "sd": 0.030354862243714763
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 28.867577544567254,
+      "ci95_low": 11.332422455432747,
+      "max": 51.0,
+      "mean": 20.1,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 14.145670715805595
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 769.8020678551268,
+      "ci95_low": 302.1979321448732,
+      "max": 1360.0,
+      "mean": 536.0,
+      "min": 80.0,
+      "n_seeds": 10,
+      "sd": 377.2178857548159
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.030522164907364945,
@@ -1258,23 +2233,59 @@
       "n_seeds": 10,
       "sd": 0.032218212777010244
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.383865775562061,
-      "ci95_low": 5.288535557771096,
-      "max": 5.508743333333361,
-      "mean": 5.336200666666579,
-      "min": 5.217479999999828,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.010969252535691998,
+      "ci95_low": 0.0042858190017005405,
+      "max": 0.01927437641723356,
+      "mean": 0.007627535768696269,
+      "min": 0.0011494252873563218,
       "n_seeds": 10,
-      "sd": 0.0769032188926917
+      "sd": 0.005391549121877905
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.2925134009517866,
+      "ci95_low": 0.11428850671201443,
+      "max": 0.5139833711262283,
+      "mean": 0.20340095383190052,
+      "min": 0.03065134099616858,
+      "n_seeds": 10,
+      "sd": 0.14377464325007747
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.455986484696335,
+      "ci95_low": 5.359958848636821,
+      "max": 5.582770000000031,
+      "mean": 5.407972666666578,
+      "min": 5.2914399999998425,
+      "n_seeds": 10,
+      "sd": 0.07746582864025069
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 124.5522658082341,
-      "ci95_low": 122.31760085843257,
-      "max": 127.41566666666667,
-      "mean": 123.43493333333333,
-      "min": 120.68366666666667,
+      "ci95_high": 125.11405052836092,
+      "ci95_low": 122.88376280497242,
+      "max": 127.9862,
+      "mean": 123.99890666666667,
+      "min": 121.30353333333333,
       "n_seeds": 10,
-      "sd": 1.8027120022241387
+      "sd": 1.7991808784232748
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.19828328792090846,
@@ -1286,13 +2297,13 @@
       "sd": 0.12942897683123158
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 1.7330292806942176,
-      "ci95_low": 1.693645499836588,
-      "max": 1.751821181744635,
-      "mean": 1.7133373902654028,
-      "min": 1.6583225530124268,
+      "ci95_high": 3.0134910827705776,
+      "ci95_low": 2.972457289487638,
+      "max": 3.045169808848554,
+      "mean": 2.992974186129108,
+      "min": 2.9397769773353253,
       "n_seeds": 10,
-      "sd": 0.031771033259961654
+      "sd": 0.03310210403331798
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 911.0735215950975,
@@ -1495,10 +2506,50 @@
   },
   "coverage90:invalidation_plus_validation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 55,
+        "pct": 0.2082386793881569
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 55,
+        "numerator": 55,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 55,
+        "pct": 0.2106795372711254
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 55,
         "pct": 0.2082386793881569
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138380,
@@ -1585,6 +2636,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2647.244254048842,
+      "ci95_low": 2562.955745951158,
+      "max": 2729,
+      "mean": 2605.1,
+      "min": 2496,
+      "n_seeds": 10,
+      "sd": 67.99583320567028
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -1603,6 +2753,105 @@
       "n_seeds": 10,
       "sd": 4.813176359397884
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.3225561179144171,
+      "ci95_low": 0.09529033102575472,
+      "max": 0.6424792139077853,
+      "mean": 0.2089232244700859,
+      "min": 0.037835792659856225,
+      "n_seeds": 10,
+      "sd": 0.18333610224454205
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 8.483237614851802,
+      "ci95_low": 2.516762385148198,
+      "max": 17,
+      "mean": 5.5,
+      "min": 1,
+      "n_seeds": 10,
+      "sd": 4.813176359397884
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 8.483237614851802,
+      "ci95_low": 2.516762385148198,
+      "max": 17,
+      "mean": 5.5,
+      "min": 1,
+      "n_seeds": 10,
+      "sd": 4.813176359397884
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 100.0,
+      "ci95_low": 100.0,
+      "max": 100.0,
+      "mean": 100.0,
+      "min": 100.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 8.483237614851802,
+      "ci95_low": 2.516762385148198,
+      "max": 17,
+      "mean": 5.5,
+      "min": 1,
+      "n_seeds": 10,
+      "sd": 4.813176359397884
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.3255375629357138,
+      "ci95_low": 0.09672333536285162,
+      "max": 0.6463878326996197,
+      "mean": 0.2111304491492827,
+      "min": 0.03812428516965307,
+      "n_seeds": 10,
+      "sd": 0.18458523474039432
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.3225561179144171,
       "ci95_low": 0.09529033102575472,
@@ -1611,6 +2860,24 @@
       "min": 0.037835792659856225,
       "n_seeds": 10,
       "sd": 0.18333610224454205
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.35142000345250785,
@@ -1665,6 +2932,51 @@
       "min": 11942,
       "n_seeds": 10,
       "sd": 128.36272390725
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.2386854295487848,
+      "ci95_low": 1.1930495956723806,
+      "max": 1.2982203007527258,
+      "mean": 1.2158675126105827,
+      "min": 1.1763458092397898,
+      "n_seeds": 10,
+      "sd": 0.03681458621696634
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 25.449712844555403,
+      "ci95_low": 7.550287155444597,
+      "max": 51.0,
+      "mean": 16.5,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 14.439529078193651
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 678.6590091881442,
+      "ci95_low": 201.34099081185587,
+      "max": 1360.0,
+      "mean": 440.0,
+      "min": 80.0,
+      "n_seeds": 10,
+      "sd": 385.0541087518307
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.02405827853390747,
@@ -1756,23 +3068,59 @@
       "n_seeds": 10,
       "sd": 0.0
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.871204200922324,
-      "ci95_low": 5.755460465748695,
-      "max": 5.9321566666690915,
-      "mean": 5.813332333335509,
-      "min": 5.623070000001921,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.009676683537432514,
+      "ci95_low": 0.0028587099307726418,
+      "max": 0.01927437641723356,
+      "mean": 0.006267696734102578,
+      "min": 0.0011350737797956867,
       "n_seeds": 10,
-      "sd": 0.09337087450102337
+      "sd": 0.005500083067336262
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.25804489433153366,
+      "ci95_low": 0.07623226482060377,
+      "max": 0.5139833711262283,
+      "mean": 0.16713857957606873,
+      "min": 0.03026863412788498,
+      "n_seeds": 10,
+      "sd": 0.14666888179563364
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.942570905229046,
+      "ci95_low": 5.827157761441881,
+      "max": 6.0027700000023545,
+      "mean": 5.8848643333354635,
+      "min": 5.697030000001908,
+      "n_seeds": 10,
+      "sd": 0.09310418527753897
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 129.87746887888306,
-      "ci95_low": 127.30089112111693,
-      "max": 131.1806,
-      "mean": 128.58918,
-      "min": 124.3212,
+      "ci95_high": 130.4268156984356,
+      "ci95_low": 127.8666909682311,
+      "max": 131.71786666666668,
+      "mean": 129.14675333333335,
+      "min": 124.94106666666667,
       "n_seeds": 10,
-      "sd": 2.0785342558853546
+      "sd": 2.065261541216906
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.0,
@@ -1784,13 +3132,13 @@
       "sd": 0.0
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 7.831697496378071,
-      "ci95_low": 7.712445328436287,
-      "max": 7.922342571475244,
-      "mean": 7.772071412407179,
-      "min": 7.608283959634455,
+      "ci95_high": 8.94379884676011,
+      "ci95_low": 8.80536919073809,
+      "max": 9.033124718963196,
+      "mean": 8.8745840187491,
+      "min": 8.704396632365485,
       "n_seeds": 10,
-      "sd": 0.09620113944105924
+      "sd": 0.11167168590388481
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 928.2004778740287,
@@ -1993,10 +3341,50 @@
   },
   "coverage95:event_invalidation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 45,
+        "pct": 0.1703771013175829
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 43,
+        "numerator": 43,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 43,
+        "pct": 0.16471309277560714
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 45,
         "pct": 0.1703771013175829
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138378,
@@ -2083,6 +3471,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2648.2753828597456,
+      "ci95_low": 2564.3246171402548,
+      "max": 2731,
+      "mean": 2606.3,
+      "min": 2497,
+      "n_seeds": 10,
+      "sd": 67.72337525223884
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -2101,6 +3588,105 @@
       "n_seeds": 10,
       "sd": 3.5355339059327378
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.2542477016283825,
+      "ci95_low": 0.08745244931672577,
+      "max": 0.491307634164777,
+      "mean": 0.17085007547255412,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.13455431127737252
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 6.691346617949794,
+      "ci95_low": 2.308653382050206,
+      "max": 13,
+      "mean": 4.5,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.5355339059327378
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 6.487447421590338,
+      "ci95_low": 2.1125525784096615,
+      "max": 13,
+      "mean": 4.3,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.5292429153510465
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 109.6,
+      "ci95_low": 70.4,
+      "max": 100.0,
+      "mean": 90.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 31.622776601683793
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 6.487447421590338,
+      "ci95_low": 2.1125525784096615,
+      "max": 13,
+      "mean": 4.3,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.5292429153510465
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.24859886849364093,
+      "ci95_low": 0.08129738525445342,
+      "max": 0.49429657794676807,
+      "mean": 0.16494812687404717,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.13496268953069318
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.2542477016283825,
       "ci95_low": 0.08745244931672577,
@@ -2109,6 +3695,24 @@
       "min": 0.0,
       "n_seeds": 10,
       "sd": 0.13455431127737252
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.3410966869381945,
@@ -2163,6 +3767,51 @@
       "min": 11898,
       "n_seeds": 10,
       "sd": 132.8364073253681
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.3359180133401432,
+      "ci95_low": 1.3000634339681398,
+      "max": 1.3822203189157865,
+      "mean": 1.3179907236541415,
+      "min": 1.2755078530364046,
+      "n_seeds": 10,
+      "sd": 0.02892401412316857
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 19.462342264771017,
+      "ci95_low": 6.3376577352289845,
+      "max": 39.0,
+      "mean": 12.9,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 10.58772874605314
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 518.9957937272271,
+      "ci95_low": 169.00420627277288,
+      "max": 1040.0,
+      "mean": 344.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 282.33943322808375
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.022681919757048558,
@@ -2254,23 +3903,59 @@
       "n_seeds": 10,
       "sd": 0.03221822981851719
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.3859252251938345,
-      "ci95_low": 5.290660774805992,
-      "max": 5.509416666666694,
-      "mean": 5.338292999999913,
-      "min": 5.219773333333164,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.007385282535254074,
+      "ci95_low": 0.0024028274203282823,
+      "max": 0.01473922902494331,
+      "mean": 0.004894054977791178,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.07685016409941196
+      "sd": 0.004019363903755487
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.19694086760677532,
+      "ci95_low": 0.06407539787542087,
+      "max": 0.3930461073318216,
+      "mean": 0.1305081327410981,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.10718303743347965
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.457567125609453,
+      "ci95_low": 5.361602874390371,
+      "max": 5.583043333333366,
+      "mean": 5.409584999999912,
+      "min": 5.292933333333175,
+      "n_seeds": 10,
+      "sd": 0.07741469586859388
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 124.60001173517418,
-      "ci95_low": 122.36305493149246,
-      "max": 127.43033333333334,
-      "mean": 123.48153333333332,
-      "min": 120.72566666666667,
+      "ci95_high": 125.14885127454836,
+      "ci95_low": 122.91656205878498,
+      "max": 127.9902,
+      "mean": 124.03270666666667,
+      "min": 121.3242,
       "n_seeds": 10,
-      "sd": 1.8045608487358156
+      "sd": 1.8007954892967728
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.19829198178949092,
@@ -2282,13 +3967,13 @@
       "sd": 0.12943338715173217
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 1.736868817778024,
-      "ci95_low": 1.696527814918978,
-      "max": 1.7571897908113674,
-      "mean": 1.716698316348501,
-      "min": 1.6626422045754574,
+      "ci95_high": 3.017019866569144,
+      "ci95_low": 2.9751005497638223,
+      "max": 3.0501045419049793,
+      "mean": 2.996060208166483,
+      "min": 2.9398932695744424,
       "n_seeds": 10,
-      "sd": 0.03254322758417085
+      "sd": 0.03381645894464011
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 911.455825442271,
@@ -2491,10 +4176,50 @@
   },
   "coverage95:invalidation_plus_validation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 34,
+        "pct": 0.12872936543995153
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 34,
+        "numerator": 34,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 34,
+        "pct": 0.13023825940396844
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 34,
         "pct": 0.12872936543995153
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138376,
@@ -2581,6 +4306,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2649.295965623534,
+      "ci95_low": 2565.1040343764657,
+      "max": 2731,
+      "mean": 2607.2,
+      "min": 2497,
+      "n_seeds": 10,
+      "sd": 67.9179243237339
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -2599,6 +4423,105 @@
       "n_seeds": 10,
       "sd": 3.806427312965386
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.21878581172949912,
+      "ci95_low": 0.039545661481353744,
+      "max": 0.491307634164777,
+      "mean": 0.12916573660542643,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.14459365380993214
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 5.759248091141657,
+      "ci95_low": 1.0407519088583426,
+      "max": 13,
+      "mean": 3.4,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.806427312965386
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 5.759248091141657,
+      "ci95_low": 1.0407519088583426,
+      "max": 13,
+      "mean": 3.4,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.806427312965386
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 109.6,
+      "ci95_low": 70.4,
+      "max": 100.0,
+      "mean": 90.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 31.622776601683793
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 5.759248091141657,
+      "ci95_low": 1.0407519088583426,
+      "max": 13,
+      "mean": 3.4,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.806427312965386
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.22094326372518958,
+      "ci95_low": 0.04030407961430871,
+      "max": 0.49429657794676807,
+      "mean": 0.13062367166974914,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.14572225930226568
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.21878581172949912,
       "ci95_low": 0.039545661481353744,
@@ -2607,6 +4530,24 @@
       "min": 0.0,
       "n_seeds": 10,
       "sd": 0.14459365380993214
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.19129906569663818,
@@ -2661,6 +4602,51 @@
       "min": 11940,
       "n_seeds": 10,
       "sd": 126.8989536775006
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.2305485665432103,
+      "ci95_low": 1.1874861946452864,
+      "max": 1.2840531804415316,
+      "mean": 1.2090173805942483,
+      "min": 1.1698371891802997,
+      "n_seeds": 10,
+      "sd": 0.0347385654710885
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 17.27774427342497,
+      "ci95_low": 3.122255726575027,
+      "max": 39.0,
+      "mean": 10.2,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 11.419281938896159
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 460.7398472913326,
+      "ci95_low": 83.26015270866739,
+      "max": 1040.0,
+      "mean": 272.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 304.5141850372309
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.020342614451580573,
@@ -2752,23 +4738,59 @@
       "n_seeds": 10,
       "sd": 0.0
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.8703500584797945,
-      "ci95_low": 5.754050608191217,
-      "max": 5.934806666669095,
-      "mean": 5.812200333335506,
-      "min": 5.624423333335256,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.006563574351884975,
+      "ci95_low": 0.001186369844440612,
+      "max": 0.01473922902494331,
+      "mean": 0.0038749720981627934,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.09381917182077287
+      "sd": 0.004337809614297965
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.1750286493835993,
+      "ci95_low": 0.031636529185083,
+      "max": 0.3930461073318216,
+      "mean": 0.10333258928434115,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.11567492304794572
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.941382209979123,
+      "ci95_low": 5.825242456691798,
+      "max": 6.005220000002357,
+      "mean": 5.883312333335461,
+      "min": 5.697583333335239,
+      "n_seeds": 10,
+      "sd": 0.09369034369335985
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 129.86506926427617,
-      "ci95_low": 127.27397073572384,
-      "max": 131.24686666666668,
-      "mean": 128.56952,
-      "min": 124.34526666666666,
+      "ci95_high": 130.40503853898178,
+      "ci95_low": 127.8267481276849,
+      "max": 131.7788,
+      "mean": 129.11589333333333,
+      "min": 124.9438,
       "n_seeds": 10,
-      "sd": 2.0902482122796546
+      "sd": 2.07991585945676
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.0,
@@ -2780,13 +4802,13 @@
       "sd": 0.0
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 7.833540499892483,
-      "ci95_low": 7.71343285130584,
-      "max": 7.925378955572475,
-      "mean": 7.773486675599162,
-      "min": 7.6064801848767924,
+      "ci95_high": 8.946323504791277,
+      "ci95_low": 8.80732633164433,
+      "max": 9.036401891179437,
+      "mean": 8.876824918217803,
+      "min": 8.702979419926354,
       "n_seeds": 10,
-      "sd": 0.09689125865839154
+      "sd": 0.11212950394621103
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 928.4900071484532,
@@ -2989,10 +5011,50 @@
   },
   "coverage98:event_invalidation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 36,
+        "pct": 0.13630168105406634
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 35,
+        "numerator": 35,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 35,
+        "pct": 0.13406879644526162
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 36,
         "pct": 0.13630168105406634
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138373,
@@ -3079,6 +5141,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2648.938285263354,
+      "ci95_low": 2565.261714736646,
+      "max": 2731,
+      "mean": 2607.1,
+      "min": 2498,
+      "n_seeds": 10,
+      "sd": 67.50218103472245
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -3097,6 +5258,105 @@
       "n_seeds": 10,
       "sd": 3.0623157540948935
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.20889730658455907,
+      "ci95_low": 0.06437113175845688,
+      "max": 0.41572184429327286,
+      "mean": 0.13663421917150798,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.11658976886790118
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 5.498042968720969,
+      "ci95_low": 1.7019570312790309,
+      "max": 11,
+      "mean": 3.6,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.0623157540948935
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 5.353671431990518,
+      "ci95_low": 1.6463285680094821,
+      "max": 11,
+      "mean": 3.5,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 2.9907264074877267
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 109.6,
+      "ci95_low": 70.4,
+      "max": 100.0,
+      "mean": 90.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 31.622776601683793
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 5.353671431990518,
+      "ci95_low": 1.6463285680094821,
+      "max": 11,
+      "mean": 3.5,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 2.9907264074877267
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.204995726435729,
+      "ci95_low": 0.06323831378104151,
+      "max": 0.41825095057034223,
+      "mean": 0.13411702010838525,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.1143561987758134
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.20889730658455907,
       "ci95_low": 0.06437113175845688,
@@ -3105,6 +5365,24 @@
       "min": 0.0,
       "n_seeds": 10,
       "sd": 0.11658976886790118
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.2282050904289446,
@@ -3159,6 +5437,51 @@
       "min": 11897,
       "n_seeds": 10,
       "sd": 133.21177792439292
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.33185323996624,
+      "ci95_low": 1.297500566048301,
+      "max": 1.3744233095342577,
+      "mean": 1.3146769030072705,
+      "min": 1.2711778537482012,
+      "n_seeds": 10,
+      "sd": 0.027712421759629513
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 16.061014295971553,
+      "ci95_low": 4.938985704028446,
+      "max": 33.0,
+      "mean": 10.5,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 8.972179222463181
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 428.29371455924144,
+      "ci95_low": 131.70628544075856,
+      "max": 880.0,
+      "mean": 280.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 239.25811259901815
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.013990596200188162,
@@ -3250,23 +5573,59 @@
       "n_seeds": 10,
       "sd": 0.03221904946583706
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.38772522883124,
-      "ci95_low": 5.291976104501922,
-      "max": 5.512100000000027,
-      "mean": 5.339850666666581,
-      "min": 5.221096666666497,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.006092612659592092,
+      "ci95_low": 0.001870422864376412,
+      "max": 0.012471655328798186,
+      "mean": 0.003981517761984252,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.07724115225696125
+      "sd": 0.003406055221020778
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.1624696709224558,
+      "ci95_low": 0.04987794305003769,
+      "max": 0.3325774754346183,
+      "mean": 0.10617380698624675,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.09082813922722073
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.459254204750857,
+      "ci95_low": 5.3627111285823,
+      "max": 5.585726666666699,
+      "mean": 5.410982666666579,
+      "min": 5.29385666666651,
+      "n_seeds": 10,
+      "sd": 0.07788163597238772
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 124.63857643976009,
-      "ci95_low": 122.38869022690658,
-      "max": 127.493,
-      "mean": 123.51363333333333,
-      "min": 120.74933333333334,
+      "ci95_high": 125.18442166320628,
+      "ci95_low": 122.9366583367937,
+      "max": 128.05286666666666,
+      "mean": 124.06053999999999,
+      "min": 121.3372,
       "n_seeds": 10,
-      "sd": 1.8149910481702825
+      "sd": 1.8132785082806744
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.19830593576970207,
@@ -3278,13 +5637,13 @@
       "sd": 0.12944307868078347
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 1.73933751199168,
-      "ci95_low": 1.6985634833292846,
-      "max": 1.7607020167182135,
-      "mean": 1.7189504976604824,
-      "min": 1.665392327461851,
+      "ci95_high": 3.019200127138851,
+      "ci95_low": 2.9768112866933842,
+      "max": 3.0529097564032255,
+      "mean": 2.9980057069161177,
+      "min": 2.941174658544902,
       "n_seeds": 10,
-      "sd": 0.03289255100871376
+      "sd": 0.03419522530131145
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 911.9208908657521,
@@ -3487,10 +5846,50 @@
   },
   "coverage98:invalidation_plus_validation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26,
+        "pct": 0.09844010298349236
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 26,
+        "numerator": 26,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 26,
+        "pct": 0.09959396307362292
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 26,
         "pct": 0.09844010298349236
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138372,
@@ -3577,6 +5976,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2649.9590585637425,
+      "ci95_low": 2566.0409414362575,
+      "max": 2731,
+      "mean": 2608.0,
+      "min": 2498,
+      "n_seeds": 10,
+      "sd": 67.69703751929539
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -3595,6 +6093,105 @@
       "n_seeds": 10,
       "sd": 3.3065591380365986
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.17658363704007912,
+      "ci95_low": 0.020912021783645374,
+      "max": 0.41572184429327286,
+      "mean": 0.09874782941186225,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.1255808345019764
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 4.649426586470795,
+      "ci95_low": 0.5505734135292055,
+      "max": 11,
+      "mean": 2.6,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.3065591380365986
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 4.649426586470795,
+      "ci95_low": 0.5505734135292055,
+      "max": 11,
+      "mean": 2.6,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.3065591380365986
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 106.13333333333333,
+      "ci95_low": 53.866666666666674,
+      "max": 100.0,
+      "mean": 80.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 42.16370213557839
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 4.649426586470795,
+      "ci95_low": 0.5505734135292055,
+      "max": 11,
+      "mean": 2.6,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 3.3065591380365986
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.17825772396774534,
+      "ci95_low": 0.021327405840429137,
+      "max": 0.41825095057034223,
+      "mean": 0.09979256490408724,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.12659623449416554
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.17658363704007912,
       "ci95_low": 0.020912021783645374,
@@ -3603,6 +6200,24 @@
       "min": 0.0,
       "n_seeds": 10,
       "sd": 0.1255808345019764
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.10913260042805588,
@@ -3657,6 +6272,51 @@
       "min": 11933,
       "n_seeds": 10,
       "sd": 127.42474903513315
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.2274141060677741,
+      "ci95_low": 1.1851462357369003,
+      "max": 1.27689072312051,
+      "mean": 1.2062801709023372,
+      "min": 1.1661221185225232,
+      "n_seeds": 10,
+      "sd": 0.034097638288320346
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 13.948279759412383,
+      "ci95_low": 1.6517202405876166,
+      "max": 33.0,
+      "mean": 7.8,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 9.919677414109795
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 371.95412691766353,
+      "ci95_low": 44.04587308233644,
+      "max": 880.0,
+      "mean": 208.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 264.5247310429279
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.012448300962160196,
@@ -3748,23 +6408,59 @@
       "n_seeds": 10,
       "sd": 0.0
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.870124291804702,
-      "ci95_low": 5.7546503748663085,
-      "max": 5.9364633333357615,
-      "mean": 5.812387333335505,
-      "min": 5.625456666668593,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.005297509111202373,
+      "ci95_low": 0.0006273606535093616,
+      "max": 0.012471655328798186,
+      "mean": 0.0029624348823558675,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.09315321119041407
+      "sd": 0.0037674250350592923
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.1412669096320633,
+      "ci95_low": 0.016729617426916296,
+      "max": 0.3325774754346183,
+      "mean": 0.0789982635294898,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.10046466760158113
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.941014882770094,
+      "ci95_low": 5.825663783900822,
+      "max": 6.0066766666690246,
+      "mean": 5.883339333335458,
+      "min": 5.698216666668574,
+      "n_seeds": 10,
+      "sd": 0.0930541334260648
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 129.8611307007017,
-      "ci95_low": 127.287295965965,
-      "max": 131.27946666666668,
-      "mean": 128.57421333333335,
-      "min": 124.3628,
+      "ci95_high": 130.39741512532905,
+      "ci95_low": 127.83522487467094,
+      "max": 131.80606666666668,
+      "mean": 129.11632,
+      "min": 124.95066666666666,
       "n_seeds": 10,
-      "sd": 2.0763214496487814
+      "sd": 2.066927803764639
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.0,
@@ -3776,13 +6472,13 @@
       "sd": 0.0
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 7.83305459601885,
-      "ci95_low": 7.714243106465198,
-      "max": 7.925064126052553,
-      "mean": 7.773648851242024,
-      "min": 7.611066519485249,
+      "ci95_high": 8.946069493597463,
+      "ci95_low": 8.808313933913446,
+      "max": 9.036383093772104,
+      "mean": 8.877191713755455,
+      "min": 8.708840584151117,
       "n_seeds": 10,
-      "sd": 0.09584564264970434
+      "sd": 0.11112789003896982
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 928.725421917733,
@@ -3985,10 +6681,50 @@
   },
   "coverage99:event_invalidation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 14,
+        "pct": 0.05300620929880357
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 13,
+        "numerator": 13,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 13,
+        "pct": 0.04979698153681146
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 14,
         "pct": 0.05300620929880357
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138372,
@@ -4075,6 +6811,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2650.8748501113087,
+      "ci95_low": 2567.7251498886917,
+      "max": 2733,
+      "mean": 2609.3,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.07715292440821
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -4093,6 +6928,105 @@
       "n_seeds": 10,
       "sd": 1.1737877907772674
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.08015387723128457,
+      "ci95_low": 0.02570079470245226,
+      "max": 0.11350737797956867,
+      "mean": 0.05292733596686842,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.04392749143067131
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 2.127521210076456,
+      "ci95_low": 0.6724787899235437,
+      "max": 3,
+      "mean": 1.4,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 1.1737877907772674
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 2.075790349686477,
+      "ci95_low": 0.5242096503135228,
+      "max": 3,
+      "mean": 1.3,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 1.2516655570345725
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 99.93949454037815,
+      "ci95_low": 40.06050545962185,
+      "max": 100.0,
+      "mean": 70.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 48.3045891539648
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 2.075790349686477,
+      "ci95_low": 0.5242096503135228,
+      "max": 3,
+      "mean": 1.3,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 1.2516655570345725
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.07870709874748658,
+      "ci95_low": 0.020209514038195153,
+      "max": 0.1143728555089592,
+      "mean": 0.049458306392840864,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.04719020543367338
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.08015387723128457,
       "ci95_low": 0.02570079470245226,
@@ -4101,6 +7035,24 @@
       "min": 0.0,
       "n_seeds": 10,
       "sd": 0.04392749143067131
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.11799714345485907,
@@ -4155,6 +7107,51 @@
       "min": 11897,
       "n_seeds": 10,
       "sd": 133.1452423316566
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.3204803091464736,
+      "ci95_low": 1.2922115118274848,
+      "max": 1.3365603529909513,
+      "mean": 1.3063459104869792,
+      "min": 1.2638521698278087,
+      "n_seeds": 10,
+      "sd": 0.02280453730654742
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 6.227371049059432,
+      "ci95_low": 1.5726289509405684,
+      "max": 9.0,
+      "mean": 3.9,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 3.7549966711037177
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 166.06322797491816,
+      "ci95_low": 41.93677202508183,
+      "max": 240.0,
+      "mean": 104.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 100.1332445627658
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.010363754424372791,
@@ -4246,23 +7243,59 @@
       "n_seeds": 10,
       "sd": 0.03221904821590484
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.388709772598008,
-      "ci95_low": 5.292828227401823,
-      "max": 5.513556666666697,
-      "mean": 5.3407689999999155,
-      "min": 5.223426666666499,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.002343011526986009,
+      "ci95_low": 0.0005976110047041217,
+      "max": 0.00340522133938706,
+      "mean": 0.0014703112658450653,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.07734797663171442
+      "sd": 0.0014080206835862842
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.06248030738629358,
+      "ci95_low": 0.015936293458776576,
+      "max": 0.09080590238365494,
+      "mean": 0.03920830042253508,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.03754721822896758
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.460014026322331,
+      "ci95_low": 5.362907973677493,
+      "max": 5.586783333333367,
+      "mean": 5.411460999999912,
+      "min": 5.294186666666509,
+      "n_seeds": 10,
+      "sd": 0.07833579105762917
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 124.66185178642871,
-      "ci95_low": 122.40654821357131,
-      "max": 127.52733333333333,
-      "mean": 123.53420000000001,
-      "min": 120.79833333333333,
+      "ci95_high": 125.20170415392644,
+      "ci95_low": 122.93704251274022,
+      "max": 128.07653333333334,
+      "mean": 124.06937333333333,
+      "min": 121.33286666666666,
       "n_seeds": 10,
-      "sd": 1.8193612513634998
+      "sd": 1.8269104376947543
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.19830990186452988,
@@ -4274,13 +7307,13 @@
       "sd": 0.1294461212328994
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 1.7412088243759192,
-      "ci95_low": 1.6994639223649954,
-      "max": 1.7616270933433198,
-      "mean": 1.7203363733704573,
-      "min": 1.6655108825111884,
+      "ci95_high": 3.021591364698504,
+      "ci95_low": 2.9772136855681035,
+      "max": 3.060715652892278,
+      "mean": 2.999402525133304,
+      "min": 2.941294253260223,
       "n_seeds": 10,
-      "sd": 0.03367575792220965
+      "sd": 0.03579962839902688
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 912.0085970010084,
@@ -4483,10 +7516,50 @@
   },
   "coverage99:invalidation_plus_validation": {
     "_pooled_rates": {
+      "action_committed_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 26106,
+        "pct": 98.84143571104043
+      },
+      "action_committed_stale_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_prevented_by_authorization_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
+      },
+      "action_proposed_stale_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 3,
+        "pct": 0.011358473421172195
+      },
+      "action_recomputed_corrected_rate_of_rejected": {
+        "denominator": 3,
+        "numerator": 3,
+        "pct": 100.0
+      },
+      "action_refused_unavailable_rate_of_proposed": {
+        "denominator": 26412,
+        "numerator": 306,
+        "pct": 1.1585642889595638
+      },
+      "action_rejected_at_commit_rate_of_checked": {
+        "denominator": 26106,
+        "numerator": 3,
+        "pct": 0.011491611123879569
+      },
       "action_stale_state_rate_of_executed": {
         "denominator": 26412,
         "numerator": 3,
         "pct": 0.011358473421172195
+      },
+      "action_unauthorized_committed_rate_of_committed": {
+        "denominator": 26106,
+        "numerator": 0,
+        "pct": 0.0
       },
       "any_content_issue_rate_of_served": {
         "denominator": 138371,
@@ -4573,6 +7646,105 @@
       "83": "1677dbb89bbeafc61b1e0b674e7ebd7b1e6a4c5b8bfd8e617d25e64e25b96209",
       "97": "2a38ca52bd07dcc7839fd9c8addf67d8731f4ed344f6071ecccf451f9e14ea8a"
     },
+    "action_blocked": {
+      "ci95_high": 399.4235717369153,
+      "ci95_low": 349.77642826308477,
+      "max": 454,
+      "mean": 374.6,
+      "min": 300,
+      "n_seeds": 10,
+      "sd": 40.05052364756851
+    },
+    "action_commit_checked": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_commit_clean_passed": {
+      "ci95_high": 2652.0132228649118,
+      "ci95_low": 2568.5867771350886,
+      "max": 2733,
+      "mean": 2610.3,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.30040448945641
+    },
+    "action_commit_refused_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_commit_rejected_uncorrectable": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_commit_validation_checks": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_commit_validation_unavailable": {
+      "ci95_high": 43.32977709501973,
+      "ci95_low": 17.870222904980274,
+      "max": 70,
+      "mean": 30.6,
+      "min": 3,
+      "n_seeds": 10,
+      "sd": 20.538311084951026
+    },
+    "action_committed": {
+      "ci95_high": 2652.4135374995017,
+      "ci95_low": 2568.786462500498,
+      "max": 2733,
+      "mean": 2610.6,
+      "min": 2503,
+      "n_seeds": 10,
+      "sd": 67.46225282004416
+    },
+    "action_committed_rate_of_proposed_pct": {
+      "ci95_high": 99.3221649461537,
+      "ci95_low": 98.34758557185329,
+      "max": 99.88810145468109,
+      "mean": 98.8348752590035,
+      "min": 97.34143562476262,
+      "n_seeds": 10,
+      "sd": 0.786196577400782
+    },
+    "action_committed_stale_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_committed_with_stale_state": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
     "action_executed": {
       "ci95_high": 2676.141791240735,
       "ci95_low": 2606.2582087592646,
@@ -4591,6 +7763,105 @@
       "n_seeds": 10,
       "sd": 0.48304589153964794
     },
+    "action_prevented_by_authorization": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_prevented_by_authorization_rate_of_checked_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_proposed": {
+      "ci95_high": 2676.141791240735,
+      "ci95_low": 2606.2582087592646,
+      "max": 2746,
+      "mean": 2641.2,
+      "min": 2553,
+      "n_seeds": 10,
+      "sd": 56.375329513695775
+    },
+    "action_proposed_stale_rate_of_proposed_pct": {
+      "ci95_high": 0.02256320098560135,
+      "ci95_low": 2.2439554781034446e-05,
+      "max": 0.037835792659856225,
+      "mean": 0.011292820270191193,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.01818371079486432
+    },
+    "action_proposed_with_stale_state": {
+      "ci95_high": 0.5993949454037815,
+      "ci95_low": 0.0006050545962184573,
+      "max": 1,
+      "mean": 0.3,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.48304589153964794
+    },
+    "action_recomputed_corrected": {
+      "ci95_high": 0.5993949454037815,
+      "ci95_low": 0.0006050545962184573,
+      "max": 1,
+      "mean": 0.3,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.48304589153964794
+    },
+    "action_recomputed_corrected_rate_of_rejected_pct": {
+      "ci95_high": 59.93949454037815,
+      "ci95_low": 0.06050545962184728,
+      "max": 100.0,
+      "mean": 30.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 48.3045891539648
+    },
+    "action_refused_unavailable_rate_of_proposed_pct": {
+      "ci95_high": 1.652414428146719,
+      "ci95_low": 0.6778350538463107,
+      "max": 2.658564375237372,
+      "mean": 1.1651247409965149,
+      "min": 0.11189854531891086,
+      "n_seeds": 10,
+      "sd": 0.7861965774007803
+    },
+    "action_rejected_at_commit": {
+      "ci95_high": 0.5993949454037815,
+      "ci95_low": 0.0006050545962184573,
+      "max": 1,
+      "mean": 0.3,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.48304589153964794
+    },
+    "action_rejected_at_commit_rate_of_checked_pct": {
+      "ci95_high": 0.02267547404020643,
+      "ci95_low": 2.2205626811133347e-05,
+      "max": 0.03812428516965307,
+      "mean": 0.01134883983350878,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.018274470569764778
+    },
+    "action_requests": {
+      "ci95_high": 3037.0203632181715,
+      "ci95_low": 2994.579636781829,
+      "max": 3061,
+      "mean": 3015.8,
+      "min": 2948,
+      "n_seeds": 10,
+      "sd": 34.2370819109599
+    },
     "action_stale_state_rate_of_executed_pct": {
       "ci95_high": 0.02256320098560135,
       "ci95_low": 2.2439554781034446e-05,
@@ -4599,6 +7870,24 @@
       "min": 0.0,
       "n_seeds": 10,
       "sd": 0.01818371079486432
+    },
+    "action_unauthorized_committed": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "action_unauthorized_committed_rate_of_committed_pct": {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.0
     },
     "any_content_issue_rate_of_served_pct": {
       "ci95_high": 0.04392801098449522,
@@ -4653,6 +7942,51 @@
       "min": 11933,
       "n_seeds": 10,
       "sd": 127.36474307192621
+    },
+    "commit_cost_share_pct": {
+      "ci95_high": 1.2165656246475942,
+      "ci95_low": 1.1803820869359636,
+      "max": 1.2422869127983558,
+      "mean": 1.198473855791779,
+      "min": 1.1593829506291553,
+      "n_seeds": 10,
+      "sd": 0.029189385962079095
+    },
+    "commit_recompute_cost_units": {
+      "ci95_high": 1.7981848362113446,
+      "ci95_low": 0.0018151637886554273,
+      "max": 3.0,
+      "mean": 0.9,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 1.449137674618944
+    },
+    "commit_recompute_latency_units": {
+      "ci95_high": 47.95159563230253,
+      "ci95_low": 0.04840436769747569,
+      "max": 80.0,
+      "mean": 24.0,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 38.64367132317184
+    },
+    "commit_validation_cost_units": {
+      "ci95_high": 1070.4567164962634,
+      "ci95_low": 1042.5032835036693,
+      "max": 1098.3999999999758,
+      "mean": 1056.4799999999664,
+      "min": 1021.1999999999591,
+      "n_seeds": 10,
+      "sd": 22.55013180548328
+    },
+    "commit_validation_latency_units": {
+      "ci95_high": 8028.425373722205,
+      "ci95_low": 7818.7746262777955,
+      "max": 8238.0,
+      "mean": 7923.6,
+      "min": 7659.0,
+      "n_seeds": 10,
+      "sd": 169.1259885410873
     },
     "deleted_rate_of_served_pct": {
       "ci95_high": 0.00845108523683431,
@@ -4744,23 +8078,59 @@
       "n_seeds": 10,
       "sd": 0.0
     },
-    "mean_cost_units_per_request": {
-      "ci95_high": 5.8699345707770965,
-      "ci95_low": 5.754703429227246,
-      "max": 5.936566666669095,
-      "mean": 5.812319000002171,
-      "min": 5.625186666668592,
+    "mean_commit_recompute_cost_units_per_proposed": {
+      "ci95_high": 0.0006768960295680405,
+      "ci95_low": 6.73186643431042e-07,
+      "max": 0.0011350737797956867,
+      "mean": 0.00033878460810573576,
+      "min": 0.0,
       "n_seeds": 10,
-      "sd": 0.09295736343846794
+      "sd": 0.0005455113238459295
+    },
+    "mean_commit_recompute_latency_units_per_proposed": {
+      "ci95_high": 0.01805056078848108,
+      "ci95_low": 1.795164382482721e-05,
+      "max": 0.03026863412788498,
+      "mean": 0.009034256216152954,
+      "min": 0.0,
+      "n_seeds": 10,
+      "sd": 0.014546968635891454
+    },
+    "mean_commit_validation_cost_units_per_proposed": {
+      "ci95_high": 0.39999999999998853,
+      "ci95_low": 0.39999999999998587,
+      "max": 0.3999999999999912,
+      "mean": 0.3999999999999872,
+      "min": 0.399999999999984,
+      "n_seeds": 10,
+      "sd": 2.1564254427769914e-15
+    },
+    "mean_commit_validation_latency_units_per_proposed": {
+      "ci95_high": 3.0,
+      "ci95_low": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "min": 3.0,
+      "n_seeds": 10,
+      "sd": 0.0
+    },
+    "mean_cost_units_per_request": {
+      "ci95_high": 5.940602188920401,
+      "ci95_low": 5.8250198110838465,
+      "max": 6.006780000002359,
+      "mean": 5.882811000002124,
+      "min": 5.695946666668566,
+      "n_seeds": 10,
+      "sd": 0.0932407069749177
     },
     "mean_latency_units_per_request": {
-      "ci95_high": 129.8596624264137,
-      "ci95_low": 127.29133757358625,
-      "max": 131.2832,
-      "mean": 128.57549999999998,
-      "min": 124.3616,
+      "ci95_high": 130.3899370139451,
+      "ci95_low": 127.82074298605492,
+      "max": 131.8098,
+      "mean": 129.10534,
+      "min": 124.89613333333334,
       "n_seeds": 10,
-      "sd": 2.0718766087121105
+      "sd": 2.072577775264059
     },
     "model_prompt_mismatch_rate_of_served_pct": {
       "ci95_high": 0.0,
@@ -4772,13 +8142,13 @@
       "sd": 0.0
     },
     "overhead_cost_share_pct": {
-      "ci95_high": 7.8327160217494125,
-      "ci95_low": 7.71437035173556,
-      "max": 7.924275960146946,
-      "mean": 7.7735431867424865,
-      "min": 7.612012975104627,
+      "ci95_high": 8.946505511882672,
+      "ci95_low": 8.809097720595089,
+      "max": 9.035849506956273,
+      "mean": 8.87780161623888,
+      "min": 8.710993709484415,
       "n_seeds": 10,
-      "sd": 0.09546986440368921
+      "sd": 0.11084734406168299
     },
     "partial_regeneration_entitlement": {
       "ci95_high": 928.5814115699849,

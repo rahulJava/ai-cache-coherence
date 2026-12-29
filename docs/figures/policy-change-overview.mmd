@@ -1,19 +1,19 @@
-%% Policy-change overview — paste into Eraser, Mermaid Live, or BlockDiagram
+%% Supplementary (unnumbered) - One policy change, five caches
 flowchart LR
     subgraph SRC["Source of truth"]
-        POL["Policy service<br/>contractor access to project documents<br/>v17 · 30 days after project end → v18 · 14 days<br/>commits 09:00, no grandfathering"]
-        CON["Contractor asks, 09:07<br/>Open this project document?<br/>project ended 21 days ago · day 21 > 14"]
+        POL["Policy service<br/>contractor access to project documents<br/>v17, 30 days after project end, superseded<br/>v18, 14 days, current - commits 09:00"]
+        CON["Contractor asks, 09:07<br/>Open this project document?<br/>project ended 21 days ago, day 21 > 14"]
     end
-    subgraph LAYERS["Reuse layers — what each one holds"]
-        KV["GPU KV / prefix<br/>prefix state only — not the rule"]
-        SEM["Semantic answer<br/>cached answer: Yes, you can open it"]
-        RET["Retrieval / vector<br/>policy chunk quoting v17"]
-        MEM["Agent memory<br/>stored claim: contractor has access"]
-        TOOL["Tool result<br/>access result: access = true"]
+    subgraph LAYERS["Reuse layers - what each one holds"]
+        KV["GPU KV / prefix<br/>prefix state only - not the rule<br/>compatibility check first"]
+        SEM["Semantic answer<br/>cached answer: Yes, you can open it<br/>stale answer blocked"]
+        RET["Retrieval / vector<br/>policy chunk quoting v17<br/>chunk revalidated"]
+        MEM["Agent memory<br/>stored claim: contractor has access<br/>claim regenerated"]
+        TOOL["Tool result<br/>access result: access = true<br/>result rechecked"]
     end
     subgraph OUT["What the contractor hears"]
         BAD["Without coherence<br/>Yes, you can open it."]
-        GOOD["With coherence<br/>No — access ended after 14 days.<br/>Cannot verify: do not grant access or open it."]
+        GOOD["With coherence<br/>No - access ended after 14 days.<br/>Cannot verify: do not grant or open."]
     end
     POL -. "change event" .-> KV
     POL -.-> SEM

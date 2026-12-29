@@ -14,8 +14,12 @@ import java.util.Optional;
  *
  * <p>Checks run in a fixed sequence so the outcome is explainable:
  * tenant, permission, registry availability (fail closed for sensitive data
- * and actions), expiry, deployment compatibility, lineage, then every
- * dependency against current source state. When a claim's source is stale,
+ * and actions), expiry, lineage, deployment compatibility, then every
+ * dependency against current source state. Unknown lineage is never
+ * reused: sensitive or consequential requests are denied, other requests
+ * bypass the cache and recompute. Verified independence is scoped to the
+ * named sources only and waives none of the other checks. When a claim's
+ * source is stale,
  * deleted, or revoked, the artifact is quarantined and its claims are
  * reassessed: claims with enough remaining support and unrelated claims are
  * preserved for regeneration, unsupported non-essential claims are dropped,
@@ -50,21 +54,28 @@ public final class Validator {
             return ValidationResult.simple(Outcome.EVICT, ValidationResult.Disposition.DISCARD,
                     "expired at " + artifact.expiresAt());
         }
-        // 5. Deployment compatibility: built by another model/prompt/tool version.
-        String incompatible = incompatibleVersion(artifact, ctx);
-        if (incompatible != null) {
-            return ValidationResult.simple(Outcome.BYPASS, ValidationResult.Disposition.NONE,
-                    "incompatible deployment: " + incompatible);
-        }
-        // 6. Missing lineage cannot be proved unaffected by any change.
+        // 5. Missing lineage cannot be proved unaffected by any change, so
+        //    it is never reused. This precedes compatibility so a sensitive
+        //    or consequential request is denied outright rather than merely
+        //    bypassed for deployment reasons.
         if (artifact.provenance() == Provenance.UNKNOWN) {
             if (ctx.failClosed()) {
                 return ValidationResult.simple(Outcome.DENY, ValidationResult.Disposition.NONE,
                         "unknown lineage: failing closed for "
                                 + ctx.sensitivity() + "/" + ctx.purpose());
             }
+            return ValidationResult.simple(Outcome.BYPASS,
+                    ValidationResult.Disposition.REGENERATE,
+                    "unknown lineage: cannot prove artifact is unaffected, "
+                            + "bypassing cache and recomputing");
+        }
+        // 6. Deployment compatibility: built by another model/prompt/tool
+        //    version. Verified independence does not waive this, nor the
+        //    tenant, permission, registry, or expiry checks above.
+        String incompatible = incompatibleVersion(artifact, ctx);
+        if (incompatible != null) {
             return ValidationResult.simple(Outcome.BYPASS, ValidationResult.Disposition.NONE,
-                    "unknown lineage: cannot prove artifact is unaffected");
+                    "incompatible deployment: " + incompatible);
         }
         // 7. Every dependency against current source state.
         Map<String, Dependency> bySource = new HashMap<>();
@@ -105,11 +116,17 @@ public final class Validator {
         }
 
         if (!revoked && !staleOrDeleted && !unverifiable) {
-            // Verified independence and complete lineage both land here: every
-            // recorded dependency is current, and sources the artifact was
-            // verified independent of do not invalidate it.
+            // Complete lineage and scoped verified independence both land
+            // here: every recorded dependency is current (for a verified-
+            // independent artifact with no remaining dependencies there is
+            // nothing left to check), and changes to sources named in
+            // verifiedIndependentOf do not invalidate it.
             List<String> preserved = artifact.claims().stream().map(Claim::id).toList();
-            return new ValidationResult(Outcome.SERVE, List.of("all dependencies current"),
+            String serveReason = artifact.provenance() == Provenance.VERIFIED_INDEPENDENT
+                    ? "verified independent of " + artifact.verifiedIndependentOf()
+                            + "; all remaining dependencies current"
+                    : "complete lineage; all dependencies current";
+            return new ValidationResult(Outcome.SERVE, List.of(serveReason),
                     ValidationResult.Disposition.SERVE_AS_IS, preserved, List.of(), List.of());
         }
 

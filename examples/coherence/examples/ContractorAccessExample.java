@@ -6,6 +6,7 @@ import coherence.EpochRegistry;
 import coherence.EventBus;
 import coherence.InvalidationEvent;
 import coherence.Outcome;
+import coherence.Provenance;
 import coherence.Purpose;
 import coherence.RequestContext;
 import coherence.Sensitivity;
@@ -115,6 +116,7 @@ public final class ContractorAccessExample {
         // Policy v17: 30 days after project end. Cached answer says access allowed.
         registry.register(SourceState.live(POLICY_SOURCE, "tenant-a", 17));
         CachedArtifact cachedAnswer = CachedArtifact.builder("answer-contractor-access")
+                .provenance(Provenance.COMPLETE)
                 .payload("Yes, access is allowed: the contractor may open the project document.")
                 .dependencies(new Dependency(POLICY_SOURCE, 17))
                 .build();

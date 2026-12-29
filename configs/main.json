@@ -1,14 +1,16 @@
 {
+  "action_from_operator_probability": 0.9,
   "change_probabilities_per_tick": {
-    "source_update": 0.004,
+    "entitlement_grant": 0.001,
+    "entitlement_revoke": 0.002,
     "source_delete": 0.0005,
     "source_restore": 0.0003,
-    "entitlement_revoke": 0.002,
-    "entitlement_grant": 0.001
+    "source_update": 0.004
   },
   "cost_latency_units": "Arbitrary simulation units defined in simulator/engine.py COSTS; not milliseconds, dollars, or production measurements.",
   "dependency_coverage_pct": 98,
-  "description": "Main benchmark. One workload trace is generated and saved per seed before any strategy runs; all four strategies replay the identical trace (verified by SHA-256 trace hash in every raw run).",
+  "description": "Main benchmark. One workload trace is generated and saved per seed before any strategy runs; all four strategies replay the identical trace (verified by SHA-256 trace hash in every raw run). Action requests additionally pass a mandatory authoritative commit-time validation stage (final authorization plus current-state/policy verification) that is identical in all four strategies; proposal-stage and committed-action metrics are reported separately.",
+  "entitled_topic_probability": 0.92,
   "entitlement_groups_per_tenant": 6,
   "propagation_delay_multiplier": 1.0,
   "propagation_delay_ticks_choices": [
@@ -32,6 +34,7 @@
     "summary": 20
   },
   "requests_per_seed": 15000,
+  "same_group_dependency_probability": 0.8,
   "scheduled_changes": {
     "kv_deployment_change_ticks": [
       5000,
@@ -70,14 +73,11 @@
   "tenants": 4,
   "topics_per_tenant": 40,
   "ttl_ticks": {
-    "semantic": 1200,
-    "retrieval": 600,
+    "kv": 150,
     "memory": 1800,
-    "tool": 300,
-    "kv": 150
+    "retrieval": 600,
+    "semantic": 1200,
+    "tool": 300
   },
-  "users_per_tenant": 25,
-  "same_group_dependency_probability": 0.8,
-  "entitled_topic_probability": 0.92,
-  "action_from_operator_probability": 0.9
+  "users_per_tenant": 25
 }

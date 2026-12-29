@@ -1,39 +1,43 @@
 #!/usr/bin/env python3
-"""Editable source for the redesigned article diagrams.
+"""Editable source for the article figures.
 
-Each figure is built as hand-placed SVG (zones, cards, orthogonal
-connectors) and rendered to PNG. Re-run after editing coordinates or
-labels:  PYTHONPATH=/tmp/pylibs python3 make_diagrams.py
-(repository copy: make_figures.py)
+Figure order follows first appearance in the article:
+  Figure 1 dependency graph, Figure 2 architecture, Figure 3 sequence,
+  Figure 4 benchmark, Figure 5 sensitivity.
+The policy-change overview is unnumbered supplementary material.
+The opening image (hero.png) is NOT generated here and must not be touched.
+
+Diagrams are hand-placed SVG with live text. Charts (Figures 4-5) are
+generated from ../../results/*.json and ../../configs/main.json, so after
+the simulator results change, one rerun refreshes every chart number:
+
+    cd docs/figures && PYTHONPATH=/tmp/pylibs python3 make_figures.py
+
+(cairosvg is only needed to render PNGs from the SVGs; without it the
+SVGs and .mmd sources are still written.)
 """
 import html
+import json
 import math
-import re
 import os
+import re
 
-OUT = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+RESULTS = os.path.join(REPO, "results")
+CONFIG = os.path.join(REPO, "configs", "main.json")
 
-# ---- design tokens -------------------------------------------------------
-BG = "#FAFAF8"
-INK = "#17222E"
-MUTED = "#5F6B78"
-FAINT = "#8A95A3"
-EDGE = "#D9DFE7"
-ZONE = "#F1F4F7"
-CARD = "#FFFFFF"
-NAVY = "#1B2A3A"
-TEAL = "#0E7C7B"
-TEAL_BG = "#E7F2F1"
-AMBER = "#C26A0A"
-AMBER_BG = "#FBF1E2"
-RED = "#B3402E"
-RED_BG = "#FAECE9"
-GREEN = "#1E7A4C"
-GREEN_BG = "#E9F4EC"
-BLUE = "#3E6D9C"
-BLUE_BG = "#EAF0F6"
+BG = "#FAFAF8"; INK = "#17222E"; MUTED = "#52606E"; FAINT = "#7C8896"
+EDGE = "#D5DCE5"; ZONE = "#EFF3F7"; CARD = "#FFFFFF"; NAVY = "#1B2A3A"
+TEAL = "#0B7372"; TEAL_BG = "#E4F1F0"; AMBER = "#B25E05"; AMBER_BG = "#FBF0DE"
+RED = "#AE3A28"; RED_BG = "#FAECE9"; GREEN = "#1C7348"; GREEN_BG = "#E7F3EB"
+BLUE = "#38648F"; BLUE_BG = "#E9EFF6"; GREY_BG = "#EEF1F4"
 FONT = "Inter, 'Noto Sans', 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'DejaVu Sans Mono', monospace"
+STRATEGIES = [("ttl_only", "TTL only", "#B3402E"),
+              ("short_ttl", "Short TTL", "#C26A0A"),
+              ("event_invalidation", "Event invalidation", "#3E6D9C"),
+              ("invalidation_plus_validation", "Invalidation + validation", "#0B7372")]
 
 
 def esc(s):
@@ -41,30 +45,25 @@ def esc(s):
 
 
 class Svg:
-    def __init__(self, w, h, grid=True):
-        self.w, self.h = w, h
-        self.parts = []
-        defs = [
-            '<defs>',
-            '<filter id="sh" x="-20%" y="-20%" width="140%" height="140%">'
-            '<feDropShadow dx="0" dy="1.5" stdDeviation="2.5" '
-            'flood-color="#17222E" flood-opacity="0.07"/></filter>',
-        ]
+    def __init__(self, w, h, title, desc, grid=True):
+        self.w, self.h, self.parts = w, h, []
+        defs = ['<defs>',
+                '<filter id="sh" x="-20%" y="-20%" width="140%" height="140%">'
+                '<feDropShadow dx="0" dy="1.5" stdDeviation="2.5" '
+                'flood-color="#17222E" flood-opacity="0.07"/></filter>']
         for name, col in [("ink", INK), ("teal", TEAL), ("amber", AMBER),
                           ("red", RED), ("green", GREEN), ("blue", BLUE),
                           ("muted", MUTED)]:
-            defs.append(
-                f'<marker id="ar-{name}" viewBox="0 0 10 10" refX="8.5" refY="5" '
-                f'markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-                f'<path d="M0.5,1 L9,5 L0.5,9 z" fill="{col}"/></marker>')
+            defs.append(f'<marker id="ar-{name}" viewBox="0 0 10 10" refX="8.5" refY="5" '
+                        f'markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">'
+                        f'<path d="M0.5,1 L9,5 L0.5,9 z" fill="{col}"/></marker>')
         if grid:
-            defs.append(
-                '<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">'
-                '<circle cx="1.2" cy="1.2" r="1.2" fill="#DFE5EC"/></pattern>')
+            defs.append('<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">'
+                        '<circle cx="1.2" cy="1.2" r="1.2" fill="#DFE5EC"/></pattern>')
         defs.append('</defs>')
-        self.parts.append(
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-            f'viewBox="0 0 {w} {h}" font-family="{FONT}">')
+        self.parts.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+                          f'viewBox="0 0 {w} {h}" font-family="{FONT}" role="img">')
+        self.parts.append(f'<title>{esc(title)}</title><desc>{esc(desc)}</desc>')
         self.parts.extend(defs)
         self.parts.append(f'<rect width="{w}" height="{h}" fill="{BG}"/>')
         if grid:
@@ -77,8 +76,7 @@ class Svg:
         self.parts.append('</svg>')
         return "\n".join(self.parts)
 
-    # -- primitives ---------------------------------------------------------
-    def rect(self, x, y, w, h, fill=CARD, stroke=EDGE, sw=1.2, rx=10,
+    def rect(self, x, y, w, h, fill=CARD, stroke=EDGE, sw=1.3, rx=12,
              dash=None, shadow=False, opacity=None):
         d = f' stroke-dasharray="{dash}"' if dash else ''
         sh = ' filter="url(#sh)"' if shadow else ''
@@ -86,24 +84,26 @@ class Svg:
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" '
                  f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}{sh}{op}/>')
 
-    def line(self, x1, y1, x2, y2, col=INK, sw=1.6, dash=None, arrow=None,
-             opacity=None):
+    def line(self, x1, y1, x2, y2, col=INK, sw=2, dash=None, arrow=None, opacity=None):
         d = f' stroke-dasharray="{dash}"' if dash else ''
         a = f' marker-end="url(#ar-{arrow})"' if arrow else ''
         op = f' opacity="{opacity}"' if opacity is not None else ''
         self.add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" '
                  f'stroke-width="{sw}" stroke-linecap="round"{d}{a}{op}/>')
 
-    def path(self, d, col=INK, sw=1.6, dash=None, arrow=None, fill="none",
-             opacity=None):
+    def path(self, d, col=INK, sw=2, dash=None, arrow=None, fill="none", opacity=None):
         ds = f' stroke-dasharray="{dash}"' if dash else ''
         a = f' marker-end="url(#ar-{arrow})"' if arrow else ''
         op = f' opacity="{opacity}"' if opacity is not None else ''
         self.add(f'<path d="{d}" fill="{fill}" stroke="{col}" stroke-width="{sw}" '
                  f'stroke-linecap="round" stroke-linejoin="round"{ds}{a}{op}/>')
 
-    def elbow(self, pts, col=INK, sw=1.6, dash=None, arrow="ink", r=12):
-        """Orthogonal connector through pts with rounded corners."""
+    def curve(self, x1, y1, x2, y2, col=INK, sw=2, dash=None, arrow="ink", opacity=None):
+        mx = (x1 + x2) / 2
+        self.path(f'M{x1},{y1} C{mx},{y1} {mx},{y2} {x2},{y2}',
+                  col=col, sw=sw, dash=dash, arrow=arrow, opacity=opacity)
+
+    def elbow(self, pts, col=INK, sw=2, dash=None, arrow="ink", r=12):
         if len(pts) == 2:
             self.line(*pts[0], *pts[1], col=col, sw=sw, dash=dash, arrow=arrow)
             return
@@ -119,26 +119,25 @@ class Svg:
         d += f' L{pts[-1][0]},{pts[-1][1]}'
         self.path(d, col=col, sw=sw, dash=dash, arrow=arrow)
 
-    def text(self, x, y, s, size=14, fill=INK, weight=400, anchor="start",
-             spacing=None, mono=False, style=None, opacity=None):
+    def text(self, x, y, s, size=16, fill=INK, weight=400, anchor="start",
+             spacing=None, mono=False, style=None):
         ls = f' letter-spacing="{spacing}"' if spacing else ''
         ff = f' font-family="{MONO}"' if mono else ''
         st = f' font-style="{style}"' if style else ''
-        op = f' opacity="{opacity}"' if opacity is not None else ''
-        body = re.sub(r'([\u2192\u2260\u2713\u2715\u21bb\u25d0])',
+        body = re.sub(r'([\u2192\u2260\u2713\u2715\u21bb\u25d0\u2265\u00d7])',
                       r'<tspan font-family="DejaVu Sans">\1</tspan>', esc(s))
         self.add(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
-                 f'font-weight="{weight}" text-anchor="{anchor}"{ls}{ff}{st}{op}>'
-                 f'{body}</text>')
+                 f'font-weight="{weight}" text-anchor="{anchor}"{ls}{ff}{st}>{body}</text>')
 
-    def texts(self, x, y, lines, size=13, fill=MUTED, weight=400, lh=18,
-              anchor="start"):
+    def texts(self, x, y, lines, size=15, fill=MUTED, weight=400, lh=21, anchor="start"):
         for i, ln in enumerate(lines):
-            self.text(x, y + i * lh, ln, size=size, fill=fill, weight=weight,
-                      anchor=anchor)
+            self.text(x, y + i * lh, ln, size=size, fill=fill, weight=weight, anchor=anchor)
+
+    def circle(self, cx, cy, r, fill, stroke="none", sw=1.5):
+        self.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" '
+                 f'stroke="{stroke}" stroke-width="{sw}"/>')
 
 
-# ---- line icons (24x24 stroke paths) --------------------------------------
 ICONS = {
     "database": '<ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
     "chip": '<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/>',
@@ -150,686 +149,949 @@ ICONS = {
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.8 3.8-5.5 7.5-5.5s6.7 1.7 7.5 5.5"/>',
     "nodes": '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M10.8 7 6.4 16.8M13.2 7l4.4 9.8M7.4 19h9.2"/>',
     "doc": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
-    "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     "key": '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.4 2.4"/>',
     "queue": '<rect x="4" y="5" width="16" height="4.5" rx="1.5"/><rect x="4" y="14.5" width="16" height="4.5" rx="1.5"/><path d="M7 7.2h.01M7 16.7h.01"/>',
     "clipboard": '<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.3 14.5l2 2 3.6-3.8"/>',
-    "refresh": '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 3.5v4h-4"/>',
     "ban": '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
-    "check": '<path d="M4.5 12.5l5 5L19.5 7"/>',
-    "scale": '<path d="M12 4v13M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.4 5.2a3.4 3.4 0 0 0 4.8 0zM19 6l-2.4 5.2a3.4 3.4 0 0 0 4.8 0z"/>',
     "layers": '<path d="M12 4 21 9l-9 5-9-5z"/><path d="M3.5 13.5 12 18l8.5-4.5"/>',
     "hash": '<path d="M9 4 7.5 20M16.5 4 15 20M4.5 9h16M4 15h16"/>',
     "link": '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/>',
 }
 
 
-def icon(svg, name, x, y, size=36, col=TEAL, bg=TEAL_BG):
-    svg.rect(x, y, size, size, fill=bg, stroke="none", rx=9)
-    sc = (size - 14) / 24
-    svg.add(f'<g transform="translate({x + 7},{y + 7}) scale({sc:.3f})" '
+def icon(svg, name, x, y, size=42, col=TEAL, bg=TEAL_BG):
+    svg.rect(x, y, size, size, fill=bg, stroke="none", rx=10)
+    sc = (size - 15) / 24
+    svg.add(f'<g transform="translate({x + 7.5},{y + 7.5}) scale({sc:.3f})" '
             f'fill="none" stroke="{col}" stroke-width="1.9" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>')
 
 
 def header(svg, title, subtitle, legend=None):
-    svg.text(64, 62, title, size=23, weight=650, fill=INK)
-    svg.text(64, 90, subtitle, size=14.5, fill=MUTED)
+    svg.text(56, 58, title, size=27, weight=650)
+    svg.text(56, 88, subtitle, size=16.5, fill=MUTED)
     if legend:
-        x = svg.w - 64
-        items = list(reversed(legend))
-        for label, col, dash in items:
-            wlab = len(label) * 7.4 + 52
+        x = svg.w - 56
+        for label, col, dash in reversed(legend):
+            wlab = len(label) * 8.6 + 58
             x -= wlab
-            svg.line(x, 56, x + 34, 56, col=col, sw=1.8, dash=dash,
+            svg.line(x, 50, x + 38, 50, col=col, sw=2.2, dash=dash,
                      arrow={INK: "ink", AMBER: "amber", TEAL: "teal",
                             RED: "red", GREEN: "green"}.get(col, "ink"))
-            svg.text(x + 42, 61, label, size=13, fill=MUTED)
+            svg.text(x + 47, 56, label, size=15, fill=MUTED)
 
 
 def zone(svg, x, y, w, h, label, fill=ZONE, stroke=EDGE, dash=None):
-    svg.rect(x, y, w, h, fill=fill, stroke=stroke, sw=1.1, rx=14, dash=dash)
-    svg.text(x + 18, y + 27, label, size=11.5, weight=650, fill=FAINT,
-             spacing="1.6")
+    svg.rect(x, y, w, h, fill=fill, stroke=stroke, sw=1.2, rx=15, dash=dash)
+    if label:
+        svg.text(x + 18, y + 30, label, size=13, weight=650, fill=FAINT, spacing="1.7")
 
 
-def card(svg, x, y, w, h, ic, title, subs, col=TEAL, bg=TEAL_BG,
-         stroke=EDGE, sw=1.2, title_size=16, right=None, right_col=None):
-    svg.rect(x, y, w, h, fill=CARD, stroke=stroke, sw=sw, rx=11, shadow=True)
+def card(svg, x, y, w, h, ic, title, subs=(), col=TEAL, bg=TEAL_BG,
+         stroke=EDGE, sw=1.3, title_size=18, sub_size=15, fill=CARD):
+    svg.rect(x, y, w, h, fill=fill, stroke=stroke, sw=sw, rx=12, shadow=True)
+    tx = x + 20
     if ic:
-        icon(svg, ic, x + 16, y + (h - 38) / 2, 38, col, bg)
-        tx = x + 68
-    else:
-        tx = x + 18
-    if subs:
-        svg.text(tx, y + h / 2 - 4, title, size=title_size, weight=620)
-        svg.texts(tx, y + h / 2 + 18, subs, size=12.5, lh=16)
-    else:
-        svg.text(tx, y + h / 2 + 5.5, title, size=title_size, weight=620)
-    if right:
-        svg.text(x + w - 16, y + h / 2 + 4.5, right, size=12.5,
-                 fill=right_col or col, weight=600, anchor="end")
+        icon(svg, ic, x + 16, y + 16, 42, col, bg)
+        tx = x + 74
+    svg.text(tx, y + 34, title, size=title_size, weight=650)
+    svg.texts(tx, y + 60, list(subs), size=sub_size, lh=21)
 
 
-def step(svg, x, y, n):
-    svg.text(x, y, f"{n}.", size=12.5, fill=FAINT, weight=650, mono=True)
+def chip(svg, x, y, label, col, bg):
+    w = len(label) * 9.4 + 26
+    svg.rect(x, y, w, 27, fill=bg, stroke=col, sw=1.2, rx=13)
+    svg.text(x + w / 2, y + 19, label, size=13.5, fill=col, weight=700, anchor="middle")
+    return w
 
 
-def note(svg, x, y, s, size=12.5, col=MUTED, anchor="start"):
-    svg.text(x, y, s, size=size, fill=col, anchor=anchor)
+def node(svg, x, y, w, h, title, subs, status, scol, sbg, stroke=EDGE, sw=1.4):
+    svg.rect(x, y, w, h, fill=CARD, stroke=stroke, sw=sw, rx=12, shadow=True)
+    svg.rect(x, y, 7, h, fill=scol, stroke="none", rx=3)
+    svg.text(x + 22, y + 34, title, size=18, weight=650)
+    svg.texts(x + 22, y + 58, subs, size=14.5, lh=19)
+    chip(svg, x + 20, y + h - 40, status, scol, sbg)
 
 
-# ---- policy-change overview ------------------------------------------------
-def policy_overview():
-    s = Svg(1600, 900)
-    header(s, "One policy change, five caches",
-           "Contractor access to project documents shortens from 30 days after project end to 14. Every layer that reused the old answer must hear it.",
-           legend=[("change event", AMBER, "6 5")])
-    # source of truth, left
-    zone(s, 64, 140, 316, 560, "SOURCE OF TRUTH")
-    card(s, 88, 196, 268, 92, "database", "Policy service",
-         ["authoritative access rule"], col=NAVY, bg="#E4E9F0")
-    s.rect(88, 312, 268, 150, fill=CARD, stroke=EDGE, rx=11, shadow=True)
-    s.text(108, 348, "v17", size=17, weight=650, fill=FAINT, mono=True)
-    s.text(160, 348, "30 days", size=17, fill=FAINT)
-    s.line(108, 342, 268, 342, col=RED, sw=1.6)
-    s.text(336, 348, "superseded", size=12, fill=RED, weight=600, anchor="end")
-    s.line(108, 372, 336, 372, col=EDGE, sw=1)
-    s.text(108, 410, "v18", size=17, weight=650, fill=TEAL, mono=True)
-    s.text(160, 410, "14 days", size=17, weight=620)
-    s.text(336, 410, "current", size=12, fill=TEAL, weight=600, anchor="end")
-    s.text(108, 440, "commits 09:00 · no grandfathering", size=12, fill=MUTED)
-    card(s, 88, 540, 268, 120, "user", "Contractor asks, 09:07",
-         ["“Open this project document?”",
-          "project ended 21 days ago", "day 21 > 14-day access"],
-         col=BLUE, bg=BLUE_BG)
-    # reuse layers, middle
-    zone(s, 452, 140, 560, 560, "REUSE LAYERS — WHAT EACH ONE HOLDS")
-    layers = [
-        ("chip", "GPU KV / prefix", "prefix state only — not the rule",
-         "compatibility check first"),
-        ("chat", "Semantic answer", "cached answer: “Yes, you can open it”",
-         "stale answer blocked"),
-        ("search", "Retrieval / vector", "policy chunk quoting v17",
-         "chunk revalidated"),
-        ("memory", "Agent memory", "stored claim: “contractor has access”",
-         "claim regenerated"),
-        ("tool", "Tool result", "access result: access = true",
-         "result rechecked"),
-    ]
-    ys = []
-    for i, (ic, t, sub, act) in enumerate(layers):
-        y = 196 + i * 100
-        ys.append(y + 42)
-        card(s, 476, y, 512, 84, ic, t, [sub], right=act)
-    # dashed change-event spine from policy service to each layer
-    s.elbow([(380, 242), (416, 242), (416, ys[-1])], col=AMBER, sw=1.7,
-            dash="6 5", arrow=None)
-    for cy in ys:
-        s.line(416, cy, 468, cy, col=AMBER, sw=1.7, dash="6 5", arrow="amber")
-    # outcomes, right
-    zone(s, 1084, 140, 452, 560, "WHAT THE CONTRACTOR HEARS")
-    s.rect(1108, 196, 404, 210, fill="#FDF6F4", stroke="#E3C4BC", rx=11,
-           shadow=True)
-    icon(s, "ban", 1132, 222, 38, RED, RED_BG)
-    s.text(1184, 240, "Without coherence", size=16, weight=620, fill=RED)
-    s.text(1184, 262, "each layer answers from yesterday", size=12.5, fill=MUTED)
-    s.text(1132, 322, "“Yes, you can open it.”", size=20, weight=620)
-    s.text(1132, 352, "Served from a stale v17 copy. The", size=13,
-           fill=MUTED)
-    s.text(1132, 372, "document should stay closed.", size=13, fill=MUTED)
-    s.rect(1108, 446, 404, 210, fill="#F3F9F4", stroke="#BFDCC9", rx=11,
-           shadow=True)
-    icon(s, "shield", 1132, 472, 38, GREEN, GREEN_BG)
-    s.text(1184, 490, "With coherence", size=16, weight=620, fill=GREEN)
-    s.text(1184, 512, "validated against v18 before use", size=12.5, fill=MUTED)
-    s.text(1132, 572, "“No — access ended after 14 days.”", size=20, weight=620)
-    s.text(1132, 602, "Or, if it cannot verify: do not grant", size=13, fill=MUTED)
-    s.text(1132, 622, "access or open the document.", size=13, fill=MUTED)
-    s.elbow([(1012, 420), (1048, 420), (1048, 301), (1100, 301)], col=MUTED,
-            sw=1.5, arrow="muted")
-    s.elbow([(1012, 470), (1048, 470), (1048, 551), (1100, 551)], col=TEAL,
-            sw=1.7, arrow="teal")
-    note(s, 64, 756, "The GPU KV / prefix layer holds model state, not the access rule — it needs a compatibility check, not policy invalidation.")
-    note(s, 64, 784, "Saying access is allowed is not granting it; authorization is checked again authoritatively before the document opens.")
+# =====================================================================
+# Figure 1 - dependency graph (branching / converging)
+# =====================================================================
+def fig1_dependency():
+    W, H = 1600, 1220
+    s = Svg(W, H, "Figure 1 - What one policy change invalidates",
+            "Dependency graph: policy v17, the project completion date and an "
+            "independent assignment record feed retrieved chunks, semantic answers, "
+            "memory claims, an access conclusion and a pending grant. Policy v18 "
+            "regenerates the affected entries; independent claims are unaffected.")
+    header(s, "Figure 1 · What one policy change invalidates",
+           "Arrows point from evidence to dependents: A → B means B depends on A, so changing A affects B.")
+    s.rect(56, 112, W - 112, 54, fill=NAVY, stroke="none", rx=12)
+    s.text(84, 147, "Policy v18 commits", size=18, weight=650, fill="#FFFFFF")
+    s.text(330, 147, "contractor access to project documents: 30 days → 14 days after project end",
+           size=16.5, fill="#C9D4E0")
+    s.text(W - 84, 147, "selective, not a full flush", size=15, fill="#C9D4E0", anchor="end")
+    for x, lab in [(56, "SOURCES (EVIDENCE)"), (500, "DERIVED ENTRIES — CANDIDATES, NOT ANSWERS"),
+                   (1050, "OUTCOME AFTER REASSESSMENT")]:
+        s.text(x + 4, 202, lab, size=13, weight=650, fill=FAINT, spacing="1.7")
+
+    src = {"v17": (56, 222, 330, 128), "done": (56, 386, 330, 128),
+           "assign": (56, 550, 330, 128), "v18": (56, 714, 330, 128)}
+    mid = {"chunk": (500, 222, 420, 104), "semantic": (500, 350, 420, 104),
+           "memory": (500, 478, 420, 132), "conclusion": (500, 634, 420, 132),
+           "grant": (500, 790, 420, 104), "indep": (500, 918, 420, 132)}
+    out = {"quar": (1050, 222, 494, 150), "regen": (1050, 478, 494, 288),
+           "blocked": (1050, 790, 494, 104), "unaff": (1050, 918, 494, 132)}
+
+    def cy(b):
+        return b[1] + b[3] / 2
+
+    edges = []
+    for t in ("chunk", "semantic", "memory"):          # v17 branches
+        edges.append((src["v17"], mid[t], RED, "red", None))
+    for t in ("memory", "conclusion", "indep"):        # completion date converges
+        edges.append((src["done"], mid[t], MUTED, "muted", None))
+    edges.append((src["assign"], mid["indep"], MUTED, "muted", None))
+    for t in ("memory", "conclusion"):                 # v18 regeneration source
+        edges.append((src["v18"], mid[t], TEAL, "teal", "7 6"))
+    for a, b, col, ar, dash in edges:
+        s.curve(a[0] + a[2], cy(a), b[0] - 4, cy(b), col=col, sw=2, dash=dash,
+                arrow=ar, opacity=0.85)
+    for a, b in [("chunk", "semantic"), ("memory", "conclusion"), ("conclusion", "grant")]:
+        ba, bb = mid[a], mid[b]
+        s.line(ba[0] + 60, ba[1] + ba[3], bb[0] + 60, bb[1] - 3,
+               col=MUTED, sw=2, arrow="muted", opacity=0.85)
+    for a, b, col, ar in [("chunk", "quar", RED, "red"), ("semantic", "quar", RED, "red"),
+                          ("memory", "regen", BLUE, "blue"), ("conclusion", "regen", BLUE, "blue"),
+                          ("grant", "blocked", RED, "red"), ("indep", "unaff", GREEN, "green")]:
+        ba, bb = mid[a], out[b]
+        s.curve(ba[0] + ba[2], cy(ba), bb[0] - 4, cy(bb), col=col, sw=2.2, arrow=ar)
+
+    node(s, *src["v17"], "Policy v17", ["30 days after project end"],
+         "SUPERSEDED", AMBER, AMBER_BG, stroke=AMBER, sw=1.8)
+    node(s, *src["done"], "Project record",
+         ["completion date — project ended", "21 days ago · unchanged"],
+         "— UNCHANGED", MUTED, GREY_BG)
+    node(s, *src["assign"], "Assignment record",
+         ["independent record:", "preferred language · unchanged"],
+         "— UNCHANGED", MUTED, GREY_BG)
+    node(s, *src["v18"], "Policy v18",
+         ["14 days after project end", "current source for regeneration"],
+         "CURRENT", TEAL, TEAL_BG, stroke=TEAL, sw=2)
+
+    node(s, *mid["chunk"], "Retrieved chunks", ["retrieval / vector · chunks quoting v17"],
+         "INVALID — QUARANTINED", RED, RED_BG)
+    node(s, *mid["semantic"], "Semantic answers", ["semantic cache · “Yes — 30 days”"],
+         "QUARANTINED — DO NOT SERVE", RED, RED_BG)
+    node(s, *mid["memory"], "Memory claim — two sources converge",
+         ["agent memory · “contractor can access”",
+          "depends on policy + completion date"], "REASSESSED", BLUE, BLUE_BG)
+    node(s, *mid["conclusion"], "Derived access conclusion",
+         ["tool result · access = true",
+          "depends on policy + completion date"], "REGENERATED UNDER v18", BLUE, BLUE_BG)
+    node(s, *mid["grant"], "Pending access grant", ["action waiting to execute"],
+         "BLOCKED — PENDING REASSESSMENT", RED, RED_BG)
+    node(s, *mid["indep"], "Independent claims",
+         ["“project ended 21 days ago” · preferred language",
+          "no path from policy v17"], "UNAFFECTED", GREEN, GREEN_BG)
+
+    b = out["quar"]
+    s.rect(*b, fill=RED_BG, stroke=RED, sw=1.6, rx=12)
+    s.text(b[0] + 24, b[1] + 40, "✕ Quarantined / invalid", size=19, weight=650, fill=RED)
+    s.texts(b[0] + 24, b[1] + 72, ["v17 chunks and the “Yes — 30 days” answer",
+            "must not be served or used as evidence.",
+            "They stay quarantined until re-indexed under v18."], size=15.5, lh=23)
+    b = out["regen"]
+    s.rect(*b, fill=BLUE_BG, stroke=BLUE, sw=1.6, rx=12)
+    s.text(b[0] + 24, b[1] + 40, "↻ Reassessed and regenerated under v18",
+           size=19, weight=650, fill=BLUE)
+    s.texts(b[0] + 24, b[1] + 74, ["Memory claim rebuilt: “access ended 14 days",
+            "after project end.” Access conclusion rebuilt:",
+            "access = false, because day 21 > 14.",
+            "Fresh chunks and answers are re-cached",
+            "with v18 dependency metadata.",
+            "Revalidated entries keep their identity;",
+            "only the superseded content is replaced."], size=15.5, lh=24)
+    b = out["blocked"]
+    s.rect(*b, fill=RED_BG, stroke=RED, sw=1.6, rx=12)
+    s.text(b[0] + 24, b[1] + 40, "✕ Blocked pending reassessment", size=19, weight=650, fill=RED)
+    s.texts(b[0] + 24, b[1] + 70, ["The grant cannot execute until the conclusion is",
+            "rebuilt and final authorization passes."], size=15.5, lh=22)
+    b = out["unaff"]
+    s.rect(*b, fill=GREEN_BG, stroke=GREEN, sw=1.6, rx=12)
+    s.text(b[0] + 24, b[1] + 40, "✓ Independent and unaffected", size=19, weight=650, fill=GREEN)
+    s.texts(b[0] + 24, b[1] + 72, ["Project completion date and preferred language",
+            "are preserved as-is — no work needed."], size=15.5, lh=23)
+
+    x = 56
+    for lab, col in [("◐ superseded", AMBER), ("✕ blocked / quarantined", RED),
+                     ("↻ reassessed / regenerated", BLUE),
+                     ("✓ revalidated / unaffected", GREEN),
+                     ("- - new evidence (v18)", TEAL)]:
+        s.text(x, 1086, lab, size=15, fill=col, weight=650)
+        x += len(lab) * 8.8 + 34
+    s.text(56, 1136, "Takeaway: selective invalidation touches only dependents of the changed evidence —",
+           size=17, weight=600)
+    s.text(56, 1166, "unrelated memory survives, and the pending grant stays held until reassessment finishes.",
+           size=17, weight=600)
     return s.done()
 
 
-# ---- Figure 1 · architecture -----------------------------------------------
-def figure1():
-    s = Svg(1600, 1120)
-    header(s, "Figure 1 · Coherence architecture",
+# =====================================================================
+# Figure 2 - architecture
+# =====================================================================
+def fig2_architecture():
+    W, H = 1600, 1220
+    s = Svg(W, H, "Figure 2 - Coherence architecture",
+            "Requester and orchestrator look up five cache layers; candidate hits pass "
+            "a logical validation gate checked against policy, authorization, epoch "
+            "registry and dependency lookup. Only validated results are used, and "
+            "final authorization is rechecked before any access grant.")
+    header(s, "Figure 2 · Coherence architecture",
            "A cache hit is only a candidate. It becomes usable after validation.",
-           legend=[("request path", INK, None), ("change events", AMBER, "6 5")])
-    # left column: request side
-    zone(s, 64, 140, 280, 560, "REQUEST SIDE")
-    card(s, 88, 196, 232, 88, "user", "Requester",
-         ["“Open project doc?”", "Project ended 21 days ago"],
+           legend=[("synchronous request", INK, None), ("asynchronous events", AMBER, "7 6")])
+    zone(s, 56, 122, 330, 560, "REQUEST SIDE")
+    zone(s, 452, 122, 360, 560, "FIVE CACHE LAYERS")
+    zone(s, 878, 122, 666, 560, "VALIDATION + AUTHORITY")
+
+    card(s, 80, 168, 282, 104, "user", "Requester",
+         ["“Open this project document?”", "Project ended 21 days ago"])
+    card(s, 80, 300, 282, 96, "nodes", "Orchestrator", ["router + agent runtime"],
          col=BLUE, bg=BLUE_BG)
-    card(s, 88, 330, 232, 104, "nodes", "Orchestrator",
-         ["router + agent runtime"], col=BLUE, bg=BLUE_BG)
-    card(s, 88, 500, 232, 128, "chip", "Compatibility check",
-         ["model · prompt · tokenizer", "match? Only then route to", "a warm KV replica"],
-         col=AMBER, bg=AMBER_BG, stroke="#E4CDA8")
-    s.line(204, 284, 204, 322, col=INK, sw=1.7, arrow="ink")
-    step(s, 216, 310, 1)
-    s.line(204, 434, 204, 492, col=INK, sw=1.7, arrow="ink")
-    step(s, 216, 470, 2)
-    # cache stores
-    zone(s, 404, 140, 384, 560, "FIVE CACHE LAYERS")
-    stores = [
-        ("chip", "GPU KV / prefix", "prefix state only — not the rule"),
-        ("chat", "Semantic answer", "cached answer"),
-        ("search", "Retrieval / vector", "policy chunk"),
-        ("memory", "Agent memory", "stored claim"),
-        ("tool", "Tool result", "access result"),
-    ]
-    for i, (ic, t, sub) in enumerate(stores):
-        card(s, 428, 196 + i * 100, 336, 84, ic, t, [sub])
-    s.elbow([(320, 382), (362, 382), (362, 238), (420, 238)], col=INK, sw=1.7,
-            arrow="ink")
-    step(s, 330, 368, 3)
-    # candidate hits into validation gate: all five stores feed one
-    # vertical trunk (x=820, spanning every store row), which branches
-    # into the gate at y=420
-    s.elbow([(764, 238), (820, 238), (820, 638)], col=MUTED, sw=1.4, arrow=None)
-    for i in range(5):
-        cy = 238 + i * 100
-        s.line(764, cy, 820, cy, col=MUTED, sw=1.4)
-        s.add(f'<circle cx="820" cy="{cy}" r="3" fill="{MUTED}"/>')
-    s.line(820, 420, 876, 420, col=INK, sw=1.7, arrow="ink")
-    s.add(f'<circle cx="820" cy="420" r="3.5" fill="{INK}"/>')
-    # label sits in the gap between the semantic (y=338) and retrieval
-    # (y=438) branches so no connector crosses the text
-    s.add('<text x="806" y="388" font-size="12.5" fill="' + MUTED +
-          '" text-anchor="middle" transform="rotate(-90 806 388)">'
-          '4. candidates</text>')
-    # validation gate
-    s.rect(884, 330, 252, 180, fill=CARD, stroke=TEAL, sw=2, rx=12, shadow=True)
-    icon(s, "shield", 908, 354, 40, TEAL, TEAL_BG)
-    s.text(962, 374, "Validation gate", size=17, weight=650)
-    s.text(962, 396, "step 5", size=12, fill=FAINT, mono=True)
-    s.texts(908, 440, ["epoch + dependency + permission",
-                       "checked against authoritative state"],
-            size=12.5, lh=17)
-    s.text(908, 488, "candidate ≠ usable", size=13.5, weight=650, fill=AMBER)
-    # rejected loop back to stores
-    s.elbow([(1010, 510), (1010, 716), (596, 716), (596, 688)], col=RED, sw=1.5,
-            dash="6 5", arrow="red")
-    # label under the horizontal run, clear of the amber invalidate
-    # riser at x=500 and the Use/answer card at x=884. Start-anchored:
-    # middle-anchored text containing the arrow tspan mis-renders in
-    # cairosvg (glyphs before the arrow overlap the following word).
-    s.text(548, 744, "rejected → recompute from v18 · re-cache", size=12.5,
-            fill=RED)
-    # authoritative state
-    zone(s, 1196, 140, 340, 370, "AUTHORITATIVE STATE")
-    card(s, 1220, 196, 292, 80, "database", "Policy service",
-         ["v18 · 14 days after project end"], col=NAVY, bg="#E4E9F0")
-    card(s, 1220, 292, 292, 80, "key", "Auth service",
-         ["permission scope"], col=NAVY, bg="#E4E9F0")
-    card(s, 1220, 388, 292, 80, "hash", "Epoch registry",
-         ["current epoch per evidence item"], col=NAVY, bg="#E4E9F0")
-    # dependency lookup sits with the gate side of authoritative state
-    card(s, 884, 196, 252, 92, "link", "Dependency lookup",
-         ["evidence → dependents"], col=NAVY, bg="#E4E9F0")
-    s.elbow([(1010, 330), (1010, 296)], col=INK, sw=1.5, arrow="ink")
-    s.text(1022, 318, "which entries depend on it?", size=12, fill=MUTED)
-    s.elbow([(1136, 392), (1166, 392), (1166, 428), (1212, 428)], col=INK,
-            sw=1.7, arrow="ink")
-    s.text(1148, 454, "validate", size=12, fill=MUTED)
-    # use / answer + final authorization check + access grant
-    card(s, 884, 740, 208, 96, "chat", "Use / answer",
-         ["only if validated"], col=GREEN, bg=GREEN_BG, stroke="#BFDCC9")
-    s.elbow([(950, 510), (950, 700), (950, 732)], col=GREEN, sw=1.8,
-            arrow="green")
-    step(s, 962, 640, 6)
-    card(s, 1116, 740, 176, 96, "clipboard", "Final check",
-         ["authorization,", "before granting"], col=AMBER, bg=AMBER_BG,
-         stroke="#E4CDA8", title_size=15)
-    card(s, 1316, 740, 192, 96, "key", "Access grant",
-         ["if allowed", "under v18"], title_size=15)
-    s.line(1092, 788, 1108, 788, col=INK, sw=1.7, arrow="ink")
-    step(s, 1094, 776, 7)
-    s.line(1292, 788, 1308, 788, col=INK, sw=1.7, arrow="ink")
-    step(s, 1294, 776, 8)
-    s.elbow([(1204, 740), (1204, 540), (1366, 540), (1366, 476)], col=MUTED,
-            sw=1.4, dash="2 4", arrow="muted")
-    s.text(1216, 620, "authoritative", size=12, fill=MUTED)
-    note(s, 884, 872, "Day 21 > 14 days → no access grant. The cached “yes” never opens the document.")
-    # durable event bus band
-    s.rect(404, 930, 1132, 118, fill="#FDF8EF", stroke="#E4CDA8", sw=1.2,
-           rx=14, dash="7 6")
-    icon(s, "queue", 432, 966, 42, AMBER, AMBER_BG)
-    s.text(492, 960, "DURABLE EVENT BUS", size=11.5, weight=650, fill=AMBER,
-           spacing="1.6")
-    s.text(492, 992, "PolicyChanged v18 · PermissionRevoked · DocumentDeleted",
-            size=15, weight=600, mono=True)
-    s.text(492, 1018, "replayable, at-least-once — dependency lookup marks affected entries stale",
-            size=12.5, fill=MUTED)
-    # publish: policy/auth down to bus
-    s.elbow([(1524, 510), (1524, 922)], col=AMBER, sw=1.6, dash="6 5",
-            arrow="amber")
-    s.text(1512, 720, "publish", size=12, fill=AMBER, anchor="end")
-    # invalidate: bus up into stores + dependency lookup
-    s.elbow([(500, 930), (500, 708)], col=AMBER, sw=1.6, dash="6 5",
-            arrow="amber")
-    s.text(512, 846, "invalidate dependents in every layer", size=12, fill=AMBER)
-    note(s, 64, 1088, "Events make caches converge eventually. Validation is what protects the request that arrives before the event does.")
+    s.line(221, 272, 221, 296, col=INK, sw=2.2, arrow="ink")
+    s.text(234, 290, "1", size=15, fill=FAINT, weight=700, mono=True)
+    s.rect(80, 424, 282, 232, fill=AMBER_BG, stroke=AMBER, sw=1.8, rx=12, shadow=True)
+    icon(s, "chip", 96, 440, 42, AMBER, "#FFFFFF")
+    s.text(154, 466, "KV compatibility first", size=18, weight=650)
+    s.texts(100, 500, ["1 · Filter to compatible replicas:",
+            "model, tokenizer, prompt /",
+            "template, adapter, prefix match",
+            "2 · Only then choose by locality",
+            "and latency among compatible ones.",
+            "KV holds prefix state, not the rule."], size=14.5, lh=23)
+    s.line(221, 396, 221, 420, col=INK, sw=2.2, arrow="ink")
+    s.text(234, 414, "2", size=15, fill=FAINT, weight=700, mono=True)
+
+    layers = [("chip", "GPU KV / prefix", "prefix state only — not the rule"),
+              ("chat", "Semantic answer", "cached answer: “Yes — 30 days”"),
+              ("search", "Retrieval / vector", "policy chunk quoting v17"),
+              ("memory", "Agent memory", "stored claim"),
+              ("tool", "Tool result", "access result: access = true")]
+    ly = []
+    for i, (ic, t, sub) in enumerate(layers):
+        y = 168 + i * 100
+        ly.append(y + 42)
+        card(s, 476, y, 312, 84, ic, t, [sub], title_size=17.5)
+    s.elbow([(362, 348), (420, 348), (420, ly[1])], col=INK, sw=2.2, arrow=None)
+    s.line(420, ly[1], 420, ly[4], col=INK, sw=2.2)
+    for y in ly[1:]:
+        s.line(420, y, 472, y, col=INK, sw=2.2, arrow="ink")
+    s.elbow([(362, 500), (420, 500), (420, ly[0]), (472, ly[0])],
+            col=AMBER, sw=2.4, arrow="amber")
+    s.text(420, 294, "3 · look up", size=15, fill=MUTED, anchor="middle")
+
+    s.line(842, ly[0], 842, ly[4], col=AMBER, sw=2.6)
+    for y in ly:
+        s.line(788, y, 842, y, col=AMBER, sw=2.2)
+        s.circle(842, y, 4.5, AMBER)
+    s.line(842, 380, 906, 380, col=AMBER, sw=2.8, arrow="amber")
+    s.text(632, 668, "4 · candidate hits — candidate is not usable", size=15.5,
+           fill=AMBER, weight=700, anchor="middle")
+
+    s.rect(910, 168, 262, 424, fill=TEAL_BG, stroke=TEAL, sw=2.4, rx=14, shadow=True)
+    icon(s, "shield", 930, 188, 46, TEAL, "#FFFFFF")
+    s.text(990, 218, "Validation gate", size=20, weight=700)
+    s.texts(934, 258, ["Checks every candidate:",
+            "• epoch still current?",
+            "• dependencies unchanged?",
+            "• permission still in scope?",
+            "",
+            "Logical check, not necessarily",
+            "centralized: it can run in the",
+            "orchestrator, a cache client,",
+            "or a validation service.",
+            "",
+            "Reject → recompute under v18,",
+            "then re-cache fresh copies."], size=15.5, lh=24, fill=INK)
+    services = [("database", "Policy service", "current rule: v18 · 14 days", "policy v18"),
+                ("key", "Authorization service", "permission scope", "permission"),
+                ("hash", "Epoch registry", "current epoch per item", "epoch"),
+                ("link", "Dependency lookup", "evidence → dependents", "dependents")]
+    for i, (ic, t, sub, rel) in enumerate(services):
+        y = 168 + i * 108
+        card(s, 1262, y, 258, 88, ic, t, [sub], col=NAVY, bg=GREY_BG,
+             title_size=16.5, sub_size=14)
+        s.line(1172, y + 40, 1258, y + 40, col=INK, sw=2.2, arrow="ink")
+        s.line(1258, y + 58, 1176, y + 58, col=MUTED, sw=1.8, arrow="muted")
+        s.text(1215, y + 30, rel, size=13.5, fill=MUTED, anchor="middle")
+    s.text(1041, 570, "solid = synchronous checks + replies", size=13,
+           fill=MUTED, anchor="middle")
+
+    s.elbow([(1000, 592), (1000, 724), (720, 724), (720, 686)], col=RED, sw=2.2, arrow="red")
+    s.text(825, 712, "rejected: recompute from v18, re-cache",
+           size=15, fill=RED, weight=650, anchor="middle")
+
+    s.rect(878, 762, 300, 118, fill=GREEN_BG, stroke=GREEN, sw=2.2, rx=12, shadow=True)
+    icon(s, "chat", 898, 782, 42, GREEN, "#FFFFFF")
+    s.text(956, 808, "Validated result", size=18.5, weight=700, fill=GREEN)
+    s.texts(956, 836, ["only validated results", "may be used or answered"], size=15, lh=21)
+    s.elbow([(1056, 592), (1056, 700), (1028, 700), (1028, 758)],
+            col=GREEN, sw=2.8, arrow="green")
+    s.text(1084, 672, "5 · validated", size=15, fill=GREEN, weight=700)
+
+    s.rect(1214, 752, 330, 148, fill="#FFF7E8", stroke=AMBER, sw=4, rx=14, shadow=True)
+    icon(s, "clipboard", 1234, 772, 46, AMBER, "#FFFFFF")
+    s.text(1296, 798, "6 · FINAL AUTHORIZATION", size=17.5, weight=750, fill=AMBER)
+    s.texts(1238, 830, ["Recheck authoritative permission",
+            "immediately before granting / opening.",
+            "Day 21 > 14: DENY — no grant,",
+            "document stays closed."], size=15.5, lh=22, fill=INK)
+    s.line(1178, 821, 1210, 821, col=GREEN, sw=2.8, arrow="green")
+    s.elbow([(1520, 800), (1576, 800), (1576, 320), (1524, 320)],
+            col=AMBER, sw=2.4, arrow="amber")
+    s.text(1520, 740, "recheck", size=14.5, fill=AMBER, weight=650, anchor="end")
+
+    s.rect(56, 762, 560, 118, fill=CARD, stroke=EDGE, sw=1.4, rx=12, shadow=True)
+    s.text(80, 800, "Candidate vs validated", size=18, weight=650)
+    chip(s, 80, 818, "CANDIDATE — untrusted", AMBER, AMBER_BG)
+    chip(s, 330, 818, "VALIDATED — usable", GREEN, GREEN_BG)
+    s.text(80, 868, "Nothing reaches “use / answer” or a grant in candidate state.",
+           size=15, fill=MUTED)
+
+    s.rect(56, 946, W - 112, 128, fill=AMBER_BG, stroke=AMBER, sw=1.6, rx=14, dash="8 6")
+    icon(s, "queue", 84, 986, 46, AMBER, "#FFFFFF")
+    s.text(150, 982, "DURABLE EVENT BUS — asynchronous change events (dashed)",
+           size=14, weight=700, fill=AMBER, spacing="1.4")
+    s.text(150, 1018, "PolicyChanged v18 · PermissionRevoked · DocumentDeleted",
+           size=19, weight=650)
+    s.text(150, 1050, "Replayable, at-least-once. Events clean up copies eventually; "
+           "validation protects the request that arrives first.", size=15.5, fill=MUTED)
+    s.elbow([(1520, 212), (1556, 212), (1556, 1010), (1548, 1010)],
+            col=AMBER, sw=2.2, dash="7 6", arrow="amber")
+    s.text(1540, 930, "publish", size=14.5, fill=AMBER, weight=650, anchor="end")
+    s.elbow([(640, 946), (640, 686)], col=AMBER, sw=2.2, dash="7 6", arrow="amber")
+    s.text(654, 920, "invalidate dependents in every layer", size=15, fill=AMBER, weight=650)
+    s.elbow([(1196, 946), (1196, 724), (1330, 724), (1330, 584)],
+            col=AMBER, sw=2.2, dash="7 6", arrow="amber")
+    s.text(1210, 920, "mark affected entries stale", size=15, fill=AMBER, weight=650)
+    s.text(56, 1124, "Events make caches converge eventually. Validation makes each "
+           "individual request safe now.", size=17, weight=600)
     return s.done()
 
 
-# ---- Figure 2 · dependency graph -------------------------------------------
-def figure2():
-    s = Svg(1600, 940)
-    header(s, "Figure 2 · What one policy change invalidates",
-           "Arrows point from evidence to dependents: A → B means B depends on A, so a change to A affects B.")
-    # commit line
-    s.rect(64, 128, 1472, 56, fill=NAVY, stroke=NAVY, rx=10)
-    s.text(92, 163, "Policy v18 commits", size=16, weight=650, fill="#FFFFFF")
-    s.text(300, 163, "contractor access 30 days → 14 days after project end", size=15, fill="#B9C6D4")
-    s.text(1508, 163, "steps 1–5", size=13, fill="#8FA3B8",
-           anchor="end", mono=True)
-    chain = [
-        ("doc", "Policy v17", ["evidence", "30 days after project end"], "◐ SUPERSEDED", AMBER),
-        ("search", "Retrieved chunk", ["retrieval / vector", "chunk quoting v17"],
-         "✓ REVALIDATED", TEAL),
-        ("chat", "Cached answer", ["semantic cache", "“Yes, you can open it”"],
-         "✕ BLOCKED", RED),
-        ("memory", "Agent claim", ["agent memory", "“contractor has access”"],
-         "↻ REGENERATED", BLUE),
-        ("tool", "Access conclusion", ["tool result", "access = true"],
-         "↻ REGENERATED", BLUE),
-        ("key", "Pending access grant", ["action waiting", "to execute"],
-         "✕ BLOCKED — HELD", RED),
-    ]
-    x0, w, gap, y, h = 64, 226, 23.2, 248, 216
-    for i, (ic, t, subs, status, col) in enumerate(chain):
-        x = x0 + i * (w + gap)
-        s.rect(x, y, w, h, fill=CARD, stroke=EDGE, rx=12, shadow=True)
-        s.rect(x + 16, y + 14, w - 32, 4, fill=col, stroke="none", rx=2)
-        icon(s, ic, x + 20, y + 26, 40, col,
-             {AMBER: AMBER_BG, TEAL: TEAL_BG, RED: RED_BG, BLUE: BLUE_BG}[col])
-        s.text(x + 20, y + 108, t, size=16.5, weight=620)
-        s.texts(x + 20, y + 134, subs, size=12.5, lh=17)
-        s.line(x + 20, y + h - 48, x + w - 20, y + h - 48, col=EDGE, sw=1)
-        s.text(x + 20, y + h - 20, status, size=12.5, weight=650, fill=col,
-               spacing="0.6")
-        if i < 5:
-            ax = x + w + 3
-            s.line(ax, y + h / 2, ax + gap - 6, y + h / 2, col=INK, sw=1.8,
-                   arrow="ink")
-            s.text(ax + gap / 2 - 3, y + h / 2 - 14, str(i + 1), size=12.5,
-                   fill=FAINT, weight=650, anchor="middle", mono=True)
-    s.text(64, 512, "The access conclusion is regenerated under v18 before the held access grant can move.",
-           size=12.5, fill=MUTED)
-    # unrelated branch
-    zone(s, 64, 556, 880, 252, "NO PATH FROM POLICY v17 — NO WORK NEEDED")
-    s.rect(92, 622, 368, 150, fill=CARD, stroke=EDGE, rx=12, shadow=True)
-    icon(s, "database", 116, 646, 40, MUTED, ZONE)
-    s.text(172, 668, "Independent evidence", size=16, weight=620)
-    s.texts(116, 712, ["project end date, from the project record"], size=12.5)
-    s.text(116, 748, "— UNCHANGED", size=12.5, weight=650, fill=MUTED,
-           spacing="0.6")
-    s.line(468, 697, 540, 697, col=MUTED, sw=1.7, arrow="muted")
-    s.rect(548, 622, 368, 150, fill=CARD, stroke="#BFDCC9", rx=12, shadow=True)
-    icon(s, "memory", 572, 646, 40, GREEN, GREEN_BG)
-    s.text(628, 668, "Unrelated claim", size=16, weight=620)
-    s.texts(572, 712, ["agent memory: “team roster confirmed”"], size=12.5)
-    s.text(572, 748, "✓ UNAFFECTED — preserved as-is", size=12.5, weight=650,
-           fill=GREEN, spacing="0.6")
-    # reading guide
-    zone(s, 976, 556, 560, 252, "HOW TO READ THIS")
-    rows = [
-        (RED, "✕  blocked", "must not be served or executed"),
-        (TEAL, "✓  revalidated / unaffected", "checked, still safe to use"),
-        (BLUE, "↻  regenerated", "rebuilt from current evidence"),
-        (AMBER, "◐  superseded", "replaced by a newer version"),
-    ]
-    for i, (col, a, b) in enumerate(rows):
-        yy = 632 + i * 44
-        s.text(1004, yy, a, size=14, weight=620, fill=col)
-        s.text(1296, yy, b, size=13, fill=MUTED)
-    note(s, 64, 884, "Targeted invalidation: only dependents of the changed evidence are touched. Unrelated memory survives;")
-    note(s, 64, 908, "the pending access grant stays held until the access conclusion is regenerated under v18 and passes the final check.")
-    return s.done()
-
-
-# ---- Figure 3 · sequence race ----------------------------------------------
-def figure3():
-    s = Svg(1600, 1100)
+# =====================================================================
+# Figure 3 - sequence: the race validation has to win
+# =====================================================================
+def fig3_sequence():
+    W, H = 1600, 1330
+    s = Svg(W, H, "Figure 3 - The race validation has to win",
+            "Sequence with requester, orchestrator, cache layers, policy and epoch "
+            "registry, authorization service and event bus. The registry returns "
+            "policy v18 and rejects the v17 candidate before the delayed event "
+            "arrives; final authorization denies access on day 21. If the registry "
+            "is unavailable the system fails closed.")
     header(s, "Figure 3 · The race validation has to win",
            "The invalidation event is late. Validation stops the stale answer anyway.",
-           legend=[("request path", INK, None), ("events", AMBER, "6 5")])
-    cols = [
-        ("user", "Requester", BLUE, BLUE_BG),
-        ("nodes", "Orchestrator", BLUE, BLUE_BG),
-        ("layers", "Cache layers", TEAL, TEAL_BG),
-        ("database", "Authoritative service", NAVY, "#E4E9F0"),
-        ("queue", "Durable event bus", AMBER, AMBER_BG),
-    ]
-    xs = [220, 520, 820, 1140, 1420]
-    for (ic, name, col, bg), x in zip(cols, xs):
-        w = 252 if x == 1140 else 216
-        s.rect(x - w / 2, 132, w, 64, fill=CARD, stroke=EDGE, rx=11,
-               shadow=True)
-        icon(s, ic, x - w / 2 + 14, 145, 38, col, bg)
-        s.text(x - w / 2 + 64, 161, name, size=14.5, weight=620)
-        if x == 1140:
-            s.text(x - w / 2 + 64, 181, "+ epoch registry", size=12, fill=MUTED)
-        s.line(x, 196, x, 986, col="#C9D2DD", sw=1.3, dash="4 6")
-    def msg(x1, x2, y, label, col=INK, arrow="ink", dash=None, weight=500,
-            size=13.5, sub=None, lx=None):
-        s.line(x1, y, x2, y, col=col, sw=1.7, dash=dash, arrow=arrow)
-        s.text(lx if lx is not None else min(x1, x2) + 6, y - 12, label,
-               size=size, fill=col if col != INK else INK, weight=weight)
+           legend=[("synchronous request", INK, None), ("asynchronous events", AMBER, "7 6")])
+    parts = [("user", "Requester", ""), ("nodes", "Orchestrator", ""),
+             ("layers", "Cache layers", ""), ("database", "Policy + epoch registry", "authoritative"),
+             ("key", "Authorization service", "authoritative"), ("queue", "Event bus", "durable")]
+    xs = [150, 405, 660, 925, 1190, 1445]
+    for (ic, t, sub), x in zip(parts, xs):
+        s.rect(x - 118, 122, 236, 76, fill=CARD, stroke=EDGE, sw=1.4, rx=12, shadow=True)
+        icon(s, ic, x - 102, 139, 42, TEAL if ic != "queue" else AMBER,
+             TEAL_BG if ic != "queue" else AMBER_BG)
+        # wrap long participant names on two lines
+        if len(t) > 18:
+            a, b = t.rsplit(" ", 1)
+            s.text(x - 48, 152, a, size=16.5, weight=650)
+            s.text(x - 48, 174, b + (f" · {sub}" if sub else ""), size=14.5, fill=MUTED)
+        else:
+            s.text(x - 48, 158, t, size=16.5, weight=650)
+            if sub:
+                s.text(x - 48, 180, sub, size=14, fill=MUTED)
+        s.line(x, 198, x, 950, col=EDGE, sw=1.6, dash="4 6")
+    R, O, C, P, A, B = xs
+
+    def msg(x1, x2, y, label, col=INK, ar="ink", dash=None, sub=None, weight=550, tcol=None):
+        s.line(x1, y, x2, y, col=col, sw=2.3, dash=dash, arrow=ar)
+        lx = min(x1, x2) + 10
+        s.text(lx, y - 10, label, size=16, fill=tcol or col, weight=weight)
         if sub:
-            s.text(lx if lx is not None else min(x1, x2) + 6, y + 22, sub,
-                   size=12, fill=MUTED)
-    def when(y, t):
-        s.text(64, y + 4, t, size=12.5, fill=FAINT, weight=600, mono=True)
-    # commit + publish
-    when(248, "09:00:00.000")
-    s.text(1140, 228, "commit policy v18 · access ends after 14 days", size=13.5,
-           weight=620, anchor="middle")
-    msg(1140, 1412, 268, "publish PolicyChanged v18", col=AMBER, arrow="amber",
-        dash="6 5", lx=1152)
-    s.text(1420, 292, "delivery delayed…", size=12, fill=AMBER, anchor="middle")
-    # request
-    when(330, "+50 ms")
-    msg(220, 512, 330, "“Can I open this project document?”", weight=600,
+            s.text(lx, y + 24, sub, size=14.5, fill=MUTED)
+
+    def time(y, t):
+        s.text(56, y + 5, t, size=15, fill=FAINT, weight=700, mono=True)
+
+    time(252, "09:00:00.000")
+    s.text(P - 118, 240, "commit policy v18 · access ends after 14 days",
+           size=16, weight=700)
+    msg(P, B, 268, "publish PolicyChanged v18", col=AMBER, ar="amber", dash="7 6",
+        sub="delivery delayed…")
+    time(340, "+50 ms")
+    msg(R, O, 340, "“Can I open this project document?”",
         sub="project ended 21 days ago")
-    msg(520, 812, 392, "look up candidate", sub="semantic · retrieval · memory · tool")
-    when(470, "+100 ms")
-    msg(820, 528, 470, "candidate: v17 “yes, access allowed”", col=RED,
-        arrow="red", weight=620, lx=536)
-    s.text(520, 512, "candidate ≠ usable", size=12.5, fill=RED, weight=650)
-    msg(520, 1132, 556, "validate epoch + dependencies + permission")
-    msg(1140, 528, 618, "REJECT — v17 superseded by v18; recompute", col=RED,
-        arrow="red", weight=620, lx=536)
-    s.text(520, 660, "recompute from v18, re-cache fresh copies", size=12.5,
-           fill=TEAL, weight=600)
-    # late invalidation
-    when(716, "+300 ms")
-    msg(1420, 828, 716, "invalidation arrives — copies evicted", col=AMBER,
-        arrow="amber", dash="6 5", lx=900)
-    s.text(900, 742, "useful cleanup, but too late to protect this request",
-           size=12, fill=MUTED)
-    # final check
-    msg(520, 1132, 796, "final authorization check (day 21 vs 14-day access)")
-    msg(1140, 528, 852, "access denied — do not open", col=GREEN,
-        arrow="green", weight=620, lx=536)
-    msg(520, 228, 908, "“No — access ended after 14 days”", col=GREEN,
-        arrow="green", weight=620, lx=228)
-    # alt box
-    s.rect(220, 946, 920, 84, fill="#FDF6F4", stroke="#E3C4BC", rx=11,
-           dash="7 6")
-    s.text(248, 980, "alt", size=12, weight=650, fill=RED, mono=True)
-    s.text(292, 980, "Validation unavailable → don't use the candidate, don't grant access.",
-           size=14.5, weight=620, fill=RED)
-    s.text(292, 1006, "Reply “I can't verify this yet”, retry or escalate — document stays closed.",
-           size=13, fill=MUTED)
-    note(s, 64, 1072, "GPU KV / prefix state is compatibility-checked separately — it does not hold the contractor-access rule.")
+    msg(O, C, 404, "look up candidate", sub="semantic · retrieval · memory · tool")
+    time(468, "+100 ms")
+    msg(C, O, 468, "candidate: v17 “yes, access allowed”", col=RED, ar="red",
+        sub="candidate is not usable")
+
+    # Alt A box
+    s.rect(O - 40, 516, B - O + 110, 378, fill="none", stroke=TEAL, sw=1.8, rx=14, dash="2 0")
+    s.rect(O - 40, 516, 430, 34, fill=TEAL, stroke="none", rx=8)
+    s.text(O - 22, 539, "alt A · registry available — validate, then act",
+           size=15.5, weight=700, fill="#FFFFFF")
+    msg(O, P, 592, "validate epoch + dependencies + permission")
+    msg(P, O, 648, "registry returns current policy v18 (14 days)", col=TEAL, ar="teal",
+        sub="REJECT v17 candidate — superseded; recompute")
+    s.text(O + 10, 700, "recompute from v18 · re-cache fresh copies",
+           size=16, fill=TEAL, weight=650)
+    time(748, "+300 ms")
+    msg(B, C, 748, "invalidation event arrives — copies evicted",
+        col=AMBER, ar="amber", dash="7 6",
+        sub="useful cleanup, too late to protect this request")
+    msg(O, A, 812, "final authorization check (day 21 vs 14-day access)")
+    # label sits left of orchestrator to avoid crossing lifelines text
+    msg(A, O, 868, "", col=GREEN, ar="green")
+    s.text(O + 10, 858, "access DENIED — day 21 > 14 · no grant, do not open",
+           size=16, fill=GREEN, weight=700)
+
+    msg(O, R, 936, "“No — access ended after 14 days”", col=GREEN, ar="green", weight=650)
+
+    # Alt B box
+    s.rect(R - 40, 976, W - R - 16, 138, fill=RED_BG, stroke=RED, sw=1.8, rx=14, dash="8 6")
+    s.rect(R - 40, 976, 470, 34, fill=RED, stroke="none", rx=8)
+    s.text(R - 22, 999, "alt B · registry unavailable — fail closed",
+           size=15.5, weight=700, fill="#FFFFFF")
+    s.texts(R - 16, 1046, ["Do not use the candidate. No access grant, no document opening.",
+            "Reply “I cannot verify your access yet” — then retry or escalate."],
+            size=16.5, lh=26, fill=INK, weight=550)
+
+    s.text(56, 1164, "Consistency assumption: the registry read above reflects the committed v18 epoch "
+           "(a linearizable / read-your-writes policy read).", size=15.5, fill=MUTED)
+    s.text(56, 1192, "Validation only wins this race if that read is current; a stale registry replica "
+           "must fail closed (alt B), not approve from v17.", size=15.5, fill=MUTED)
+    s.text(56, 1232, "GPU KV / prefix state is compatibility-checked separately — it does not hold the access rule.",
+           size=15.5, fill=MUTED)
     return s.done()
 
 
-# ---- charts -----------------------------------------------------------------
-STRATS = ["TTL only", "Short TTL", "Event\ninvalidation", "Invalidation\n+ validation"]
-STRATS_SHORT = ["TTL only", "Short TTL", "Event\ninvalid.", "Invalidation\n+ validation"]
-SCOL = ["#B3402E", "#C26A0A", "#3E6D9C", "#0E7C7B"]
+# =====================================================================
+# Supplementary - policy-change overview (unnumbered)
+# =====================================================================
+def policy_overview():
+    W, H = 1600, 1040
+    s = Svg(W, H, "Supplementary - One policy change, five caches",
+            "Policy v17 (30 days) is superseded by v18 (14 days). Without coherence "
+            "the contractor is wrongly told access is allowed; with coherence the "
+            "answer is validated against v18 and access is denied on day 21.")
+    header(s, "Supplementary · One policy change, five caches",
+           "Contractor access to project documents shortens from 30 days after project end to 14.",
+           legend=[("asynchronous change event", AMBER, "7 6")])
+    zone(s, 56, 122, 400, 700, "SOURCE OF TRUTH")
+    zone(s, 540, 122, 560, 700, "REUSE LAYERS — WHAT EACH ONE HOLDS")
+    zone(s, 1184, 122, 360, 700, "WHAT THE CONTRACTOR HEARS")
 
+    card(s, 80, 168, 352, 96, "database", "Policy service",
+         ["authoritative access rule"], col=NAVY, bg=GREY_BG)
+    s.rect(80, 288, 352, 196, fill=CARD, stroke=EDGE, sw=1.3, rx=12, shadow=True)
+    s.text(104, 336, "v17", size=19, weight=650, fill=FAINT)
+    s.text(160, 336, "30 days", size=19, weight=650, fill=FAINT)
+    s.line(100, 328, 300, 328, col=RED, sw=2)
+    s.text(408, 336, "superseded", size=15, fill=RED, weight=650, anchor="end")
+    s.line(104, 362, 408, 362, col=EDGE, sw=1.2)
+    s.text(104, 406, "v18", size=20, weight=700, fill=TEAL)
+    s.text(160, 406, "14 days", size=20, weight=700)
+    s.text(408, 406, "current", size=15, fill=TEAL, weight=650, anchor="end")
+    s.text(104, 444, "commits 09:00 · no grandfathering", size=15, fill=MUTED)
+    card(s, 80, 620, 352, 160, "user", "Contractor asks, 09:07",
+         ["“Open this project document?”", "project ended 21 days ago",
+          "day 21 > 14-day access"])
 
-def panel(s, x, y, w, h, title, sub=None):
-    s.rect(x, y, w, h, fill=CARD, stroke=EDGE, rx=14, shadow=True)
-    s.text(x + 24, y + 38, title, size=15.5, weight=650)
-    if sub:
-        s.text(x + 24, y + 60, sub, size=12, fill=MUTED)
+    layers = [("chip", "GPU KV / prefix", "prefix state only — not the rule", "compatibility check first"),
+              ("chat", "Semantic answer", "cached answer: “Yes, you can open it”", "stale answer blocked"),
+              ("search", "Retrieval / vector", "policy chunk quoting v17", "chunk revalidated"),
+              ("memory", "Agent memory", "stored claim: “contractor has access”", "claim regenerated"),
+              ("tool", "Tool result", "access result: access = true", "result rechecked")]
+    for i, (ic, t, sub, right) in enumerate(layers):
+        y = 168 + i * 128
+        card(s, 564, y, 512, 104, ic, t, [sub], title_size=18)
+        s.text(1052, y + 34, right, size=15, fill=TEAL, weight=650, anchor="end")
+        s.elbow([(456, 386), (500, 386), (500, y + 52), (560, y + 52)],
+                col=AMBER, sw=2.2, dash="7 6", arrow="amber")
 
+    s.rect(1208, 168, 312, 300, fill=RED_BG, stroke=RED, sw=1.6, rx=12)
+    icon(s, "ban", 1228, 188, 42, RED, "#FFFFFF")
+    s.text(1286, 214, "Without coherence", size=18, weight=700, fill=RED)
+    s.text(1228, 262, "each layer answers from yesterday", size=15, fill=MUTED)
+    s.text(1228, 322, "“Yes, you can open it.”", size=22, weight=700)
+    s.texts(1228, 358, ["Served from a stale v17 copy.", "The document should stay closed."],
+            size=15.5, lh=23)
+    s.rect(1208, 500, 312, 300, fill=GREEN_BG, stroke=GREEN, sw=1.6, rx=12)
+    icon(s, "shield", 1228, 520, 42, GREEN, "#FFFFFF")
+    s.text(1286, 546, "With coherence", size=18, weight=700, fill=GREEN)
+    s.text(1228, 594, "validated against v18 before use", size=15, fill=MUTED)
+    s.texts(1228, 650, ["“No — access ended", "after 14 days.”"], size=22, lh=30, fill=INK, weight=700)
+    s.texts(1228, 724, ["Or, if it cannot verify: do not grant",
+            "access or open the document."], size=15.5, lh=23)
+    s.elbow([(1076, 452), (1140, 452), (1140, 318), (1204, 318)], col=MUTED, sw=2, arrow="muted")
+    s.elbow([(1076, 708), (1140, 708), (1140, 650), (1204, 650)], col=TEAL, sw=2.4, arrow="teal")
 
-def legend_row(s, x, y, items):
-    for label, col in items:
-        s.rect(x, y - 11, 14, 14, fill=col, stroke="none", rx=3)
-        s.text(x + 21, y + 1, label, size=12.5, fill=MUTED)
-        x += 21 + len(label) * 7.0 + 26
-
-
-def figure4():
-    s = Svg(1600, 960, grid=False)
-    header(s, "Figure 4 · Four strategies, identical traces",
-           "10 seeds × 15,000 requests per strategy · 98% dependency coverage · simulation, synthetic units")
-    legend_row(s, 760, 62, list(zip(
-        ["TTL only", "Short TTL", "Event invalidation", "Invalidation + validation"],
-        SCOL)))
-    # Panel A: issue breakdown, log scale
-    panel(s, 64, 128, 640, 620, "A · Served issue breakdown",
-          "% of served requests, pooled · log scale · unauthorized served = 0 in all")
-    groups = ["stale", "deleted", "model / prompt\nmismatch", "KV deployment\nmismatch"]
-    vals = [  # per group, per strategy
-        [3.06, 0.111, 0.147, 0.073],
-        [0.170, 0.00867, 0.0065, 0.00578],
-        [6.51, 0.283, 0.118, 0.0],
-        [0.344, 0.00939, 0.0434, 0.0],
-    ]
-    labels = [["3.06%", "0.111%", "0.147%", "0.073%"],
-              ["0.170%", "0.00867%", "0.0065%", "0.00578%"],
-              ["6.51%", "0.283%", "0.118%", "0"],
-              ["0.344%", "0.00939%", "0.0434%", "0"]]
-    ax, ay, aw, ah = 128, 240, 520, 400  # plot area, ay top
-    lo, hi = -3.0, 1.15  # log10 range
-    def ly(v):
-        return ay + ah - (math.log10(max(v, 0.001)) - lo) / (hi - lo) * ah
-    for gv, gl in [(10, "10"), (1, "1"), (0.1, "0.1"), (0.01, "0.01"),
-                   (0.001, "0.001")]:
-        yy = ly(gv)
-        s.line(ax, yy, ax + aw, yy, col="#E7EBF0", sw=1)
-        s.text(ax - 10, yy + 4, gl, size=11.5, fill=FAINT, anchor="end",
-               mono=True)
-    s.text(ax - 10, ay - 14, "%", size=11.5, fill=FAINT, anchor="end")
-    gw = aw / 4
-    for gi, g in enumerate(groups):
-        gx = ax + gi * gw
-        for si in range(4):
-            bx = gx + 14 + si * 30
-            v = vals[gi][si]
-            top = ly(v) if v > 0 else ay + ah
-            s.rect(bx, top, 24, ay + ah - top, fill=SCOL[si], stroke="none",
-                   rx=3)
-            s.add(f'<text x="{bx + 14}" y="{top - 7}" font-size="10.5" '
-                  f'fill="{MUTED}" text-anchor="start" '
-                  f'transform="rotate(-52 {bx + 14} {top - 7})">'
-                  f'{labels[gi][si]}</text>')
-        for li, ln in enumerate(g.split("\n")):
-            s.text(gx + gw / 2, ay + ah + 26 + li * 17, ln, size=12.5,
-                   fill=MUTED, anchor="middle")
-    s.line(ax, ay + ah, ax + aw, ay + ah, col="#C9D2DD", sw=1.2)
-    # Panel B: served from cache
-    panel(s, 736, 128, 400, 620, "B · Served from cache",
-          "% of all requests · mean of 10 seeds, 95% CI")
-    any_v = [80.54, 40.14, 79.63, 78.77]
-    full_v = [50.48, 21.36, 49.17, 48.69]
-    any_ci = [(80.04, 81.04), (39.65, 40.63), (79.10, 80.16), (78.06, 79.48)]
-    full_ci = [(50.06, 50.91), (20.94, 21.79), (48.77, 49.56), (48.19, 49.19)]
-    bx0, by, bw, bh = 800, 240, 288, 400
-    def byy(v):
-        return by + bh - v / 90 * bh
-    for gv in [0, 30, 60, 90]:
-        yy = byy(gv)
-        s.line(bx0, yy, bx0 + bw, yy, col="#E7EBF0", sw=1)
-        s.text(bx0 - 10, yy + 4, str(gv), size=11.5, fill=FAINT,
-               anchor="end", mono=True)
-    for si in range(4):
-        gx = bx0 + si * 72
-        for j, (v, ci) in enumerate([(any_v[si], any_ci[si]),
-                                     (full_v[si], full_ci[si])]):
-            x = gx + 6 + j * 30
-            op = 1.0 if j == 0 else 0.38
-            s.rect(x, byy(v), 26, by + bh - byy(v), fill=SCOL[si],
-                   stroke="none", rx=3, opacity=op)
-            s.line(x + 13, byy(ci[1]), x + 13, byy(ci[0]), col=INK, sw=1.3)
-            s.line(x + 8, byy(ci[1]), x + 18, byy(ci[1]), col=INK, sw=1.3)
-            s.line(x + 8, byy(ci[0]), x + 18, byy(ci[0]), col=INK, sw=1.3)
-        for li, ln in enumerate(STRATS[si].split("\n")):
-            s.text(gx + 36, by + bh + 26 + li * 17, ln, size=11.5,
-                   fill=MUTED, anchor="middle")
-    s.line(bx0, by + bh, bx0 + bw, by + bh, col="#C9D2DD", sw=1.2)
-    s.rect(800, 700, 14, 14, fill=INK, stroke="none", rx=3)
-    s.text(822, 712, "any layer served", size=12.5, fill=MUTED)
-    s.rect(800, 726, 14, 14, fill=INK, stroke="none", rx=3, opacity=0.38)
-    s.text(822, 738, "fully from cache", size=12.5, fill=MUTED)
-    # Panel C: cost
-    panel(s, 1168, 128, 368, 620, "C · Cost per request",
-          "mean synthetic cost units · latency annotated")
-    cost = [5.05, 10.94, 5.34, 5.81]
-    cost_ci = [(5.01, 5.09), (10.86, 11.03), (5.29, 5.39), (5.75, 5.87)]
-    lat = [119, 258, 124, 129]
-    cx0, cy, cw, ch = 1232, 240, 256, 400
-    def cyy(v):
-        return cy + ch - v / 12 * ch
-    for gv in [0, 4, 8, 12]:
-        yy = cyy(gv)
-        s.line(cx0, yy, cx0 + cw, yy, col="#E7EBF0", sw=1)
-        s.text(cx0 - 10, yy + 4, str(gv), size=11.5, fill=FAINT,
-               anchor="end", mono=True)
-    for si in range(4):
-        gx = cx0 + si * 64
-        x = gx + 10
-        s.rect(x, cyy(cost[si]), 42, cy + ch - cyy(cost[si]), fill=SCOL[si],
-               stroke="none", rx=4)
-        lo_c, hi_c = cost_ci[si]
-        s.line(x + 21, cyy(hi_c), x + 21, cyy(lo_c), col=INK, sw=1.3)
-        s.text(x + 21, cyy(cost[si]) - 26, f"{cost[si]:.2f}", size=13,
-               weight=650, anchor="middle")
-        s.text(x + 21, cyy(cost[si]) - 9, f"lat {lat[si]}", size=11,
-               fill=MUTED, anchor="middle")
-        for li, ln in enumerate(STRATS_SHORT[si].split("\n")):
-            s.text(gx + 32, cy + ch + 26 + li * 17, ln, size=11.5,
-                   fill=MUTED, anchor="middle")
-    s.line(cx0, cy + ch, cx0 + cw, cy + ch, col="#C9D2DD", sw=1.2)
-    note(s, 64, 806, "Pooled content issues: TTL only 3.233% (4,476 / 138,467) · short TTL 0.119% · event invalidation 0.153% · invalidation + validation 0.079% (109 / 138,372).")
-    note(s, 64, 834, "Short TTL nearly matches validation on issues but serves far less from cache at roughly double the cost. Identical saved traces replayed per strategy.")
-    note(s, 64, 862, "Synthetic mechanism test — not production rates.", col=FAINT)
+    s.text(56, 884, "The GPU KV / prefix layer holds model state, not the access rule — it needs a "
+           "compatibility check, not policy invalidation.", size=16, fill=MUTED)
+    s.text(56, 916, "Saying access is allowed is not granting it; authorization is checked again "
+           "authoritatively before the document opens.", size=16, fill=MUTED)
     return s.done()
 
 
-def figure5():
-    s = Svg(1600, 900, grid=False)
-    header(s, "Figure 5 · Sensitivity: coverage, delay, availability",
-           "Content issues, % of served requests · mean of 10 seeds with 95% CI band · same 10 traces throughout")
-    legend_row(s, 980, 62, [("Event invalidation", "#3E6D9C"),
-                            ("Invalidation + validation", "#0E7C7B")])
+# =====================================================================
+# Figures 4-5 - charts generated from results files
+# =====================================================================
+def load_json(path):
+    with open(path) as f:
+        return json.load(f)
+
+
+def metric(entry, name):
+    """(mean, ci95_low, ci95_high) for a per-seed metric, clamped at 0."""
+    m = entry[name]
+    return m["mean"], max(0.0, m.get("ci95_low", m["mean"])), m.get("ci95_high", m["mean"])
+
+
+def chart_header(s, title, subtitle):
+    s.text(56, 58, title, size=27, weight=650)
+    s.text(56, 88, subtitle, size=16.5, fill=MUTED)
+
+
+def strategy_legend(s, x, y, keys):
+    for key, label, col in STRATEGIES:
+        if key not in keys:
+            continue
+        s.rect(x, y - 14, 20, 20, fill=col, stroke="none", rx=5)
+        s.text(x + 29, y + 2, label, size=15.5, fill=MUTED)
+        x += len(label) * 8.4 + 66
+    return x
+
+
+def panel(s, x, y, w, h, title, sub):
+    s.rect(x, y, w, h, fill=CARD, stroke=EDGE, sw=1.3, rx=14)
+    s.text(x + 24, y + 40, title, size=19, weight=650)
+    s.text(x + 24, y + 68, sub, size=14.5, fill=MUTED)
+
+
+def whisker(s, x, ytop, ybot, col=INK):
+    s.line(x, ytop, x, ybot, col=col, sw=1.8)
+    s.line(x - 6, ytop, x + 6, ytop, col=col, sw=1.8)
+    s.line(x - 6, ybot, x + 6, ybot, col=col, sw=1.8)
+
+
+def fig4_benchmark(agg, cfg):
+    W, H = 1600, 960
+    nseeds = len(cfg.get("seeds", [])) or 10
+    req = cfg.get("requests_per_seed", 15000)
+    cov = cfg.get("dependency_coverage_pct", 98)
+    s = Svg(W, H, "Figure 4 - Four strategies on identical traces",
+            "Benchmark panels: served issue breakdown on a log scale, share served "
+            "from cache, and synthetic cost per request, for TTL only, short TTL, "
+            "event invalidation and invalidation plus validation. Whiskers are "
+            "95% confidence intervals across seeds; zero means none observed.",
+            grid=False)
+    chart_header(s, "Figure 4 · Four strategies, identical traces",
+                 f"{nseeds} seeds × {req:,} requests per strategy · {cov:g}% dependency coverage · "
+                 "simulation, synthetic units")
+    strategy_legend(s, 800, 56, [k for k, _, _ in STRATEGIES])
+
+    # ---- Panel A: issue breakdown, log scale, CI whiskers, zero markers
+    ax, ay, aw, ah = 56, 122, 700, 640
+    panel(s, ax, ay, aw, ah, "A · Served issue breakdown",
+          "% of served requests · log scale (each gridline ×10) · whiskers = 95% CI across seeds")
+    cats = [("stale_rate_of_served_pct", "stale"),
+            ("deleted_rate_of_served_pct", "deleted"),
+            ("model_prompt_mismatch_rate_of_served_pct", "model / prompt\nmismatch"),
+            ("kv_deployment_mismatch_rate_of_served_pct", "KV deployment\nmismatch")]
+    plot_x, plot_w = ax + 86, aw - 120
+    top, bot = ay + 130, ay + ah - 96
+    lo, hi = -3.0, 1.3  # log10 percent: 0.001 .. ~20
+    def Y(v):
+        return bot - (math.log10(max(v, 10 ** lo)) - lo) / (hi - lo) * (bot - top)
+    for exp in range(-3, 2):
+        v = 10.0 ** exp
+        y = Y(v)
+        s.line(plot_x, y, plot_x + plot_w, y, col=EDGE, sw=1.1)
+        s.text(plot_x - 12, y + 5, f"{v:g}", size=14, fill=FAINT, anchor="end")
+    s.text(plot_x - 12, top - 22, "% (log)", size=14, fill=FAINT, anchor="end", weight=650)
+    gw = plot_w / len(cats)
+    for ci, (mname, clab) in enumerate(cats):
+        gx = plot_x + ci * gw
+        for si, (key, _lab, col) in enumerate(STRATEGIES):
+            mean, clo, chi = metric(agg[key], mname)
+            bx = gx + 18 + si * ((gw - 36) / 4)
+            bw = (gw - 36) / 4 - 7
+            if mean <= 0:
+                s.text(bx + bw / 2, bot - 8, "0", size=15, fill=col, weight=700, anchor="middle")
+                s.line(bx, bot, bx + bw, bot, col=col, sw=3)
+            else:
+                s.rect(bx, Y(mean), bw, bot - Y(mean), fill=col, stroke="none", rx=4)
+                whisker(s, bx + bw / 2, Y(max(chi, mean)), Y(max(clo, 10 ** lo)))
+        for j, ln in enumerate(clab.split("\n")):
+            s.text(gx + gw / 2, bot + 30 + j * 21, ln, size=15, fill=MUTED, anchor="middle")
+    s.text(ax + 24, ay + ah - 18, "0 = none observed in this synthetic run (not a guarantee). "
+           "Unauthorized served = 0 in all four.", size=14.5, fill=MUTED)
+
+    # ---- Panel B: served from cache
+    bx0, by0, bw0, bh0 = 788, 122, 400, 640
+    panel(s, bx0, by0, bw0, bh0, "B · Served from cache",
+          "% of all requests · mean, 95% CI")
+    plot_x, plot_w = bx0 + 58, bw0 - 92
+    top, bot = by0 + 130, by0 + bh0 - 150
+    def Yb(v):
+        return bot - v / 100.0 * (bot - top)
+    for v in (0, 30, 60, 90):
+        s.line(plot_x, Yb(v), plot_x + plot_w, Yb(v), col=EDGE, sw=1.1)
+        s.text(plot_x - 10, Yb(v) + 5, str(v), size=14, fill=FAINT, anchor="end")
+    gw = plot_w / 4
+    for si, (key, lab, col) in enumerate(STRATEGIES):
+        gx = plot_x + si * gw
+        for j, (mname, alpha) in enumerate(
+                [("served_any_cache_rate_of_requests_pct", 1.0),
+                 ("served_full_cache_rate_of_requests_pct", 0.38)]):
+            mean, clo, chi = metric(agg[key], mname)
+            x = gx + 8 + j * ((gw - 16) / 2)
+            wbar = (gw - 16) / 2 - 5
+            s.rect(x, Yb(mean), wbar, bot - Yb(mean), fill=col, stroke="none",
+                   rx=4, opacity=alpha)
+            whisker(s, x + wbar / 2, Yb(chi), Yb(clo))
+        short_b = {"ttl_only": "TTL only", "short_ttl": "Short TTL",
+                   "event_invalidation": "Event\ninvalid.",
+                   "invalidation_plus_validation": "Invalid.\n+ valid."}[key]
+        for j, ln in enumerate(short_b.split("\n")):
+            s.text(gx + gw / 2, bot + 28 + j * 20, ln, size=13.5, fill=MUTED, anchor="middle")
+    s.rect(bx0 + 70, by0 + bh0 - 62, 18, 18, fill=INK, stroke="none", rx=4)
+    s.text(bx0 + 97, by0 + bh0 - 47, "any layer served", size=15, fill=MUTED)
+    s.rect(bx0 + 70, by0 + bh0 - 34, 18, 18, fill=INK, stroke="none", rx=4, opacity=0.38)
+    s.text(bx0 + 97, by0 + bh0 - 19, "fully from cache", size=15, fill=MUTED)
+
+    # ---- Panel C: synthetic cost (+ latency annotation)
+    cx0, cy0, cw0, ch0 = 1220, 122, 324, 640
+    panel(s, cx0, cy0, cw0, ch0, "C · Cost per request",
+          "mean synthetic cost units, 95% CI")
+    plot_x, plot_w = cx0 + 52, cw0 - 82
+    top, bot = cy0 + 150, cy0 + ch0 - 110
+    costs = {k: metric(agg[k], "mean_cost_units_per_request") for k, _, _ in STRATEGIES}
+    ymax = max(v[2] for v in costs.values()) * 1.18
+    def Yc(v):
+        return bot - v / ymax * (bot - top)
+    tick_max = math.ceil((ymax / 1.18) / 2) * 2
+    for vv in (0, tick_max / 2, tick_max):
+        s.line(plot_x, Yc(vv), plot_x + plot_w, Yc(vv), col=EDGE, sw=1.1)
+        s.text(plot_x - 10, Yc(vv) + 5, f"{vv:g}", size=14, fill=FAINT, anchor="end")
+    gw = plot_w / 4
+    for si, (key, lab, col) in enumerate(STRATEGIES):
+        mean, clo, chi = costs[key]
+        lat = agg[key]["mean_latency_units_per_request"]["mean"]
+        x = plot_x + si * gw + 7
+        wbar = gw - 14
+        s.rect(x, Yc(mean), wbar, bot - Yc(mean), fill=col, stroke="none", rx=4)
+        whisker(s, x + wbar / 2, Yc(chi), Yc(clo))
+        s.text(x + wbar / 2, Yc(chi) - 34, f"{mean:.2f}", size=16, weight=700, anchor="middle")
+        s.text(x + wbar / 2, Yc(chi) - 13, f"lat {lat:.0f}", size=13.5, fill=MUTED, anchor="middle")
+        short = {"ttl_only": "TTL\nonly", "short_ttl": "Short\nTTL",
+                 "event_invalidation": "Event\ninvalid.",
+                 "invalidation_plus_validation": "Invalid.\n+ valid."}[key]
+        for j, ln in enumerate(short.split("\n")):
+            s.text(x + wbar / 2, bot + 28 + j * 20, ln, size=13.5, fill=MUTED, anchor="middle")
+    s.text(cx0 + 24, cy0 + ch0 - 18, "lat = synthetic latency units", size=14.5, fill=MUTED)
+
+    pooled = {k: agg[k]["_pooled_rates"]["any_content_issue_rate_of_served"]
+              for k, _, _ in STRATEGIES}
+    s.text(56, 820, "Pooled content issues (stale / deleted / unauthorized served): " +
+           " · ".join(f"{lab} {pooled[k]['pct']:.3f}% "
+                      f"({pooled[k]['numerator']:,} / {pooled[k]['denominator']:,})"
+                      for k, lab, _ in STRATEGIES[:2]) + " ·", size=15.5, fill=MUTED)
+    s.text(56, 850, " · ".join(f"{lab} {pooled[k]['pct']:.3f}% "
+           f"({pooled[k]['numerator']:,} / {pooled[k]['denominator']:,})"
+           for k, lab, _ in STRATEGIES[2:]) + ".", size=15.5, fill=MUTED)
+    s.text(56, 882, "Synthetic mechanism test on identical saved traces — not production rates, "
+           "milliseconds, or dollars.", size=15.5, fill=MUTED)
+    return s.done()
+
+
+def sensitivity_series(data, prefix, strat):
+    """[(x_value, mean, ci_low, ci_high)] sorted by x, from keys like coverage98:strat."""
+    out = []
+    for k, v in data.items():
+        m = re.match(rf"{prefix}([\d.]+):{strat}$", k)
+        if m:
+            mean, clo, chi = metric(v, "any_content_issue_rate_of_served_pct")
+            out.append((float(m.group(1)), mean, clo, chi))
+    return sorted(out)
+
+
+def fig5_sensitivity(cov_data, da_data, agg, cfg):
+    W, H = 1600, 960
+    nseeds = len(cfg.get("seeds", [])) or 10
+    s = Svg(W, H, "Figure 5 - Sensitivity: coverage, delay, availability",
+            "Content-issue rate for event invalidation and invalidation plus "
+            "validation as dependency coverage, propagation delay and registry "
+            "availability vary. Bands are 95% confidence intervals across seeds. "
+            "Dependency coverage is the binding constraint.",
+            grid=False)
+    chart_header(s, "Figure 5 · Sensitivity: coverage, delay, availability",
+                 f"Content issues, % of served requests · mean of {nseeds} seeds, shaded 95% CI band · "
+                 "same traces throughout")
+    strategy_legend(s, 1010, 56, ["event_invalidation", "invalidation_plus_validation"])
+    short_ref = agg["short_ttl"]["_pooled_rates"]["any_content_issue_rate_of_served"]["pct"]
+
     panels = [
-        ("A · Dependency coverage", "captured dependencies (%)",
-         [100, 99, 98, 95, 90],
-         [(0.0411, 0.024, 0.0582), (0.0829, 0.0478, 0.118),
-          (0.1534, 0.0786, 0.2282), (0.264, 0.1869, 0.3411),
-          (0.4492, 0.3522, 0.5462)],
-         [(0.0, 0.0, 0.0), (0.0288, 0.0136, 0.0439),
-          (0.0788, 0.0485, 0.1091), (0.1539, 0.1165, 0.1913),
-          (0.287, 0.2225, 0.3514)],
-         ["0.041%", "0.083%", "0.153%", "0.264%", "0.449%"],
-         ["0%", "0.029%", "0.079%", "0.154%", "0.287%"]),
-        ("B · Propagation delay", "delay multiplier (× trace delay)",
-         [0, 1, 5],
-         [(0.1159, 0.0456, 0.1862), (0.1534, 0.0786, 0.2282),
-          (0.2805, 0.1971, 0.3639)],
-         [(0.0788, 0.0485, 0.1091), (0.0788, 0.0485, 0.1091),
-          (0.0795, 0.0481, 0.111)],
-         ["0.116%", "0.153%", "0.281%"],
-         ["0.079%", "0.079%", "0.080%"]),
-        ("C · Registry availability", "registry availability (%)",
-         [100, 99, 95],
-         [(0.1527, 0.0776, 0.2277), (0.1534, 0.0786, 0.2282),
-          (0.1621, 0.0877, 0.2364)],
-         [(0.081, 0.0509, 0.1111), (0.0788, 0.0485, 0.1091),
-          (0.0761, 0.0339, 0.1183)],
-         ["0.153%", "0.153%", "0.162%"],
-         ["0.081%", "0.079%", "0.076%"]),
+        # x, w, title, sub, series source, prefix, x ticks (value,label), reversed?
+        (56, 640, "A · Dependency coverage — the binding constraint",
+         "captured dependencies (%) → fewer captured, more issues",
+         cov_data, "coverage", [(100, "100"), (99, "99"), (98, "98"), (95, "95"), (90, "90")], True),
+        (728, 400, "B · Propagation delay", "delay multiplier (× trace delay)",
+         da_data, "delayx", [(0, "0"), (1, "1"), (5, "5")], False),
+        (1160, 384, "C · Registry availability", "registry availability (%)",
+         da_data, "availability", [(100, "100"), (99, "99"), (95, "95")], True),
     ]
-    ymax = 0.58
-    for pi, (title, xlabel, xs, ev, va, ev_lab, va_lab) in enumerate(panels):
-        px = 64 + pi * 504
-        panel(s, px, 128, 472, 600, title, xlabel)
-        ax, ay, aw, ah = px + 72, 232, 344, 400
-        def yy(v):
-            return ay + ah - v / ymax * ah
-        for gv in [0, 0.1, 0.2, 0.3, 0.4, 0.5]:
-            s.line(ax, yy(gv), ax + aw, yy(gv), col="#E7EBF0", sw=1)
-            if pi == 0:
-                s.text(ax - 10, yy(gv) + 4, f"{gv:.1f}", size=11.5,
-                       fill=FAINT, anchor="end", mono=True)
-        if pi == 0:
-            s.text(ax - 10, ay - 14, "%", size=11.5, fill=FAINT, anchor="end")
-            # short-TTL reference
-            s.line(ax, yy(0.119), ax + aw, yy(0.119), col="#C26A0A", sw=1.4,
-                   dash="6 5")
-            s.text(ax + aw, yy(0.119) - 9, "short TTL reference 0.119%",
-                   size=11.5, fill="#C26A0A", anchor="end")
-            s.text(ax + aw, ay + 16, "TTL only 3.23% — off scale", size=11.5,
-                   fill="#B3402E", anchor="end")
+    ymax = 0.62
+    for (px, pw, title, sub, data, prefix, ticks, rev) in panels:
+        py, ph = 122, 640
+        panel(s, px, py, pw, ph, title, sub)
+        plot_x, plot_w = px + 72, pw - 112
+        top, bot = py + 130, py + ph - 84
+        xs = [t[0] for t in ticks]
         xmin, xmax = min(xs), max(xs)
-        def xx(v):
-            # keep given left-to-right sequence (100 -> 90 etc.)
-            return ax + (xmax - v) / (xmax - xmin) * aw if pi != 1 else \
-                ax + (v - xmin) / (xmax - xmin) * aw
-        for series, col, labs, dy in [(ev, "#3E6D9C", ev_lab, -14),
-                                      (va, "#0E7C7B", va_lab, 24)]:
-            pts = [(xx(x), yy(v[0])) for x, v in zip(xs, series)]
-            band = " ".join(f"{xx(x):.1f},{yy(v[2]):.1f}"
-                            for x, v in zip(xs, series))
-            band += " " + " ".join(f"{xx(x):.1f},{yy(v[1]):.1f}"
-                                   for x, v in reversed(list(zip(xs, series))))
-            s.add(f'<polygon points="{band}" fill="{col}" opacity="0.13"/>')
-            s.path("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts),
-                   col=col, sw=2.4)
-            for k, ((x, y), lab) in enumerate(zip(pts, labs)):
-                s.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{col}" '
-                      f'stroke="#FFFFFF" stroke-width="1.6"/>')
+        def X(v, plot_x=plot_x, plot_w=plot_w, xmin=xmin, xmax=xmax, rev=rev):
+            f = (v - xmin) / (xmax - xmin) if xmax > xmin else 0
+            return plot_x + (1 - f if rev else f) * plot_w
+        def Y(v, top=top, bot=bot):
+            return bot - min(v, ymax) / ymax * (bot - top)
+        for v in (0, 0.2, 0.4, 0.6):
+            s.line(plot_x, Y(v), plot_x + plot_w, Y(v), col=EDGE, sw=1.1)
+            s.text(plot_x - 10, Y(v) + 5, f"{v:g}", size=14, fill=FAINT, anchor="end")
+        s.text(plot_x - 10, top - 22, "%", size=14, fill=FAINT, anchor="end", weight=650)
+        for v, lab in ticks:
+            s.text(X(v), bot + 30, lab, size=15, fill=MUTED, anchor="middle")
+        if prefix == "coverage":
+            s.line(plot_x, Y(short_ref), plot_x + plot_w, Y(short_ref),
+                   col="#C26A0A", sw=1.8, dash="7 6")
+            s.text(plot_x + plot_w, Y(short_ref) - 10,
+                   f"short TTL reference {short_ref:.3f}%", size=14.5,
+                   fill="#C26A0A", anchor="end", weight=650)
+        for key, _lab, col in STRATEGIES:
+            if key not in ("event_invalidation", "invalidation_plus_validation"):
+                continue
+            series = sensitivity_series(data, prefix, key)
+            if not series:
+                continue
+            band = " ".join(f"{X(v):.1f},{Y(chi):.1f}" for v, _m, _lo, chi in series)
+            band += " " + " ".join(f"{X(v):.1f},{Y(clo):.1f}"
+                                   for v, _m, clo, _hi in reversed(series))
+            s.add(f'<polygon points="{band}" fill="{col}" opacity="0.16" stroke="none"/>')
+            pts = " ".join(f"{X(v):.1f},{Y(m):.1f}" for v, m, _lo, _hi in series)
+            s.add(f'<polyline points="{pts}" fill="none" stroke="{col}" '
+                  f'stroke-width="3" stroke-linejoin="round"/>')
+            for v, m, _lo, _hi in series:
+                s.circle(X(v), Y(m), 6, col, stroke="#FFFFFF", sw=2)
+            # endpoint + main-run labels only (less in-chart text)
+            labelled = {series[0][0], series[-1][0]}
+            if prefix == "coverage":
+                labelled.add(98.0)
+            for v, m, _lo, _hi in series:
+                if v not in labelled:
+                    continue
+                dy = -16 if key == "event_invalidation" else 30
+                if m == 0:
+                    dy = -24
+                if prefix == "coverage" and key == "event_invalidation" and v == 100.0:
+                    dy = -34
                 anchor = "middle"
-                lx, ldy = x, dy
-                if x < ax + 30:
-                    anchor, lx = "start", x + 9
-                    if dy > 0:
-                        ldy = -10
-                elif x > ax + aw - 30:
-                    anchor, lx = "end", x + 4
-                if pi == 0 and dy > 0 and k == 3:
-                    ldy = 32
-                if pi == 0 and dy > 0 and k == 1:
-                    ldy, lx, anchor = -12, x + 10, "start"
-                if pi == 2 and k == 1:
-                    lx += 18
-                s.text(lx, y + ldy, lab, size=11.5, fill=col, weight=600,
-                       anchor=anchor)
-        for x in xs:
-            s.text(xx(x), ay + ah + 28, str(x), size=12, fill=MUTED,
-                   anchor="middle", mono=True)
-        s.line(ax, ay + ah, ax + aw, ay + ah, col="#C9D2DD", sw=1.2)
-    note(s, 64, 788, "Coverage is the binding constraint: at 90% captured dependencies, validation issues rise to 0.287%.")
-    note(s, 64, 816, "Delay hurts event-only invalidation (0.116% → 0.281% at 5×) while read-time validation stays flat; registry availability barely moves either line.")
-    note(s, 64, 844, "Synthetic mechanism test — not production rates.", col=FAINT)
+                lx = X(v)
+                if lx < plot_x + 44:
+                    anchor, lx = "start", plot_x
+                if lx > plot_x + plot_w - 44:
+                    anchor, lx = "end", plot_x + plot_w
+                s.text(lx, Y(m) + dy, f"{m:.3f}%", size=15.5, fill=col,
+                       weight=700, anchor=anchor)
+    cov_val = dict((v, m) for v, m, _l, _h in
+                   sensitivity_series(cov_data, "coverage", "invalidation_plus_validation"))
+    s.text(56, 820, f"Coverage is the binding constraint: at 90% captured dependencies, validation "
+           f"content issues rise to {cov_val.get(90.0, float('nan')):.3f}% (mean across seeds).",
+           size=16, fill=MUTED)
+    s.text(56, 852, "Delay hurts event-only invalidation while read-time validation stays flat; "
+           "registry availability barely moves either line. Synthetic simulation — not production rates.",
+           size=15.5, fill=MUTED)
     return s.done()
 
 
-FIGURES = {
-    "policy-change-overview": policy_overview,
-    "figure1-architecture": figure1,
-    "figure2-dependency-graph": figure2,
-    "figure3-sequence-race": figure3,
-    "figure4-benchmark": figure4,
-    "figure5-sensitivity": figure5,
+# =====================================================================
+# Mermaid sources (paste into Eraser / Mermaid Live / BlockDiagram)
+# =====================================================================
+MMD = {
+"figure1-dependency-graph.mmd": """%% Figure 1 - What one policy change invalidates
+%% Arrows point from evidence to dependents: A --> B means B depends on A.
+%% Policy v18 commits: contractor access 30 days -> 14 days after project end.
+flowchart LR
+    subgraph SRC["Sources (evidence)"]
+        V17["Policy v17<br/>30 days after project end<br/>SUPERSEDED"]
+        DONE["Project record<br/>completion date, ended 21 days ago<br/>UNCHANGED"]
+        ASG["Assignment record<br/>preferred language<br/>UNCHANGED"]
+        V18["Policy v18<br/>14 days after project end<br/>CURRENT"]
+    end
+    subgraph DER["Derived entries - candidates, not answers"]
+        CH["Retrieved chunks<br/>quoting v17<br/>INVALID - QUARANTINED"]
+        SEM["Semantic answers<br/>Yes - 30 days<br/>QUARANTINED"]
+        MEM["Memory claim<br/>contractor can access<br/>REASSESSED"]
+        CON["Derived access conclusion<br/>access = true<br/>REGENERATED UNDER v18"]
+        GR["Pending access grant<br/>BLOCKED - PENDING REASSESSMENT"]
+        IND["Independent claims<br/>completion date, preferred language<br/>UNAFFECTED"]
+    end
+    V17 --> CH
+    V17 --> SEM
+    V17 --> MEM
+    DONE --> MEM
+    DONE --> CON
+    DONE --> IND
+    ASG --> IND
+    V18 -. "regenerate under v18" .-> MEM
+    V18 -. "regenerate under v18" .-> CON
+    CH --> SEM
+    MEM --> CON
+    CON --> GR
+    CH --> Q["Quarantined / invalid<br/>must not be served"]
+    SEM --> Q
+    MEM --> RG["Reassessed and regenerated under v18<br/>access = false, day 21 > 14"]
+    CON --> RG
+    GR --> BL["Blocked pending reassessment<br/>and final authorization"]
+    IND --> UN["Independent and unaffected<br/>preserved as-is"]
+""",
+"figure2-architecture.mmd": """%% Figure 2 - Coherence architecture
+%% Solid = synchronous request path. Dashed = asynchronous change events.
+flowchart LR
+    subgraph REQ["Request side"]
+        R["Requester<br/>Open this project document?<br/>Project ended 21 days ago"]
+        O["Orchestrator<br/>router + agent runtime"]
+        CC["KV compatibility first<br/>1 filter compatible replicas: model, tokenizer,<br/>prompt/template, adapter, prefix<br/>2 then locality and latency"]
+        R -->|"1"| O
+        O -->|"2"| CC
+    end
+    subgraph LAYERS["Five cache layers - candidates"]
+        KV["GPU KV / prefix<br/>prefix state only - not the rule"]
+        SEM["Semantic answer<br/>cached answer"]
+        RET["Retrieval / vector<br/>policy chunk"]
+        MEM["Agent memory<br/>stored claim"]
+        TOOL["Tool result<br/>access result"]
+    end
+    CC --> KV
+    O -->|"3 look up"| SEM
+    O --> RET
+    O --> MEM
+    O --> TOOL
+    LAYERS -->|"4 candidate hits - candidate is not usable"| GATE["Validation gate<br/>epoch + dependency + permission<br/>logical check, not necessarily centralized"]
+    subgraph AUTH["Authoritative state"]
+        POL["Policy service<br/>v18, 14 days after project end"]
+        AUTHSVC["Authorization service<br/>permission scope"]
+        EPOCH["Epoch registry<br/>current epoch per evidence item"]
+        DEP["Dependency lookup<br/>evidence to dependents"]
+    end
+    GATE -->|"policy version"| POL
+    GATE -->|"permission"| AUTHSVC
+    GATE -->|"current epoch"| EPOCH
+    GATE -->|"dependents"| DEP
+    GATE -->|"5 validated only"| USE["Validated result<br/>may be used or answered"]
+    GATE -->|"rejected - recompute from v18, re-cache"| LAYERS
+    USE --> FINAL["6 FINAL AUTHORIZATION<br/>recheck before granting or opening<br/>day 21 > 14: DENY, no grant"]
+    FINAL -->|"recheck"| AUTHSVC
+    BUS["Durable event bus<br/>PolicyChanged v18, PermissionRevoked, DocumentDeleted<br/>replayable, at-least-once"]
+    AUTH -. "publish" .-> BUS
+    BUS -. "invalidate dependents in every layer" .-> LAYERS
+    BUS -. "mark affected entries stale" .-> DEP
+""",
+"figure3-sequence.mmd": """%% Figure 3 - The race validation has to win
+%% Consistency assumption: the registry read reflects committed v18
+%% (linearizable / read-your-writes policy read); otherwise fail closed.
+sequenceDiagram
+    participant R as Requester
+    participant O as Orchestrator
+    participant C as Cache layers
+    participant P as Policy + epoch registry
+    participant A as Authorization service
+    participant B as Event bus
+    Note over P: 09:00:00.000 commit policy v18, access ends after 14 days
+    P-->>B: publish PolicyChanged v18 (delivery delayed)
+    R->>O: +50 ms - Can I open this project document? Project ended 21 days ago
+    O->>C: look up candidate (semantic, retrieval, memory, tool)
+    C-->>O: +100 ms - candidate: v17, yes, access allowed (candidate is not usable)
+    alt A - registry available
+        O->>P: validate epoch + dependencies + permission
+        P-->>O: registry returns current policy v18 (14 days) - REJECT v17, recompute
+        Note over O: recompute from v18, re-cache fresh copies
+        B-->>C: +300 ms - invalidation arrives, copies evicted
+        O->>A: final authorization check (day 21 vs 14-day access)
+        A-->>O: access DENIED - day 21 > 14, no grant, do not open
+        O-->>R: No - access ended after 14 days
+    else B - registry unavailable, fail closed
+        Note over O,R: do not use the candidate, no grant, no opening - "I cannot verify your access yet", retry or escalate
+    end
+""",
+"policy-change-overview.mmd": """%% Supplementary (unnumbered) - One policy change, five caches
+flowchart LR
+    subgraph SRC["Source of truth"]
+        POL["Policy service<br/>contractor access to project documents<br/>v17, 30 days after project end, superseded<br/>v18, 14 days, current - commits 09:00"]
+        CON["Contractor asks, 09:07<br/>Open this project document?<br/>project ended 21 days ago, day 21 > 14"]
+    end
+    subgraph LAYERS["Reuse layers - what each one holds"]
+        KV["GPU KV / prefix<br/>prefix state only - not the rule<br/>compatibility check first"]
+        SEM["Semantic answer<br/>cached answer: Yes, you can open it<br/>stale answer blocked"]
+        RET["Retrieval / vector<br/>policy chunk quoting v17<br/>chunk revalidated"]
+        MEM["Agent memory<br/>stored claim: contractor has access<br/>claim regenerated"]
+        TOOL["Tool result<br/>access result: access = true<br/>result rechecked"]
+    end
+    subgraph OUT["What the contractor hears"]
+        BAD["Without coherence<br/>Yes, you can open it."]
+        GOOD["With coherence<br/>No - access ended after 14 days.<br/>Cannot verify: do not grant or open."]
+    end
+    POL -. "change event" .-> KV
+    POL -.-> SEM
+    POL -.-> RET
+    POL -.-> MEM
+    POL -.-> TOOL
+    LAYERS --> BAD
+    LAYERS --> GOOD
+""",
 }
 
 
 def main():
-    import cairosvg
-    for name, fn in FIGURES.items():
-        svg = fn()
-        with open(os.path.join(OUT, name + ".svg"), "w") as f:
+    agg = load_json(os.path.join(RESULTS, "aggregate_main.json"))
+    cov = load_json(os.path.join(RESULTS, "sensitivity_coverage.json"))
+    da = load_json(os.path.join(RESULTS, "sensitivity_delay_availability.json"))
+    cfg = load_json(CONFIG) if os.path.exists(CONFIG) else {}
+    figures = {
+        "figure1-dependency-graph": fig1_dependency(),
+        "figure2-architecture": fig2_architecture(),
+        "figure3-sequence": fig3_sequence(),
+        "figure4-benchmark": fig4_benchmark(agg, cfg),
+        "figure5-sensitivity": fig5_sensitivity(cov, da, agg, cfg),
+        "policy-change-overview": policy_overview(),
+    }
+    for name, svg in figures.items():
+        with open(os.path.join(HERE, name + ".svg"), "w") as f:
             f.write(svg)
-        cairosvg.svg2png(bytestring=svg.encode(),
-                         write_to=os.path.join(OUT, name + ".png"),
-                         output_width=2400)
-        print(name, "ok")
+        print("wrote", name + ".svg")
+    for name, text in MMD.items():
+        with open(os.path.join(HERE, name), "w") as f:
+            f.write(text)
+        print("wrote", name)
+    try:
+        import cairosvg
+    except ImportError:
+        print("cairosvg not available - SVGs written, PNGs skipped. "
+              "Install it (pip install cairosvg) and rerun for PNGs.")
+        return
+    for name in figures:
+        cairosvg.svg2png(url=os.path.join(HERE, name + ".svg"),
+                         write_to=os.path.join(HERE, name + ".png"),
+                         output_width=3000)
+        print("wrote", name + ".png (3000px wide)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,41 @@
+%% Figure 2 - Coherence architecture
+%% Solid = synchronous request path. Dashed = asynchronous change events.
+flowchart LR
+    subgraph REQ["Request side"]
+        R["Requester<br/>Open this project document?<br/>Project ended 21 days ago"]
+        O["Orchestrator<br/>router + agent runtime"]
+        CC["KV compatibility first<br/>1 filter compatible replicas: model, tokenizer,<br/>prompt/template, adapter, prefix<br/>2 then locality and latency"]
+        R -->|"1"| O
+        O -->|"2"| CC
+    end
+    subgraph LAYERS["Five cache layers - candidates"]
+        KV["GPU KV / prefix<br/>prefix state only - not the rule"]
+        SEM["Semantic answer<br/>cached answer"]
+        RET["Retrieval / vector<br/>policy chunk"]
+        MEM["Agent memory<br/>stored claim"]
+        TOOL["Tool result<br/>access result"]
+    end
+    CC --> KV
+    O -->|"3 look up"| SEM
+    O --> RET
+    O --> MEM
+    O --> TOOL
+    LAYERS -->|"4 candidate hits - candidate is not usable"| GATE["Validation gate<br/>epoch + dependency + permission<br/>logical check, not necessarily centralized"]
+    subgraph AUTH["Authoritative state"]
+        POL["Policy service<br/>v18, 14 days after project end"]
+        AUTHSVC["Authorization service<br/>permission scope"]
+        EPOCH["Epoch registry<br/>current epoch per evidence item"]
+        DEP["Dependency lookup<br/>evidence to dependents"]
+    end
+    GATE -->|"policy version"| POL
+    GATE -->|"permission"| AUTHSVC
+    GATE -->|"current epoch"| EPOCH
+    GATE -->|"dependents"| DEP
+    GATE -->|"5 validated only"| USE["Validated result<br/>may be used or answered"]
+    GATE -->|"rejected - recompute from v18, re-cache"| LAYERS
+    USE --> FINAL["6 FINAL AUTHORIZATION<br/>recheck before granting or opening<br/>day 21 > 14: DENY, no grant"]
+    FINAL -->|"recheck"| AUTHSVC
+    BUS["Durable event bus<br/>PolicyChanged v18, PermissionRevoked, DocumentDeleted<br/>replayable, at-least-once"]
+    AUTH -. "publish" .-> BUS
+    BUS -. "invalidate dependents in every layer" .-> LAYERS
+    BUS -. "mark affected entries stale" .-> DEP
