@@ -5,7 +5,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."   # repository root
 
-./java/build.sh
+bash java/build.sh
 
 find_jdk() {
     if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/javac" ]; then
